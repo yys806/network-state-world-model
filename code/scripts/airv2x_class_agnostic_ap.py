@@ -24,6 +24,22 @@ _m.pypcd = _s; sys.modules["pypcd"] = _m; sys.modules["pypcd.pypcd"] = _s
 import opencood.pcdet_utils.roiaware_pool3d as _rp  # noqa: E402
 _rp.roiaware_pool3d_cuda = types.ModuleType("x")
 
+# ---- 垫片：我们只解了点云/元数据/标注（省下载量），没有相机与地图文件。
+#      parse_timestamp_agent 用 setdefault 建键，没有文件就没有键，加载器会 KeyError。
+#      这里补空列表；load_camera_data([]) 本身就返回 []，安全。
+from opencood.utils import airv2x_utils as _au  # noqa: E402
+_orig_pta = _au.parse_timestamp_agent
+
+
+def _pta(path):
+    d = _orig_pta(path)
+    for k in ("cameras", "depth", "map"):
+        d.setdefault(k, [])
+    return d
+
+
+_au.parse_timestamp_agent = _pta
+
 import yaml  # noqa: E402
 from opencood.data_utils.datasets import build_dataset  # noqa: E402
 from opencood.tools import train_utils, inference_utils  # noqa: E402
@@ -44,6 +60,19 @@ def _pp(self, *a, **k):
 
 
 _IFD.post_process = _pp
+
+# ---- 垫片：只解了点云/标注，没有 10 张分割 BEV 图；我们不做分割任务，
+#      给一个全零图占位，避免断言失败。
+_orig_wsm = _IFD._wrap_segmentation_map
+
+
+def _wsm(self, imgs, mode):
+    if not imgs:
+        return np.zeros((512, 512), dtype=np.uint8)
+    return _orig_wsm(self, imgs, mode)
+
+
+_IFD._wrap_segmentation_map = _wsm
 
 
 def voc_ap(rec, prec):
