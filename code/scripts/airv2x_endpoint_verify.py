@@ -63,7 +63,21 @@ def _pp(self, *a, **k):
 
 _IFD.post_process = _pp
 
+# ==== 确定性输入：按样本索引固定 np.random 种子 ====
+# 上游 shuffle_points() 用未设种子的全局 np.random.permutation，第二遍迭代点云顺序就变，
+# 体素化结果跟着变，最终预测不同。这里按 idx 固定种子，保证同一帧每次输入完全一致。
+_orig_getitem = _IFD.__getitem__
+
+
+def _det_getitem(self, idx):
+    np.random.seed(SEED_BASE + int(idx))
+    return _orig_getitem(self, idx)
+
+
+_IFD.__getitem__ = _det_getitem
+
 MODE = "orig"
+SEED_BASE = 20261118
 DROP_AGENT = 1
 DROP_R0, DROP_C0, DROP_SZ = 44, 170, 12
 STATS = []
@@ -193,7 +207,17 @@ def main():
     ap.add_argument("model_dir")
     ap.add_argument("--frames", type=int, default=0)
     ap.add_argument("--modes", type=str, default="orig,full,ego,drop")
+    ap.add_argument("--deterministic", action="store_true")
     args = ap.parse_args()
+
+    if args.deterministic:
+        os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
+        torch.manual_seed(0)
+        np.random.seed(0)
+        torch.use_deterministic_algorithms(True, warn_only=True)
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cudnn.benchmark = False
+        print("已开确定性算法（warn_only=True，遇不支持算子只告警不中断）")
 
     with open(os.path.join(args.model_dir, "config.yaml"), encoding="utf-8") as f:
         hypes = yaml.load(f, Loader=yaml.UnsafeLoader)
