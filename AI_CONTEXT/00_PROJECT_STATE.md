@@ -1,3 +1,15 @@
+<!-- ⚠️ 历史档案 —— 非当前项目状态（2026-11-18 加） -->
+
+> ## ⚠️ 本文件是历史档案，不是当前项目状态
+>
+> 本文件主要记录**旧 AirFogSim 车—无人机网络、网络状态世界模型与规划器**场景（STEP 1 → 6.4N）。
+> 除本警告外，正文中的「当前」「已完成」「下一步」等时间性表述**均指旧场景当时的状态**，不适用于当前的多源协同感知 + 包级调度方向。
+>
+> **当前状态唯一入口：同目录 `00_CURRENT_STATE.md`。**
+> 本文的训练步数、权重 SHA、搜索结果（S-CEM / MH-CEM / B512 / B1024）、H4 scoreability 与 Route/Comm/Flow 合同问题**只作历史证据**，不得据此判断新方向的实现程度，也不得引用它们论证新方向。
+
+<!-- 旧档案正文开始 -->
+
 <!-- PIJWM R2-09A 2026-10-27 -->
 ## 2026-10-27 — R2-09A 确定性 CPU 通信与生命周期闭环
 
@@ -5,6 +17,7 @@
 
 报告：`docs/implementation_records/STEP_R2_09A_DETERMINISTIC_CPU_SERVICE_LIFECYCLE.md`；验收：`code/artifacts/audit/pi_jwm_r2_09a_deterministic_cpu_service_20261027/result.json`。
 <!-- END PIJWM R2-09A -->
+
 <!-- PIJWM R2-08 2026-10-27 -->
 ## 2026-10-27 — STEP R2-08 — 合同软件验收通过，参数待审
 
@@ -99,6 +112,13 @@ R2-01 只完成真实数据/官方资料准备的可执行范围：官方 train 
 详见 [STEP_V2U4REAL_AIRFOGSIM_R1.md](../docs/implementation_records/STEP_V2U4REAL_AIRFOGSIM_R1.md)。这些条目只作导航，结论以执行证据为准。
 <!-- END V2U4REAL R1 -->
 
+
+<!-- CONTEXT ROUTING 2026-10-23 -->
+## 2026-10-23 — 研究场景切换与项目记忆入口（无代码/实验变更）
+
+方向已切换：当前研究方案的首要依据是只读笔记目录中的 `D:\shen\OB\科研\PKU\PIJWM\PPT\10.23.pptx`（2026-10-23 组会）与 `组会笔记\1021组会.md`（2026-10-21 组会记录）。最新口径仍是**候选**场景（车路协同感知 / 道路车辆目标检测 Problem Formulation），尚无新场景定义文档、代码或获授权的实现 Step。本文件与 01–08 记录的是**旧场景**（AirFogSim 车—无人机网络 + 网络状态世界模型 + 规划器）的实现事实，只作为历史依据，不默认适用于新场景。文件地图、来源优先级、冲突清单与上下文恢复流程见 `docs/PROJECT_MEMORY_AND_SOURCES.md`。本条目不含实验证据，不改变任何既有 Step 结论。
+
+<!-- END CONTEXT ROUTING -->
 
 <!-- STEP6.4N JOINT CLOSURE -->
 ## 2026-10-12 — STEP 6.4N 联合入口补验完成
