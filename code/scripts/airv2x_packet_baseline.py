@@ -102,7 +102,7 @@ def select_mask(m, conf):
     if L <= 1 or STRATEGY == "none":
         return out, {"remote_cells": 0, "n_src": 0, "n_blk": 0}
 
-    blocks = block_grid(H, Wd)
+    blocks = block_grid(H, Wd, BLK)   # 显式传参：默认参数在函数定义时就绑死了 BLK=12
     cells_per_full_blk = BLK * BLK
     c = conf[:, 0]                    # (L,H,W)
     full_cells_per_src = H * Wd
@@ -243,7 +243,7 @@ def run(strategy, ratio, equal_cost, ds, model, max_frames, tag):
 
     cells = float(np.mean(cells_per_frame)) if cells_per_frame else 0
     row = {
-        "tag": tag, "strategy": strategy,
+        "tag": tag, "strategy": strategy, "blk": BLK,
         "ratio": ratio if equal_cost is None else None,
         "equal_cost": equal_cost is not None,
         "ap@0.3": aps[0.3], "ap@0.5": aps[0.5], "ap@0.7": aps[0.7],
@@ -268,11 +268,13 @@ def main():
     ap.add_argument("--equal_cost", default="")
     ap.add_argument("--frames", type=int, default=0)
     ap.add_argument("--out", default="/mnt/d/shen/PKU/PIJWM/code/artifacts/packet_curve.json")
+    ap.add_argument("--blk", type=int, default=12)
     args = ap.parse_args()
 
     with open(os.path.join(args.model_dir, "config.yaml"), encoding="utf-8") as f:
         hypes = yaml.load(f, Loader=yaml.UnsafeLoader)
-    global CHANNELS
+    global CHANNELS, BLK
+    BLK = int(args.blk)
     try:
         CHANNELS = int(hypes["model"]["args"]["where2com_fusion"]["num_filters"][0])
     except Exception:
