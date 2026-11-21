@@ -19,6 +19,7 @@ import torch
 
 BLK = 48
 HDR_BYTES = 5          # 块号 1 B + scale 4 B
+META_BYTES = 3         # 每块 24 bit 置信度摘要（元数据，按研究者设计「置信度图按 token 传摘要」）
 SEED = "20261121"
 SEED2 = "20261122"
 EPS = 1e-8
@@ -78,7 +79,7 @@ def build_ledger(x, src_meta, frame_id, seed=SEED):
         for (r0, c0, hh, ww) in grid:
             p = X[s, :, r0:r0 + hh, c0:c0 + ww]
             payload, scale, is_empty = encode_block(p)
-            billed = payload + (0 if is_empty else HDR_BYTES)
+            billed = payload + (0 if is_empty else HDR_BYTES + META_BYTES)
             rows.append({
                 "frame_id": frame_id,
                 "src_idx": s,
