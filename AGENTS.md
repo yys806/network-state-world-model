@@ -278,3 +278,13 @@ This section was added with the researcher's explicit authorization on 2026-11-1
 - **External agents** called for experiment work (Codex / Claude Code / Pi) must use this repository as their working directory. Pure text review may run in a scratch directory, but its output must not be written into this repository.
 - **Git.** Routine commit + push after verification is authorized (see Git Workflow); never push a known-broken state. Before staging, review the full diff for unpublished manuscript text, raw datasets, credentials and machine-specific paths.
 - **Large data boundary unchanged.** Raw datasets, checkpoints, weights, logs and caches stay local and out of Git (`code/artifacts/` holds reports and compact outputs only).
+
+## Disk & intermediate-file rule (R13, set by the researcher 2026-11-27)
+
+**One test only: can this be regenerated?** If yes, keep the newest copy and delete the rest immediately. If no, keep it all — but in exactly one place.
+
+- **Fixed locations.** Datasets only under `code\artifacts\datasets`; run outputs only under `code\artifacts\experiments\<one run>`; `D:\hermes-yan` holds conclusions and paths, never copies.
+- **Clean after every step.** Remove unpacking dirs, download shards, runtime `deps\` / `*.dll` / `*.pyd` copies, `__pycache__`, and `*_v1/_v2` rerun dirs as soon as the step is done.
+- **One object, one copy.** Never keep the same artifact both in this repo and in `D:\hermes-yan\cache`. When a verified full dataset lives on the cloud disk, keep no local full copy and record its location.
+- **Log before large deletions.** Any deletion ≥1 GB or involving data gets written to `D:\hermes-yan\notes\清理台账-YYYYMMDD.md` first. Never delete raw results that cannot be regenerated.
+- Full text: `D:\hermes-yan\rules\R13-中间文件与一物一份.md` (applies to both 研Dive and 更).
