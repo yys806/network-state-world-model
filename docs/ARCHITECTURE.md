@@ -3,6 +3,7 @@
 
 在 R2-08 合同层之上新增 `DeterministicCpuServiceLifecycle`。任务请求和每个特征包拥有独立 transfer 状态；服务区间使用显式速率/RB/秒，整数交付通过小数 credit 累计，RSU 固定处理和受控模拟检测在截止时间边界后由策略推进。该层不访问 AirFogSim、不改世界模型或第三方源码。
 <!-- END PIJWM R2-09A -->
+
 <!-- PIJWM R2-08 2026-10-27 -->
 ## 2026-10-27 — R2-08 外围合同层
 

@@ -1,0 +1,60 @@
+{
+  "key": "VIWIQGG9",
+  "version": 3270,
+  "itemType": "conferencePaper",
+  "title": "DivPrune: Diversity-based visual token pruning for large multimodal models",
+  "date": "2025-06",
+  "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Alvar_DivPrune_Diversity-based_Visual_Token_Pruning_for_Large_Multimodal_Models_CVPR_2025_paper.html",
+  "extra": "CCF: A\n影响因子: NOT_APPLICABLE（会议论文）\n5年影响因子: NOT_APPLICABLE（会议论文）\nJCR分区: NOT_APPLICABLE（会议论文）\n中科院分区基础版: NOT_APPLICABLE（会议论文）\n中科院分区升级版: NOT_APPLICABLE（会议论文）\nEI: UNVERIFIED\nPDF来源: CVF Open Access\nPDF核验: 通过（PDF签名、页数、标题与作者匹配）\n发表质量: 正式会议（CVPR 2025）\n科研相关性: B\n调研方向: A（视觉 Token 重要性与任务效率）",
+  "pages": "9392-9401",
+  "proceedingsTitle": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+  "conferenceName": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+  "creators": [
+    {
+      "firstName": "Saeed Ranjbar",
+      "lastName": "Alvar",
+      "creatorType": "author"
+    },
+    {
+      "firstName": "Gursimran",
+      "lastName": "Singh",
+      "creatorType": "author"
+    },
+    {
+      "firstName": "Mohammad",
+      "lastName": "Akbari",
+      "creatorType": "author"
+    },
+    {
+      "firstName": "Yong",
+      "lastName": "Zhang",
+      "creatorType": "author"
+    }
+  ],
+  "tags": [
+    {
+      "tag": "/done"
+    },
+    {
+      "tag": "PIJWM"
+    },
+    {
+      "tag": "PIJWM/全文/已核验PDF"
+    },
+    {
+      "tag": "PIJWM/证据/正式发表"
+    },
+    {
+      "tag": "PIJWM/主题/AI业务"
+    },
+    {
+      "tag": "PIJWM/主题/Token与语义通信"
+    }
+  ],
+  "collections": [
+    "VLA67XIK"
+  ],
+  "relations": {},
+  "dateAdded": "2026-10-16T15:37:05Z",
+  "dateModified": "2026-11-01T12:50:06Z"
+}

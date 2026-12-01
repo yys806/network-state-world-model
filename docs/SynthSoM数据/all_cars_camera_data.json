@@ -1,0 +1,3918 @@
+{
+  "Car1": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car3_white_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.225,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -2.3,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car2": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car3": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car4": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car5": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car3_white_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.225,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -2.3,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car6": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car3_white_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.225,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -2.3,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car7": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car5_xianxing_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.0736,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 3.2,
+        "Y": 0,
+        "Z": -1.4,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car8": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car9": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car2_mini_white_car_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.4074,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -1.8,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car10": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car11": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car12": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car2_mini_white_car_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.4074,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -1.8,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car13": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car14": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car15": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car3_white_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.225,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -2.3,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car16": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car2_mini_white_car_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.4074,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -1.8,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car17": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car18": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car2_mini_white_car_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.4074,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -1.8,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car19": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car4_pika",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.6599,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 3.5,
+        "Y": 0,
+        "Z": -1.2,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car20": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car21": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car4_pika",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.6599,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 3.5,
+        "Y": 0,
+        "Z": -1.2,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car22": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car3_white_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.225,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -2.3,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car23": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car2_mini_white_car_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.4074,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -1.8,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car24": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car25": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car8_school_lolar_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.9999,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 1.2,
+        "Y": 0,
+        "Z": -2.8,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car26": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car2_mini_white_car_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.4074,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -1.8,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car27": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car28": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car29": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car4_pika",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.6599,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 3.5,
+        "Y": 0,
+        "Z": -1.2,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car30": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car3_white_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.225,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -2.3,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car31": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car4_pika",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.6599,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 3.5,
+        "Y": 0,
+        "Z": -1.2,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car32": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car3_white_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.225,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -2.3,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car33": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car2_mini_white_car_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.4074,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -1.8,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car34": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car8_school_lolar_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.9999,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 1.2,
+        "Y": 0,
+        "Z": -2.8,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car35": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car2_mini_white_car_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.4074,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -1.8,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car36": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car2_mini_white_car_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.4074,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -1.8,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car37": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car4_pika",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.6599,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 3.5,
+        "Y": 0,
+        "Z": -1.2,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car38": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car3_white_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.225,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -2.3,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car39": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car5_xianxing_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.0736,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 3.2,
+        "Y": 0,
+        "Z": -1.4,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car40": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car2_mini_white_car_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.4074,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -1.8,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car41": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car3_white_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.225,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -2.3,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car42": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car43": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car44": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car45": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car46": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car47": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car48": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car49": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car3_white_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.225,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -2.3,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car50": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car2_mini_white_car_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.4074,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -1.8,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car51": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car2_mini_white_car_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.4074,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -1.8,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car52": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car53": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car54": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car7_rush_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.654,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2.5,
+        "Y": 0,
+        "Z": -4.1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car55": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car3_white_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.225,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -2.3,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car56": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car3_white_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.225,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -2.3,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car57": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car58": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car3_white_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.225,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -2.3,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car59": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car60": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car2_mini_white_car_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.4074,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -1.8,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car61": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car9_statci_mesh",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.9954,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 0,
+        "Y": 0,
+        "Z": -4,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car62": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car3_white_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.225,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -2.3,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car63": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car2_mini_white_car_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.4074,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -1.8,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car64": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car3_white_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.225,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -2.3,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car65": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car4_pika",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.6599,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 3.5,
+        "Y": 0,
+        "Z": -1.2,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car66": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car3_white_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.225,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -2.3,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car67": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car68": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car69": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car2_mini_white_car_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.4074,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -1.8,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car70": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car71": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car72": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car7_rush_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.654,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2.5,
+        "Y": 0,
+        "Z": -4.1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car73": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car5_xianxing_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.0736,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 3.2,
+        "Y": 0,
+        "Z": -1.4,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car74": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car2_mini_white_car_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.4074,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -1.8,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car75": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car3_white_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.225,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -2.3,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car76": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car2_mini_white_car_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.4074,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -1.8,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car77": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car6_hu_ni_tu_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.6273,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 1,
+        "Y": 0,
+        "Z": -4.1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car78": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car2_mini_white_car_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.4074,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -1.8,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car79": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car80": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car81": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car2_mini_white_car_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.4074,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -1.8,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car82": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car83": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car2_mini_white_car_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.4074,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -1.8,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car84": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car5_xianxing_car",
+    "X": 0,
+    "Y": 0,
+    "Z": -1.0736,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 3.2,
+        "Y": 0,
+        "Z": -1.4,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car85": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car2_mini_white_car_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.4074,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -1.8,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car86": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car87": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car9_statci_mesh",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.9954,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 0,
+        "Y": 0,
+        "Z": -4,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  },
+  "Car88": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car2_mini_white_car_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.4074,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": -1.8,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 180
+      }
+    }
+  },
+  "Car89": {
+    "VehicleType": "PhysXCar",
+    "PawnPath": "car1_blue_suv",
+    "X": 0,
+    "Y": 0,
+    "Z": -0.5211,
+    "Pitch": 0,
+    "Roll": 0,
+    "Yaw": 0,
+    "Cameras": {
+      "MyCamera0": {
+        "CaptureSettings": [
+          {
+            "ImageType": 0,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0,
+            "TargetGamma": 1
+          },
+          {
+            "ImageType": 1,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          },
+          {
+            "ImageType": 2,
+            "Width": 1920,
+            "Height": 1080,
+            "FOV_Degrees": 100,
+            "MotionBlurAmount": 0
+          }
+        ],
+        "X": 2,
+        "Y": 0,
+        "Z": -1,
+        "Pitch": 0,
+        "Roll": 0,
+        "Yaw": 0
+      }
+    }
+  }
+}

@@ -5,6 +5,7 @@
 
 报告：`docs/implementation_records/STEP_R2_09A_DETERMINISTIC_CPU_SERVICE_LIFECYCLE.md`；机器回执：`code/artifacts/audit/pi_jwm_r2_09a_deterministic_cpu_service_20261027/result.json`。
 <!-- END PIJWM R2-09A -->
+
 <!-- PIJWM R2-08 2026-10-27 -->
 ## 2026-10-27 — R2-08 任务3有界交付
 

@@ -3,6 +3,7 @@
 
 新增版本化工程配置、`deterministic_cpu_service_lifecycle_v1.py`、15 项专项测试、验收脚本和机器回执。服务按显式 RB/速率/时间区间计算并累计 integer delivery，任务请求与每个包独立推进，固定 RSU 处理和 Mock 状态可追溯。没有修改 AirFogSim、世界模型、checkpoint、正式 pending 参数或训练协议。
 <!-- END PIJWM R2-09A -->
+
 <!-- PIJWM R2-08 2026-10-27 -->
 ## 2026-10-27 — R2-08 场景合同与接口
 
@@ -103,6 +104,10 @@ R2-01 新增固定官方训练包限量准备入口、真实 PCD/来源清单与
 详见 [STEP_V2U4REAL_AIRFOGSIM_R1.md](implementation_records/STEP_V2U4REAL_AIRFOGSIM_R1.md)。这些条目只作导航，结论以执行证据为准。
 <!-- END V2U4REAL R1 -->
 
+
+## 2026-10-23 — 项目记忆与文件索引建立（无代码/实验变更）
+
+新增 `docs/PROJECT_MEMORY_AND_SOURCES.md`（研究笔记文件地图、来源优先级、阅读状态、冲突清单、上下文恢复流程）与全局 agent-dir 记忆 `C:\Users\Lenovo\.pi\agent\AGENTS.md`；在 `AGENTS.md` 加入「Project Memory and Context Recovery」一节并修正三处失效的研究笔记路径（`D:\shen\OB\科研\PIJWM` → `D:\shen\OB\科研\PKU\PIJWM`）。同时记录：当前研究方案依据 2026-10-23 组会 PPT 与 2026-10-21 组会记录，旧场景与 `00–06` 定义降为历史依据。未改动源码、配置、实验产物、Zotero 与 Obsidian，未执行 commit/push。
 
 <!-- STEP6.4N JOINT CLOSURE -->
 ## 2026-10-12 — STEP 6.4N 联合入口补验完成

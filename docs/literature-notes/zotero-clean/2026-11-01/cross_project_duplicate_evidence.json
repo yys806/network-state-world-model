@@ -1,0 +1,563 @@
+[
+  {
+    "keys": [
+      "4PFMSEHY",
+      "GAJYIJWW"
+    ],
+    "match_basis": "exact_normalized_doi",
+    "doi": "10.1109/twc.2025.3644600",
+    "records": [
+      {
+        "item": {
+          "key": "4PFMSEHY",
+          "version": 2917,
+          "itemType": "journalArticle",
+          "title": "Learning latent multimodal dynamics for optimized resource planning",
+          "date": "2026",
+          "extra": "file: Bou_Chaaya_2026_Latent_Multimodal_Dynamics_Resource_Planning.pdf\n影响因子: 10.3\n5年影响因子: 10.3\n中科院分区基础版: 工程技术2区\n中科院分区升级版: 计算机科学1区\n中科院升级版Top分区: 计算机科学TOP\n中科院升级版小类分区: 工程：电子与电气1区/电信学1区。\nJCI: 2.17\nESI: 计算机科学\nJCR分区: Q1\nEI: 是\nCCF: B",
+          "volume": "25",
+          "pages": "9591-9607",
+          "publicationTitle": "IEEE Transactions on Wireless Communications",
+          "DOI": "10.1109/twc.2025.3644600",
+          "journalAbbreviation": "IEEE Trans. Wireless Commun.",
+          "ISSN": "1536-1276",
+          "creators": [
+            {
+              "firstName": "Charbel",
+              "lastName": "Bou Chaaya",
+              "creatorType": "author"
+            },
+            {
+              "firstName": "Abanoub M.",
+              "lastName": "Girgis",
+              "creatorType": "author"
+            },
+            {
+              "firstName": "Mehdi",
+              "lastName": "Bennis",
+              "creatorType": "author"
+            }
+          ],
+          "tags": [
+            {
+              "tag": "imported:2026-10-16"
+            },
+            {
+              "tag": "PIJWM"
+            },
+            {
+              "tag": "PIJWM/角色/核心"
+            },
+            {
+              "tag": "PIJWM/全文/已核验PDF"
+            },
+            {
+              "tag": "PIJWM/证据/正式发表"
+            },
+            {
+              "tag": "PIJWM/主题/资源分配"
+            },
+            {
+              "tag": "PIJWM/主题/世界模型"
+            },
+            {
+              "tag": "/done"
+            }
+          ],
+          "collections": [
+            "EV5VZHH3"
+          ],
+          "relations": {},
+          "dateAdded": "2026-10-16T08:25:30Z",
+          "dateModified": "2026-10-21T15:22:10Z"
+        },
+        "children": [
+          {
+            "key": "RXF8LTU8",
+            "version": 2916,
+            "itemType": "attachment",
+            "title": "Full Text PDF",
+            "parentItem": "4PFMSEHY",
+            "linkMode": "imported_file",
+            "contentType": "application/pdf",
+            "charset": "",
+            "filename": "Bou_Chaaya_2026_Latent_Multimodal_Dynamics_Resource_Planning.pdf",
+            "lastRead": 1792596130,
+            "tags": [
+              {
+                "tag": "PIJWM"
+              }
+            ],
+            "relations": {},
+            "dateAdded": "2026-10-16T08:25:31Z",
+            "dateModified": "2026-10-21T15:22:10Z",
+            "mtime": 1792139132409,
+            "md5": "d61b6ea4bd50c303ced4c3971f69690c"
+          }
+        ],
+        "memberships": [
+          {
+            "key": "EV5VZHH3",
+            "name": "03_世界模型与状态预测",
+            "parent": "PXDR9FBZ"
+          }
+        ]
+      },
+      {
+        "item": {
+          "key": "GAJYIJWW",
+          "version": 1645,
+          "itemType": "journalArticle",
+          "title": "Learning latent multimodal dynamics for optimized resource planning",
+          "date": "2026",
+          "extra": "file: latent_multimodal_resource_planning.pdf\n影响因子: 10.3\n5年影响因子: 10.3\n中科院分区基础版: 工程技术2区\n中科院分区升级版: 计算机科学1区\n中科院升级版Top分区: 计算机科学TOP\n中科院升级版小类分区: 工程：电子与电气1区/电信学1区。\nJCI: 2.17\nESI: 计算机科学\nJCR分区: Q1\nEI: 是\nCCF: B",
+          "volume": "25",
+          "pages": "9591-9607",
+          "publicationTitle": "IEEE Transactions on Wireless Communications",
+          "DOI": "10.1109/twc.2025.3644600",
+          "journalAbbreviation": "IEEE Trans. Wireless Commun.",
+          "ISSN": "1536-1276",
+          "creators": [
+            {
+              "firstName": "Charbel",
+              "lastName": "Bou Chaaya",
+              "creatorType": "author"
+            },
+            {
+              "firstName": "Abanoub M.",
+              "lastName": "Girgis",
+              "creatorType": "author"
+            },
+            {
+              "firstName": "Mehdi",
+              "lastName": "Bennis",
+              "creatorType": "author"
+            }
+          ],
+          "tags": [
+            {
+              "tag": "imported:2026-10-16"
+            },
+            {
+              "tag": "RRM"
+            }
+          ],
+          "collections": [
+            "9PB38NLM"
+          ],
+          "relations": {},
+          "dateAdded": "2026-10-16T09:11:50Z",
+          "dateModified": "2026-10-16T09:12:37Z"
+        },
+        "children": [
+          {
+            "key": "TQDENEAD",
+            "version": 1613,
+            "itemType": "attachment",
+            "title": "Full Text PDF",
+            "parentItem": "GAJYIJWW",
+            "linkMode": "imported_file",
+            "contentType": "application/pdf",
+            "charset": "",
+            "filename": "latent_multimodal_resource_planning.pdf",
+            "tags": [
+              {
+                "tag": "RRM"
+              }
+            ],
+            "relations": {},
+            "dateAdded": "2026-10-16T09:11:51Z",
+            "dateModified": "2026-10-16T09:11:52Z",
+            "mtime": 1792141912853,
+            "md5": "82f21bc07df584aad9bc86e414bf59c1"
+          }
+        ],
+        "memberships": [
+          {
+            "key": "9PB38NLM",
+            "name": "通信与RRM",
+            "parent": "T44YNF9Y"
+          }
+        ]
+      }
+    ],
+    "action": "preserve_both_pending_key_specific_merge_approval",
+    "canonical_key": null,
+    "reason": "Both project relationships and attachment/notes must survive; no merge authorization tied to these keys yet."
+  },
+  {
+    "keys": [
+      "8L7P5YNN",
+      "H6CMFRKK"
+    ],
+    "match_basis": "exact_normalized_doi",
+    "doi": "10.1038/s41586-025-08744-2",
+    "records": [
+      {
+        "item": {
+          "key": "8L7P5YNN",
+          "version": 2020,
+          "itemType": "journalArticle",
+          "title": "Mastering diverse control tasks through world models",
+          "date": "2025",
+          "extra": "file: Hafner_2025_Nature_Mastering_diverse_control_tasks_through_.pdf\n影响因子: 56.1\n5年影响因子: 56.7\n中科院分区基础版: 综合性期刊1区\n中科院分区升级版: 综合性期刊1区\n中科院升级版Top分区: 综合性期刊TOP\n中科院升级版小类分区: 综合性期刊1区。\nJCI: 10.84\nESI: 多学科\nJCR分区: Q1\nCCF: 无（不在 CCF 目录）",
+          "volume": "640",
+          "pages": "647-653",
+          "publicationTitle": "Nature",
+          "DOI": "10.1038/s41586-025-08744-2",
+          "issue": "8059",
+          "journalAbbreviation": "Nature",
+          "ISSN": "0028-0836",
+          "creators": [
+            {
+              "firstName": "Danijar",
+              "lastName": "Hafner",
+              "creatorType": "author"
+            },
+            {
+              "firstName": "Jurgis",
+              "lastName": "Pasukonis",
+              "creatorType": "author"
+            },
+            {
+              "firstName": "Jimmy",
+              "lastName": "Ba",
+              "creatorType": "author"
+            },
+            {
+              "firstName": "Timothy",
+              "lastName": "Lillicrap",
+              "creatorType": "author"
+            }
+          ],
+          "tags": [
+            {
+              "tag": "imported:2026-10-16"
+            },
+            {
+              "tag": "PIJWM"
+            },
+            {
+              "tag": "PIJWM/角色/核心"
+            },
+            {
+              "tag": "PIJWM/全文/已核验PDF"
+            },
+            {
+              "tag": "PIJWM/证据/正式发表"
+            },
+            {
+              "tag": "PIJWM/主题/世界模型"
+            }
+          ],
+          "collections": [
+            "EV5VZHH3"
+          ],
+          "relations": {},
+          "dateAdded": "2026-10-16T08:25:34Z",
+          "dateModified": "2026-10-16T11:02:18Z"
+        },
+        "children": [
+          {
+            "key": "C29UHTAQ",
+            "version": 865,
+            "itemType": "attachment",
+            "title": "Full Text PDF",
+            "parentItem": "8L7P5YNN",
+            "linkMode": "imported_file",
+            "contentType": "application/pdf",
+            "charset": "",
+            "filename": "Hafner_2025_Nature_Mastering_diverse_control_tasks_through_.pdf",
+            "tags": [
+              {
+                "tag": "PIJWM"
+              }
+            ],
+            "relations": {},
+            "dateAdded": "2026-10-16T08:25:34Z",
+            "dateModified": "2026-10-16T08:25:41Z",
+            "mtime": 1792139141198,
+            "md5": "3d389f493d2f73b9c6c6f733fa409494"
+          }
+        ],
+        "memberships": [
+          {
+            "key": "EV5VZHH3",
+            "name": "03_世界模型与状态预测",
+            "parent": "PXDR9FBZ"
+          }
+        ]
+      },
+      {
+        "item": {
+          "key": "H6CMFRKK",
+          "version": 1736,
+          "itemType": "journalArticle",
+          "title": "Mastering diverse control tasks through world models",
+          "date": "2025",
+          "extra": "file: dreamerv3.pdf\n影响因子: 56.1\n5年影响因子: 56.7\n中科院分区基础版: 综合性期刊1区\n中科院分区升级版: 综合性期刊1区\n中科院升级版Top分区: 综合性期刊TOP\n中科院升级版小类分区: 综合性期刊1区。\nJCI: 10.84\nESI: 多学科\nJCR分区: Q1\nCCF: 无（不在 CCF 目录）",
+          "volume": "640",
+          "pages": "647-653",
+          "publicationTitle": "Nature",
+          "DOI": "10.1038/s41586-025-08744-2",
+          "issue": "8059",
+          "journalAbbreviation": "Nature",
+          "ISSN": "0028-0836",
+          "creators": [
+            {
+              "firstName": "Danijar",
+              "lastName": "Hafner",
+              "creatorType": "author"
+            },
+            {
+              "firstName": "Jurgis",
+              "lastName": "Pasukonis",
+              "creatorType": "author"
+            },
+            {
+              "firstName": "Jimmy",
+              "lastName": "Ba",
+              "creatorType": "author"
+            },
+            {
+              "firstName": "Timothy",
+              "lastName": "Lillicrap",
+              "creatorType": "author"
+            }
+          ],
+          "tags": [
+            {
+              "tag": "imported:2026-10-16"
+            },
+            {
+              "tag": "RRM"
+            }
+          ],
+          "collections": [
+            "8G4M5V4T"
+          ],
+          "relations": {},
+          "dateAdded": "2026-10-16T09:10:34Z",
+          "dateModified": "2026-10-16T09:21:05Z"
+        },
+        "children": [
+          {
+            "key": "39FLBAW4",
+            "version": 2849,
+            "itemType": "attachment",
+            "title": "Full Text PDF",
+            "parentItem": "H6CMFRKK",
+            "linkMode": "imported_file",
+            "contentType": "application/pdf",
+            "charset": "",
+            "filename": "dreamerv3.pdf",
+            "tags": [
+              {
+                "tag": "RRM"
+              }
+            ],
+            "relations": {},
+            "dateAdded": "2026-10-16T09:10:34Z",
+            "dateModified": "2026-10-16T09:10:35Z",
+            "mtime": 1792141835118,
+            "md5": "b9fcfa87ec38271e803069cb5c432313"
+          }
+        ],
+        "memberships": [
+          {
+            "key": "8G4M5V4T",
+            "name": "世界模型与规划",
+            "parent": "T44YNF9Y"
+          }
+        ]
+      }
+    ],
+    "action": "preserve_both_pending_key_specific_merge_approval",
+    "canonical_key": null,
+    "reason": "Both project relationships and attachment/notes must survive; no merge authorization tied to these keys yet."
+  },
+  {
+    "keys": [
+      "2BTIMUCB",
+      "83AZUBUR"
+    ],
+    "match_basis": "exact_normalized_doi",
+    "doi": "10.1109/lwc.2024.3510943",
+    "records": [
+      {
+        "item": {
+          "key": "2BTIMUCB",
+          "version": 1985,
+          "itemType": "journalArticle",
+          "title": "Learning latent wireless dynamics from channel state information",
+          "date": "2025",
+          "extra": "file: Chaaya_2024_IWCL_Learning_Latent_Wireless_Dynamics_From_C.pdf\n影响因子: 5.1\n5年影响因子: 5.3\n中科院分区基础版: 工程技术2区\n中科院分区升级版: 计算机科学3区\n中科院升级版小类分区: 计算机：信息系统3区/工程：电子与电气3区/电信学3区。\nJCI: 1.18\nESI: 计算机科学\nJCR分区: Q1\nEI: 是\nCCF: 无（不在 CCF 目录）",
+          "volume": "14",
+          "pages": "489-493",
+          "publicationTitle": "IEEE Wireless Communications Letters",
+          "DOI": "10.1109/lwc.2024.3510943",
+          "issue": "2",
+          "journalAbbreviation": "IEEE Wireless Commun. Lett.",
+          "ISSN": "2162-2337",
+          "creators": [
+            {
+              "firstName": "Charbel",
+              "lastName": "Bou Chaaya",
+              "creatorType": "author"
+            },
+            {
+              "firstName": "Abanoub M.",
+              "lastName": "Girgis",
+              "creatorType": "author"
+            },
+            {
+              "firstName": "Mehdi",
+              "lastName": "Bennis",
+              "creatorType": "author"
+            }
+          ],
+          "tags": [
+            {
+              "tag": "imported:2026-10-16"
+            },
+            {
+              "tag": "PIJWM"
+            },
+            {
+              "tag": "PIJWM/角色/核心"
+            },
+            {
+              "tag": "PIJWM/全文/已核验PDF"
+            },
+            {
+              "tag": "PIJWM/证据/正式发表"
+            },
+            {
+              "tag": "PIJWM/主题/世界模型"
+            },
+            {
+              "tag": "PIJWM/主题/数据与测量"
+            }
+          ],
+          "collections": [
+            "EV5VZHH3"
+          ],
+          "relations": {},
+          "dateAdded": "2026-10-16T08:25:32Z",
+          "dateModified": "2026-10-16T11:01:35Z"
+        },
+        "children": [
+          {
+            "key": "KWFTJTYG",
+            "version": 862,
+            "itemType": "attachment",
+            "title": "Full Text PDF",
+            "parentItem": "2BTIMUCB",
+            "linkMode": "imported_file",
+            "contentType": "application/pdf",
+            "charset": "",
+            "filename": "Chaaya_2024_IWCL_Learning_Latent_Wireless_Dynamics_From_C.pdf",
+            "tags": [
+              {
+                "tag": "PIJWM"
+              }
+            ],
+            "relations": {},
+            "dateAdded": "2026-10-16T08:25:32Z",
+            "dateModified": "2026-10-16T08:25:34Z",
+            "mtime": 1792139134778,
+            "md5": "a3f596519c826091172cf04ebe5cdbd9"
+          }
+        ],
+        "memberships": [
+          {
+            "key": "EV5VZHH3",
+            "name": "03_世界模型与状态预测",
+            "parent": "PXDR9FBZ"
+          }
+        ]
+      },
+      {
+        "item": {
+          "key": "83AZUBUR",
+          "version": 1750,
+          "itemType": "journalArticle",
+          "title": "Learning latent wireless dynamics from channel state information",
+          "date": "2025",
+          "extra": "file: csi_jepa.pdf\n影响因子: 5.1\n5年影响因子: 5.3\n中科院分区基础版: 工程技术2区\n中科院分区升级版: 计算机科学3区\n中科院升级版小类分区: 计算机：信息系统3区/工程：电子与电气3区/电信学3区。\nJCI: 1.18\nESI: 计算机科学\nJCR分区: Q1\nEI: 是\nCCF: 无（不在 CCF 目录）",
+          "volume": "14",
+          "pages": "489-493",
+          "publicationTitle": "IEEE Wireless Communications Letters",
+          "DOI": "10.1109/lwc.2024.3510943",
+          "issue": "2",
+          "journalAbbreviation": "IEEE Wireless Commun. Lett.",
+          "ISSN": "2162-2337",
+          "creators": [
+            {
+              "firstName": "Charbel",
+              "lastName": "Bou Chaaya",
+              "creatorType": "author"
+            },
+            {
+              "firstName": "Abanoub M.",
+              "lastName": "Girgis",
+              "creatorType": "author"
+            },
+            {
+              "firstName": "Mehdi",
+              "lastName": "Bennis",
+              "creatorType": "author"
+            }
+          ],
+          "tags": [
+            {
+              "tag": "imported:2026-10-16"
+            },
+            {
+              "tag": "RRM"
+            }
+          ],
+          "collections": [
+            "9PB38NLM"
+          ],
+          "relations": {},
+          "dateAdded": "2026-10-16T09:11:44Z",
+          "dateModified": "2026-10-16T09:21:09Z"
+        },
+        "children": [
+          {
+            "key": "LPDICHE9",
+            "version": 1605,
+            "itemType": "attachment",
+            "title": "Full Text PDF",
+            "parentItem": "83AZUBUR",
+            "linkMode": "imported_file",
+            "contentType": "application/pdf",
+            "charset": "",
+            "filename": "csi_jepa.pdf",
+            "tags": [
+              {
+                "tag": "RRM"
+              }
+            ],
+            "relations": {},
+            "dateAdded": "2026-10-16T09:11:44Z",
+            "dateModified": "2026-10-16T09:11:46Z",
+            "mtime": 1792141906421,
+            "md5": "a3f596519c826091172cf04ebe5cdbd9"
+          }
+        ],
+        "memberships": [
+          {
+            "key": "9PB38NLM",
+            "name": "通信与RRM",
+            "parent": "T44YNF9Y"
+          }
+        ]
+      }
+    ],
+    "action": "preserve_both_pending_key_specific_merge_approval",
+    "canonical_key": null,
+    "reason": "Both project relationships and attachment/notes must survive; no merge authorization tied to these keys yet."
+  }
+]

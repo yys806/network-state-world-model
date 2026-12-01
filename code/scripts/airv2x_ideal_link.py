@@ -77,6 +77,7 @@ _IFD.__getitem__ = _det_getitem
 BLK = 48                    # 特征格边长（48 × 0.4 m = 19.2 m）
 MODE = "identity"
 STATS = {}
+DUMP_DIR = None
 
 
 def sha(t):
@@ -190,6 +191,13 @@ def run_mode(mode, ds, model, max_frames):
         P = common_utils.torch_tensor_to_numpy(pb)
         S = common_utils.torch_tensor_to_numpy(ps)
         preds.append(hashlib.sha1(P.tobytes() + S.tobytes()).hexdigest())
+        if DUMP_DIR:
+            os.makedirs(DUMP_DIR, exist_ok=True)
+            np.savez(os.path.join(DUMP_DIR, f"{mode}_f{i:03d}.npz"),
+                     gt_all=np.asarray(gb.detach().cpu().numpy(), dtype=np.float32),
+                     boxes=np.asarray(P, dtype=np.float32),
+                     scores=np.asarray(S, dtype=np.float32),
+                     gt=np.asarray(G, dtype=np.float32))
         dp = list(common_utils.convert_format(P))
         gp = list(common_utils.convert_format(G))
         M = np.zeros((len(P), len(G)))
@@ -236,8 +244,11 @@ def main():
     ap.add_argument("--model", required=True)
     ap.add_argument("--frames", type=int, default=0)
     ap.add_argument("--modes", default="identity,int8_blk,int8_global")
+    ap.add_argument("--dump-boxes", default="")
     ap.add_argument("--out", default="/mnt/d/shen/PKU/PIJWM/code/artifacts/ideal_link.json")
     a = ap.parse_args()
+    global DUMP_DIR
+    DUMP_DIR = a.dump_boxes or None
 
     os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
     torch.manual_seed(0)

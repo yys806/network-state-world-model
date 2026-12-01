@@ -1,0 +1,121 @@
+{
+  "checked_doi_count": 94,
+  "records": [
+    {
+      "item_key": "3MFDIRK8",
+      "title": "Graph Neural Networks for Wireless Communications: From Theory to Practice",
+      "doi": "10.1109/twc.2022.3219840",
+      "authority_source": "https://api.crossref.org/works/10.1109%2Ftwc.2022.3219840",
+      "issues": [
+        {
+          "field": "date_year",
+          "current": "2022",
+          "authority_years": [
+            "2023"
+          ],
+          "note": "online/issue/preprint dates may differ; not automatically an error"
+        }
+      ],
+      "action": "review"
+    },
+    {
+      "item_key": "MU9TZL9S",
+      "title": "Modeling relational data with graph convolutional networks",
+      "doi": "10.1007/978-3-319-93417-4_38",
+      "authority_source": "https://api.crossref.org/works/10.1007/978-3-319-93417-4_38",
+      "issues": [
+        {
+          "field": "venue_or_record_type",
+          "current": "arXiv",
+          "authority": "Lecture Notes in Computer Science The Semantic Web",
+          "note": "conference/preprint/final versions require interpretation"
+        }
+      ],
+      "action": "review"
+    },
+    {
+      "item_key": "9YHSQ67Y",
+      "title": "Zhuang 2022 KDDM uncertainty quantification of sparse tra",
+      "doi": "10.1145/3534678.3539093",
+      "authority_source": "https://api.crossref.org/works/10.1145/3534678.3539093",
+      "issues": [
+        {
+          "field": "title",
+          "current": "Zhuang 2022 KDDM uncertainty quantification of sparse tra",
+          "authority": "Uncertainty Quantification of Sparse Travel Demand Prediction with Spatial-Temporal Graph Neural Networks",
+          "similarity": 0.5034965034965035
+        }
+      ],
+      "action": "review"
+    },
+    {
+      "item_key": "26MWELTC",
+      "title": "Dependency-aware task offloading in multi-UAV assisted collaborative mobile edge computing",
+      "doi": "10.1109/ecnct70535.2026.11661443",
+      "authority_source": "https://api.crossref.org/works/10.1109/ecnct70535.2026.11661443",
+      "issues": [
+        {
+          "field": "title",
+          "current": "Dependency-aware task offloading in multi-UAV assisted collaborative mobile edge computing",
+          "authority": "Collaborative Task Offloading Optimization in Multi-UAV-Assisted Mobile Edge Computing",
+          "similarity": 0.7096774193548387
+        },
+        {
+          "field": "first_author",
+          "current": "Zhao",
+          "authority": "Zhu"
+        }
+      ],
+      "action": "review"
+    },
+    {
+      "item_key": "7B8X48TK",
+      "title": "ENGNN: A General Edge-Update Empowered GNN Architecture for Radio Resource Management in Wireless Networks",
+      "doi": "10.1109/twc.2023.3325735",
+      "authority_source": "https://api.crossref.org/works/10.1109/twc.2023.3325735",
+      "issues": [
+        {
+          "field": "date_year",
+          "current": "2022",
+          "authority_years": [
+            "2024"
+          ],
+          "note": "online/issue/preprint dates may differ; not automatically an error"
+        }
+      ],
+      "action": "review"
+    },
+    {
+      "item_key": "33BXG9ZQ",
+      "title": "Li 2021 INCS deep reinforcement learning for computat",
+      "doi": "10.3390/s21196499",
+      "authority_source": "https://api.crossref.org/works/10.3390/s21196499",
+      "issues": [
+        {
+          "field": "title",
+          "current": "Li 2021 INCS deep reinforcement learning for computat",
+          "authority": "Deep Reinforcement Learning for Computation Offloading and Resource Allocation in Unmanned-Aerial-Vehicle Assisted Edge Computing",
+          "similarity": 0.45
+        }
+      ],
+      "action": "review"
+    },
+    {
+      "item_key": "KQXI4GWD",
+      "title": "AirFogSim: A Light-Weight and Modular Simulator for UAV-Integrated Vehicular Fog Computing",
+      "doi": "10.1109/tmc.2025.3641373",
+      "authority_source": "https://api.crossref.org/works/10.1109%2Ftmc.2025.3641373",
+      "issues": [
+        {
+          "field": "date_year",
+          "current": "2025",
+          "authority_years": [
+            "2026"
+          ],
+          "note": "online/issue/preprint dates may differ; not automatically an error"
+        }
+      ],
+      "action": "review"
+    }
+  ]
+}

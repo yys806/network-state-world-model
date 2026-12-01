@@ -1,0 +1,79 @@
+{
+  "key": "26MWELTC",
+  "version": 3281,
+  "itemType": "preprint",
+  "title": "Dependency-aware task offloading in multi-UAV assisted collaborative mobile edge computing",
+  "date": "2025",
+  "url": "https://arxiv.org/abs/2510.20149",
+  "extra": "Conference Name: 2026 8th International Conference on Electronics and Communication, Network and Computer Technology (ECNCT)\nProceedings Title: 2026 8th International Conference on Electronics and Communication, Network and Computer Technology (ECNCT)\nfile: Zhao 等 - Dependency-aware task offloading in multi-UAV assisted collaborative mobile edge computing.pdf\n影响因子: 无\nJCR分区: 无\n中科院分区基础版: 无\n中科院分区升级版: 无\nCCF: 无（会议/预印本）\n文献身份核验: VERIFIED，原文arXiv:2510.20149v2与DataCite题名及五位作者一致；2026-11-01。\nDOI冲突历史: 原10.1109/ecnct70535.2026.11661443属于Zhu/Wang另一篇论文，原会议/2026年份错配；本条保留为arXiv预印本。",
+  "DOI": "10.48550/arXiv.2510.20149",
+  "repository": "arXiv",
+  "creators": [
+    {
+      "firstName": "Zhenyu",
+      "lastName": "Zhao",
+      "creatorType": "author"
+    },
+    {
+      "firstName": "Xiaoxia",
+      "lastName": "Xu",
+      "creatorType": "author"
+    },
+    {
+      "firstName": "Tiankui",
+      "lastName": "Zhang",
+      "creatorType": "author"
+    },
+    {
+      "firstName": "Junjie",
+      "lastName": "Li",
+      "creatorType": "author"
+    },
+    {
+      "firstName": "Yuanwei",
+      "lastName": "Liu",
+      "creatorType": "author"
+    }
+  ],
+  "tags": [
+    {
+      "tag": "imported:2026-10-16"
+    },
+    {
+      "tag": "PIJWM"
+    },
+    {
+      "tag": "PIJWM/角色/核心"
+    },
+    {
+      "tag": "PIJWM/全文/已核验PDF"
+    },
+    {
+      "tag": "PIJWM/证据/破格"
+    },
+    {
+      "tag": "PIJWM/证据/预印本"
+    },
+    {
+      "tag": "PIJWM/主题/低空空地网络"
+    },
+    {
+      "tag": "PIJWM/主题/评价指标"
+    },
+    {
+      "tag": "PIJWM/主题/任务卸载"
+    },
+    {
+      "tag": "PIJWM/主题/任务依赖DAG"
+    },
+    {
+      "tag": "PIJWM/主题/资源分配"
+    }
+  ],
+  "collections": [
+    "CI9HW9D9"
+  ],
+  "relations": {},
+  "dateAdded": "2026-10-16T08:25:55Z",
+  "dateModified": "2026-11-01T12:53:13Z"
+}

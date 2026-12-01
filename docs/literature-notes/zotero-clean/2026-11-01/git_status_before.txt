@@ -1,0 +1,53 @@
+ M AGENTS.md
+ M AI_CONTEXT/00_PROJECT_STATE.md
+ M AI_CONTEXT/03_DATA_FLOW.md
+ M AI_CONTEXT/04_MODULE_MAP.md
+ M AI_CONTEXT/05_EXPERIMENTS.md
+ M AI_CONTEXT/07_KNOWN_ISSUES.md
+ M AI_CONTEXT/08_CHANGELOG.md
+ D doc/literature-notes/Feng_2025_ICML_Graph_World_Model.txt
+ D doc/literature-notes/Hajiramezanali_2019_Variational_Graph_Recurrent_Neural_Netwo.txt
+ D doc/literature-notes/Karacelebi_2026_ArXivOrg_Learning_Ad_Hoc_Network_Dynamics_via_Gra.txt
+ D doc/literature-notes/PDF_SHA256SUMS.txt
+ D doc/literature-notes/PI-JWM_v8_literature_map.md
+ D doc/literature-notes/PIJWM数据集兼容性矩阵.md
+ D doc/literature-notes/PIJWM文献管理说明.md
+ D doc/literature-notes/PIJWM方法证据矩阵.md
+ D doc/literature-notes/README.md
+ D doc/literature-notes/文献索引.csv
+ D doc/literature-notes/文献索引.md
+ D doc/literature-notes/新增7篇精读汇总_20260826.md
+ D doc/literature-notes/新增7篇精读笔记_20260826.jsonl
+ D doc/literature-notes/本地文献库状态.json
+ D doc/literature-notes/本地文献库验收.json
+ D doc/literature-notes/需要手动下载.md
+ M docs/ARCHITECTURE.md
+ M docs/CHANGELOG.md
+ M docs/EXPERIMENT_INDEX.md
+ M docs/PROJECT_INDEX.md
+ M docs/RESEARCH_STATUS.md
+ M docs/RESULTS_INDEX.md
+ M docs/registries/generated/registry_summary.json
+ M docs/registries/generated/tracked_file_inventory.csv
+ D findings.md
+ D paper/README.md
+ D paper/archive/pi_jwm_ton_draft_zh/IEEEtran.cls
+ D paper/archive/pi_jwm_ton_draft_zh/pi_jwm_ton_draft_zh.pdf
+ D paper/archive/pi_jwm_ton_draft_zh/pi_jwm_ton_draft_zh.tex
+ D progress.md
+ D task_plan.md
+ M 记录/工作日志/findings.md
+ M 记录/工作日志/progress.md
+ M 记录/工作日志/task_plan.md
+ M 记录/本地计划表.md
+?? code/scripts/deploy_step6_4j_bundle_v1.py
+?? code/scripts/deploy_step6_4j_bundle_v1_29454.py
+?? code/scripts/deploy_step6_4j_remote_v1.py
+?? code/scripts/fig4_frozen_checkpoint_readonly_validation_20261014.py
+?? code/scripts/generate_meeting_figures_20261014.py
+?? code/scripts/generate_meeting_figures_20261014_v2.py
+?? code/scripts/plot_meeting_world_model_figures_20261012.py
+?? code/scripts/plot_step5_3e_tiny_overfit.py
+?? code/scripts/probe_step6_4j_remote_v1.py
+?? code/scripts/probe_step6_4j_remote_v1_29454.py
+?? docs/PROJECT_MEMORY_AND_SOURCES.md

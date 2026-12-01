@@ -1,0 +1,174 @@
+{
+  "source": "https://api.datacite.org/dois/10.48550/arXiv.2510.20149",
+  "record": {
+    "doi": "10.48550/arxiv.2510.20149",
+    "prefix": "10.48550",
+    "suffix": "arxiv.2510.20149",
+    "identifiers": [
+      {
+        "identifier": "2510.20149",
+        "identifierType": "arXiv"
+      }
+    ],
+    "alternateIdentifiers": [
+      {
+        "alternateIdentifierType": "arXiv",
+        "alternateIdentifier": "2510.20149"
+      }
+    ],
+    "creators": [
+      {
+        "name": "Zhao, Zhenyu",
+        "nameType": "Personal",
+        "givenName": "Zhenyu",
+        "familyName": "Zhao",
+        "affiliation": [],
+        "nameIdentifiers": []
+      },
+      {
+        "name": "Xu, Xiaoxia",
+        "nameType": "Personal",
+        "givenName": "Xiaoxia",
+        "familyName": "Xu",
+        "affiliation": [],
+        "nameIdentifiers": []
+      },
+      {
+        "name": "Zhang, Tiankui",
+        "nameType": "Personal",
+        "givenName": "Tiankui",
+        "familyName": "Zhang",
+        "affiliation": [],
+        "nameIdentifiers": []
+      },
+      {
+        "name": "Li, Junjie",
+        "nameType": "Personal",
+        "givenName": "Junjie",
+        "familyName": "Li",
+        "affiliation": [],
+        "nameIdentifiers": []
+      },
+      {
+        "name": "Liu, Yuanwei",
+        "nameType": "Personal",
+        "givenName": "Yuanwei",
+        "familyName": "Liu",
+        "affiliation": [],
+        "nameIdentifiers": []
+      }
+    ],
+    "titles": [
+      {
+        "title": "Dependency-Aware Task Offloading in Multi-UAV Assisted Collaborative Mobile Edge Computing"
+      }
+    ],
+    "publisher": "arXiv",
+    "container": {},
+    "publicationYear": 2025,
+    "subjects": [
+      {
+        "lang": "en",
+        "subject": "Computers and Society (cs.CY)",
+        "subjectScheme": "arXiv"
+      },
+      {
+        "subject": "FOS: Computer and information sciences",
+        "subjectScheme": "Fields of Science and Technology (FOS)"
+      },
+      {
+        "subject": "FOS: Computer and information sciences",
+        "schemeUri": "http://www.oecd.org/science/inno/38235147.pdf",
+        "subjectScheme": "Fields of Science and Technology (FOS)"
+      }
+    ],
+    "contributors": [],
+    "dates": [
+      {
+        "date": "2025-10-23T02:55:40Z",
+        "dateType": "Submitted",
+        "dateInformation": "v1"
+      },
+      {
+        "date": "2025-10-24T00:19:25Z",
+        "dateType": "Updated",
+        "dateInformation": "v1"
+      },
+      {
+        "date": "2025-10-24T01:51:21Z",
+        "dateType": "Submitted",
+        "dateInformation": "v2"
+      },
+      {
+        "date": "2025-10-27T00:16:34Z",
+        "dateType": "Updated",
+        "dateInformation": "v2"
+      },
+      {
+        "date": "2025-10",
+        "dateType": "Available",
+        "dateInformation": "v1"
+      },
+      {
+        "date": "2025",
+        "dateType": "Issued"
+      }
+    ],
+    "language": null,
+    "types": {
+      "ris": "GEN",
+      "bibtex": "misc",
+      "citeproc": "article",
+      "schemaOrg": "CreativeWork",
+      "resourceType": "Article",
+      "resourceTypeGeneral": "Preprint"
+    },
+    "relatedIdentifiers": [],
+    "relatedItems": [],
+    "sizes": [],
+    "formats": [],
+    "version": "2",
+    "rightsList": [
+      {
+        "rights": "arXiv.org perpetual, non-exclusive license",
+        "rightsUri": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+      }
+    ],
+    "descriptions": [
+      {
+        "description": "This paper proposes a novel multi-unmanned aerial vehicle (UAV) assisted collaborative mobile edge computing (MEC) framework, where the computing tasks of terminal devices (TDs) can be decomposed into serial or parallel sub-tasks and offloaded to collaborative UAVs. We first model the dependencies among all sub-tasks as a directed acyclic graph (DAG) and design a two-timescale frame structure to decouple the sub-task interdependencies for sub-task scheduling. Then, a joint sub-task offloading, computational resource allocation, and UAV trajectories optimization problem is formulated, which aims to minimize the system cost, i.e., the weighted sum of the task completion delay and the system energy consumption. To solve this non-convex mixed-integer nonlinear programming (MINLP) problem, a penalty dual decomposition and successive convex approximation (PDD-SCA) algorithm is developed. Particularly, the original MINLP problem is equivalently transferred into a continuous form relying on PDD theory. By decoupling the resulting problem into three nested subproblems, the SCA method is further combined to recast the non-convex components and obtain desirable solutions. Numerical results demonstrate that: 1) Compared to the benchmark algorithms, the proposed scheme can significantly reduce the system cost, and thus realize an improved trade-off between task latency and energy consumption; 2) The proposed algorithm can achieve an efficient workload balancing for distributed computation across multiple UAVs.",
+        "descriptionType": "Abstract"
+      },
+      {
+        "description": "Preprint version. Under review for possible publication in IEEE Transactions on Vehicular Technology",
+        "descriptionType": "Other"
+      }
+    ],
+    "geoLocations": [],
+    "fundingReferences": [],
+    "xml": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHJlc291cmNlIHhtbG5zPSJodHRwOi8vZGF0YWNpdGUub3JnL3NjaGVtYS9rZXJuZWwtNCIgeG1sbnM6eHNpPSJodHRwOi8vd3d3LnczLm9yZy8yMDAxL1hNTFNjaGVtYS1pbnN0YW5jZSIgeHNpOnNjaGVtYUxvY2F0aW9uPSJodHRwOi8vZGF0YWNpdGUub3JnL3NjaGVtYS9rZXJuZWwtNCBodHRwOi8vc2NoZW1hLmRhdGFjaXRlLm9yZy9tZXRhL2tlcm5lbC00LjMvbWV0YWRhdGEueHNkIj4KICA8aWRlbnRpZmllciBpZGVudGlmaWVyVHlwZT0iRE9JIj4xMC40ODU1MC9BUlhJVi4yNTEwLjIwMTQ5PC9pZGVudGlmaWVyPgogIDxhbHRlcm5hdGVJZGVudGlmaWVycz4KICAgIDxhbHRlcm5hdGVJZGVudGlmaWVyIGFsdGVybmF0ZUlkZW50aWZpZXJUeXBlPSJhclhpdiI+MjUxMC4yMDE0OTwvYWx0ZXJuYXRlSWRlbnRpZmllcj4KICA8L2FsdGVybmF0ZUlkZW50aWZpZXJzPgogIDxjcmVhdG9ycz4KICAgIDxjcmVhdG9yPgogICAgICA8Y3JlYXRvck5hbWUgbmFtZVR5cGU9IlBlcnNvbmFsIj5aaGFvLCBaaGVueXU8L2NyZWF0b3JOYW1lPgogICAgICA8Z2l2ZW5OYW1lPlpoZW55dTwvZ2l2ZW5OYW1lPgogICAgICA8ZmFtaWx5TmFtZT5aaGFvPC9mYW1pbHlOYW1lPgogICAgPC9jcmVhdG9yPgogICAgPGNyZWF0b3I+CiAgICAgIDxjcmVhdG9yTmFtZSBuYW1lVHlwZT0iUGVyc29uYWwiPlh1LCBYaWFveGlhPC9jcmVhdG9yTmFtZT4KICAgICAgPGdpdmVuTmFtZT5YaWFveGlhPC9naXZlbk5hbWU+CiAgICAgIDxmYW1pbHlOYW1lPlh1PC9mYW1pbHlOYW1lPgogICAgPC9jcmVhdG9yPgogICAgPGNyZWF0b3I+CiAgICAgIDxjcmVhdG9yTmFtZSBuYW1lVHlwZT0iUGVyc29uYWwiPlpoYW5nLCBUaWFua3VpPC9jcmVhdG9yTmFtZT4KICAgICAgPGdpdmVuTmFtZT5UaWFua3VpPC9naXZlbk5hbWU+CiAgICAgIDxmYW1pbHlOYW1lPlpoYW5nPC9mYW1pbHlOYW1lPgogICAgPC9jcmVhdG9yPgogICAgPGNyZWF0b3I+CiAgICAgIDxjcmVhdG9yTmFtZSBuYW1lVHlwZT0iUGVyc29uYWwiPkxpLCBKdW5qaWU8L2NyZWF0b3JOYW1lPgogICAgICA8Z2l2ZW5OYW1lPkp1bmppZTwvZ2l2ZW5OYW1lPgogICAgICA8ZmFtaWx5TmFtZT5MaTwvZmFtaWx5TmFtZT4KICAgIDwvY3JlYXRvcj4KICAgIDxjcmVhdG9yPgogICAgICA8Y3JlYXRvck5hbWUgbmFtZVR5cGU9IlBlcnNvbmFsIj5MaXUsIFl1YW53ZWk8L2NyZWF0b3JOYW1lPgogICAgICA8Z2l2ZW5OYW1lPll1YW53ZWk8L2dpdmVuTmFtZT4KICAgICAgPGZhbWlseU5hbWU+TGl1PC9mYW1pbHlOYW1lPgogICAgPC9jcmVhdG9yPgogIDwvY3JlYXRvcnM+CiAgPHRpdGxlcz4KICAgIDx0aXRsZT5EZXBlbmRlbmN5LUF3YXJlIFRhc2sgT2ZmbG9hZGluZyBpbiBNdWx0aS1VQVYgQXNzaXN0ZWQgQ29sbGFib3JhdGl2ZSBNb2JpbGUgRWRnZSBDb21wdXRpbmc8L3RpdGxlPgogIDwvdGl0bGVzPgogIDxwdWJsaXNoZXI+YXJYaXY8L3B1Ymxpc2hlcj4KICA8cHVibGljYXRpb25ZZWFyPjIwMjU8L3B1YmxpY2F0aW9uWWVhcj4KICA8c3ViamVjdHM+CiAgICA8c3ViamVjdCB4bWw6bGFuZz0iZW4iIHN1YmplY3RTY2hlbWU9ImFyWGl2Ij5Db21wdXRlcnMgYW5kIFNvY2lldHkgKGNzLkNZKTwvc3ViamVjdD4KICAgIDxzdWJqZWN0IHN1YmplY3RTY2hlbWU9IkZpZWxkcyBvZiBTY2llbmNlIGFuZCBUZWNobm9sb2d5IChGT1MpIj5GT1M6IENvbXB1dGVyIGFuZCBpbmZvcm1hdGlvbiBzY2llbmNlczwvc3ViamVjdD4KICA8L3N1YmplY3RzPgogIDxkYXRlcz4KICAgIDxkYXRlIGRhdGVUeXBlPSJTdWJtaXR0ZWQiIGRhdGVJbmZvcm1hdGlvbj0idjEiPjIwMjUtMTAtMjNUMDI6NTU6NDBaPC9kYXRlPgogICAgPGRhdGUgZGF0ZVR5cGU9IlVwZGF0ZWQiIGRhdGVJbmZvcm1hdGlvbj0idjEiPjIwMjUtMTAtMjRUMDA6MTk6MjVaPC9kYXRlPgogICAgPGRhdGUgZGF0ZVR5cGU9IlN1Ym1pdHRlZCIgZGF0ZUluZm9ybWF0aW9uPSJ2MiI+MjAyNS0xMC0yNFQwMTo1MToyMVo8L2RhdGU+CiAgICA8ZGF0ZSBkYXRlVHlwZT0iVXBkYXRlZCIgZGF0ZUluZm9ybWF0aW9uPSJ2MiI+MjAyNS0xMC0yN1QwMDoxNjozNFo8L2RhdGU+CiAgICA8ZGF0ZSBkYXRlVHlwZT0iQXZhaWxhYmxlIiBkYXRlSW5mb3JtYXRpb249InYxIj4yMDI1LTEwPC9kYXRlPgogIDwvZGF0ZXM+CiAgPHJlc291cmNlVHlwZSByZXNvdXJjZVR5cGVHZW5lcmFsPSJQcmVwcmludCI+QXJ0aWNsZTwvcmVzb3VyY2VUeXBlPgogIDx2ZXJzaW9uPjI8L3ZlcnNpb24+CiAgPHJpZ2h0c0xpc3Q+CiAgICA8cmlnaHRzIHJpZ2h0c1VSST0iaHR0cDovL2FyeGl2Lm9yZy9saWNlbnNlcy9ub25leGNsdXNpdmUtZGlzdHJpYi8xLjAvIj5hclhpdi5vcmcgcGVycGV0dWFsLCBub24tZXhjbHVzaXZlIGxpY2Vuc2U8L3JpZ2h0cz4KICA8L3JpZ2h0c0xpc3Q+CiAgPGRlc2NyaXB0aW9ucz4KICAgIDxkZXNjcmlwdGlvbiBkZXNjcmlwdGlvblR5cGU9IkFic3RyYWN0Ij5UaGlzIHBhcGVyIHByb3Bvc2VzIGEgbm92ZWwgbXVsdGktdW5tYW5uZWQgYWVyaWFsIHZlaGljbGUgKFVBVikgYXNzaXN0ZWQgY29sbGFib3JhdGl2ZSBtb2JpbGUgZWRnZSBjb21wdXRpbmcgKE1FQykgZnJhbWV3b3JrLCB3aGVyZSB0aGUgY29tcHV0aW5nIHRhc2tzIG9mIHRlcm1pbmFsIGRldmljZXMgKFREcykgY2FuIGJlIGRlY29tcG9zZWQgaW50byBzZXJpYWwgb3IgcGFyYWxsZWwgc3ViLXRhc2tzIGFuZCBvZmZsb2FkZWQgdG8gY29sbGFib3JhdGl2ZSBVQVZzLiBXZSBmaXJzdCBtb2RlbCB0aGUgZGVwZW5kZW5jaWVzIGFtb25nIGFsbCBzdWItdGFza3MgYXMgYSBkaXJlY3RlZCBhY3ljbGljIGdyYXBoIChEQUcpIGFuZCBkZXNpZ24gYSB0d28tdGltZXNjYWxlIGZyYW1lIHN0cnVjdHVyZSB0byBkZWNvdXBsZSB0aGUgc3ViLXRhc2sgaW50ZXJkZXBlbmRlbmNpZXMgZm9yIHN1Yi10YXNrIHNjaGVkdWxpbmcuIFRoZW4sIGEgam9pbnQgc3ViLXRhc2sgb2ZmbG9hZGluZywgY29tcHV0YXRpb25hbCByZXNvdXJjZSBhbGxvY2F0aW9uLCBhbmQgVUFWIHRyYWplY3RvcmllcyBvcHRpbWl6YXRpb24gcHJvYmxlbSBpcyBmb3JtdWxhdGVkLCB3aGljaCBhaW1zIHRvIG1pbmltaXplIHRoZSBzeXN0ZW0gY29zdCwgaS5lLiwgdGhlIHdlaWdodGVkIHN1bSBvZiB0aGUgdGFzayBjb21wbGV0aW9uIGRlbGF5IGFuZCB0aGUgc3lzdGVtIGVuZXJneSBjb25zdW1wdGlvbi4gVG8gc29sdmUgdGhpcyBub24tY29udmV4IG1peGVkLWludGVnZXIgbm9ubGluZWFyIHByb2dyYW1taW5nIChNSU5MUCkgcHJvYmxlbSwgYSBwZW5hbHR5IGR1YWwgZGVjb21wb3NpdGlvbiBhbmQgc3VjY2Vzc2l2ZSBjb252ZXggYXBwcm94aW1hdGlvbiAoUERELVNDQSkgYWxnb3JpdGhtIGlzIGRldmVsb3BlZC4gUGFydGljdWxhcmx5LCB0aGUgb3JpZ2luYWwgTUlOTFAgcHJvYmxlbSBpcyBlcXVpdmFsZW50bHkgdHJhbnNmZXJyZWQgaW50byBhIGNvbnRpbnVvdXMgZm9ybSByZWx5aW5nIG9uIFBERCB0aGVvcnkuIEJ5IGRlY291cGxpbmcgdGhlIHJlc3VsdGluZyBwcm9ibGVtIGludG8gdGhyZWUgbmVzdGVkIHN1YnByb2JsZW1zLCB0aGUgU0NBIG1ldGhvZCBpcyBmdXJ0aGVyIGNvbWJpbmVkIHRvIHJlY2FzdCB0aGUgbm9uLWNvbnZleCBjb21wb25lbnRzIGFuZCBvYnRhaW4gZGVzaXJhYmxlIHNvbHV0aW9ucy4gTnVtZXJpY2FsIHJlc3VsdHMgZGVtb25zdHJhdGUgdGhhdDogMSkgQ29tcGFyZWQgdG8gdGhlIGJlbmNobWFyayBhbGdvcml0aG1zLCB0aGUgcHJvcG9zZWQgc2NoZW1lIGNhbiBzaWduaWZpY2FudGx5IHJlZHVjZSB0aGUgc3lzdGVtIGNvc3QsIGFuZCB0aHVzIHJlYWxpemUgYW4gaW1wcm92ZWQgdHJhZGUtb2ZmIGJldHdlZW4gdGFzayBsYXRlbmN5IGFuZCBlbmVyZ3kgY29uc3VtcHRpb247IDIpIFRoZSBwcm9wb3NlZCBhbGdvcml0aG0gY2FuIGFjaGlldmUgYW4gZWZmaWNpZW50IHdvcmtsb2FkIGJhbGFuY2luZyBmb3IgZGlzdHJpYnV0ZWQgY29tcHV0YXRpb24gYWNyb3NzIG11bHRpcGxlIFVBVnMuPC9kZXNjcmlwdGlvbj4KICAgIDxkZXNjcmlwdGlvbiBkZXNjcmlwdGlvblR5cGU9Ik90aGVyIj5QcmVwcmludCB2ZXJzaW9uLiBVbmRlciByZXZpZXcgZm9yIHBvc3NpYmxlIHB1YmxpY2F0aW9uIGluIElFRUUgVHJhbnNhY3Rpb25zIG9uIFZlaGljdWxhciBUZWNobm9sb2d5PC9kZXNjcmlwdGlvbj4KICA8L2Rlc2NyaXB0aW9ucz4KPC9yZXNvdXJjZT4=",
+    "url": "https://arxiv.org/abs/2510.20149",
+    "contentUrl": null,
+    "metadataVersion": 1,
+    "schemaVersion": "http://datacite.org/schema/kernel-4",
+    "source": "mds",
+    "isActive": true,
+    "state": "findable",
+    "reason": null,
+    "viewCount": 0,
+    "viewsOverTime": [],
+    "downloadCount": 0,
+    "downloadsOverTime": [],
+    "referenceCount": 0,
+    "citationCount": 0,
+    "citationsOverTime": [],
+    "partCount": 0,
+    "partOfCount": 0,
+    "versionCount": 0,
+    "versionOfCount": 0,
+    "created": "2025-10-24T01:49:47.000Z",
+    "registered": "2025-10-24T01:49:48.000Z",
+    "published": "2025",
+    "updated": "2025-10-27T02:13:43.000Z"
+  }
+}

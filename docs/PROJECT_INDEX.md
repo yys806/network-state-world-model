@@ -5,6 +5,7 @@ R2-09A 新增独立 CPU 服务/任务生命周期引擎、工程夹具、15 项�
 
 报告：`docs/implementation_records/STEP_R2_09A_DETERMINISTIC_CPU_SERVICE_LIFECYCLE.md`；回执：`code/artifacts/audit/pi_jwm_r2_09a_deterministic_cpu_service_20261027/result.json`。
 <!-- END PIJWM R2-09A -->
+
 <!-- PIJWM R2-08 2026-10-27 -->
 ## 2026-10-27 — R2-08 新场景合同检索入口
 
@@ -100,6 +101,9 @@ R2-01 只完成真实数据/官方资料准备的可执行范围：官方 train 
 
 详见 [STEP_V2U4REAL_AIRFOGSIM_R1.md](implementation_records/STEP_V2U4REAL_AIRFOGSIM_R1.md)。这些条目只作导航，结论以执行证据为准。
 <!-- END V2U4REAL R1 -->
+
+
+> 2026-10-23 记忆入口：研究场景已切换，方向依据为只读笔记 `D:\shen\OB\科研\PKU\PIJWM\PPT\10.23.pptx` + `组会笔记\1021组会.md`；本索引其余内容描述旧场景实现历史。文件地图、来源优先级与恢复流程见 [PROJECT_MEMORY_AND_SOURCES.md](PROJECT_MEMORY_AND_SOURCES.md)。
 
 > 2026-10-12 STEP6.4N 最终入口：隔离联合Domain/bridge、Input/Return活动clock、动态Flow/frozen H4和Scorer v2 CPU验收见 [实施记录](implementation_records/STEP_06_4N_DYNAMIC_RETURN_V2.md)。最终真实v10/模型wm_v5；32项v2/61项v1 PASS。正式Route仍禁用，预测可靠性及重训必要性NOT_ESTABLISHED；未使用GPU/locked_test。
 

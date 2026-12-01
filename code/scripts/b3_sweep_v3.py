@@ -64,10 +64,14 @@ install()
 
 MODEL = os.environ.get("MODEL_DIR", "/mnt/d/shen/PKU/PIJWM/code/artifacts/airv2x_valcfg")
 NFRAMES = int(os.environ.get("NFRAMES", "48"))
-TIERS = [0.00, 0.10, 0.25, 0.50, 0.75, 1.00]
+TIERS = ([float(x) for x in os.environ["TIERS_CSV"].split(",")]
+         if os.environ.get("TIERS_CSV") else [0.00, 0.10, 0.25, 0.50, 0.75, 1.00])
+SEL_SEED = os.environ.get("SEL_SEED", "20261121")
 THRS = [0.30, 0.50, 0.70]
 ART = os.path.join(os.path.dirname(_HERE), "artifacts")
-OUT = os.path.join(ART, f"b3_sweep_48f.json" if NFRAMES >= 40 else os.path.join(ART, "b3_sweep_v3.json"))
+OUT = os.environ.get("OUT_PATH") or (
+    os.path.join(ART, "b3_sweep_48f.json") if NFRAMES >= 40
+    else os.path.join(ART, "b3_sweep_v3.json"))
 
 CUR = {"rows": None, "capture": False, "x": None}
 
@@ -139,7 +143,7 @@ for i, batch in enumerate(dl):
     N = x.shape[0]
 
     meta = meta_from_batch(batch, N)
-    base_rows, full_bytes, n_nonempty = build_ledger(x, meta, frame_id)
+    base_rows, full_bytes, n_nonempty = build_ledger(x, meta, frame_id, seed=SEL_SEED)
 
     for p in TIERS:
         key = f"{p:.2f}"
