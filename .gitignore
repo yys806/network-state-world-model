@@ -66,3 +66,6 @@ paper/ton_template_extract/
 记录/研究进展/*.zip
 docs/templates/IEEEtran.cls
 .syslib/
+
+# 大体积实验数据与运行产物（2026-12-05 从 hermes-yan tmp 迁入，不进版本库）
+dataset/
