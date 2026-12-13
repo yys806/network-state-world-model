@@ -72,8 +72,8 @@ def load():
     return rows
 
 
-def blocks(row, use_pc=True, drop=()):
-    """每块 11 维（use_pc=True）或 7 维（use_pc=False，作严格对照）。
+def blocks(row, use_pc=True, drop=(), energy_fn=None, mode="off"):
+    """每块 11 维（默认）/ 15 维（mode="aug"：绝对值+帧内分位双给）/ 7 维（use_pc=False）。
 
     🔴 slot 六元组语义：s[0]=源类型 s[1]=源行号 s[2]=空间行 s[3]=空间列 s[4]=能量 s[5]=字节
     空间坐标必须取 s[2]/s[3]（见 2.8.9 与 C52）。
@@ -87,12 +87,21 @@ def blocks(row, use_pc=True, drop=()):
         src_i = SRC_IDX[str(s[0])]
         oh = [0.0, 0.0, 0.0]
         oh[src_i] = 1.0
-        base = oh + [float(s[4]), float(s[5]), float(s[2]), float(s[3])]
+        e_raw = float(s[4])
+        e_pct = None
+        if energy_fn is not None:
+            fn = energy_fn.get(int(row["frame"]))
+            if fn is not None:
+                e_pct = fn(e_raw)
+        base = oh + [(e_pct if (mode == "replace" and e_pct is not None) else e_raw),
+                     float(s[5]), float(s[2]), float(s[3])]
         if use_pc:
             bid = int(s[2]) * 15 + int(s[3])
             pc = FEATS[fk][SRC_TAG[src_i]][bid]
             keep = [float(x) for i, x in enumerate(pc) if i not in drop]
             base = base + keep
+        if mode == "aug" and e_pct is not None:
+            base.append(e_pct)
         out.append(base)
     return np.array(out, float)
 
@@ -113,15 +122,18 @@ class SetNet(nn.Module):
         return self.head(torch.cat([pooled, extra], dim=1)).squeeze(-1)
 
 
-def pad(rows, use_pc=True, drop=()):
+def pad(rows, use_pc=True, drop=(), energy_fn=None, mode="off"):
     n = max(len(blocks(r, use_pc, drop)) for r in rows)
-    dim = (DIM - len(drop)) if use_pc else 7
+    if mode == "aug":
+        dim = 15
+    else:
+        dim = (DIM - len(drop)) if use_pc else 7
     X = np.zeros((len(rows), n, dim), np.float32)
     M = np.zeros((len(rows), n), np.float32)
     E = np.zeros((len(rows), 2), np.float32)
     Y = np.zeros(len(rows), np.float32)
     for i, r in enumerate(rows):
-        b = blocks(r, use_pc, drop)
+        b = blocks(r, use_pc, drop, energy_fn, mode)
         X[i, :len(b)] = b
         M[i, :len(b)] = 1
         E[i] = [r["budget"] / 120000.0, len(b) / n]
@@ -168,6 +180,8 @@ def main():
     ap.add_argument("--out", default=str(P / "results/s9v4/u_setnet11.json"))
     ap.add_argument("--no-pc", action="store_true", help="对照：只用 7 维（不含点云特征）")
     ap.add_argument("--drop", default="", help="删掉哪些点云特征，逗号分隔：npts,zspan,zhigh,density")
+    ap.add_argument("--norm", action="store_true", help="3.2.0：块特征帧内分位替换（跑 G-1/G-2 护栏）")
+    ap.add_argument("--aug", action="store_true", help="3.2.1：绝对值+帧内分位双给（15 维护栏）")
     a = ap.parse_args()
     torch.set_num_threads(2)          # 低资源：2 线程
 
@@ -175,7 +189,26 @@ def main():
     use_pc = not a.no_pc
     IDX = {"npts": 0, "zspan": 1, "zhigh": 2, "density": 3}
     drop = tuple(sorted(IDX[k.strip()] for k in a.drop.split(",") if k.strip()))
-    X, M, E, Y = pad(rows, use_pc, drop)
+    efn = None
+    mode = "off"
+    if a.aug:
+        from y132_norm import build_pc_aug, build_energy_norm, check_range_aug
+        globals()["FEATS"] = build_pc_aug(FEATS)
+        efn = build_energy_norm(rows)
+        bad = check_range_aug(globals()["FEATS"])
+        if bad:
+            raise SystemExit(f"[K2 失败] 分位列超出 [0,1]：{bad} 处")
+        mode = "aug"
+        print(f"[双给] 绝对值+帧内分位 → 15 维（{len(FEATS)} 帧）；K2 通过")
+    elif a.norm:
+        from y132_norm import build_pc_norm, build_energy_norm, check_range
+        globals()["FEATS"] = build_pc_norm(FEATS)   # blocks() 读全局 FEATS
+        efn = build_energy_norm(rows)
+        bad = check_range(globals()["FEATS"])
+        if bad:
+            raise SystemExit(f"[K2 失败] 归一化后超出 [0,1]：{bad} 处")
+        print(f"[归一化] 帧内分位已应用（{len(FEATS)} 帧）；K2 范围检查通过")
+    X, M, E, Y = pad(rows, use_pc, drop, efn, mode)
     print(f"样本 {len(rows)} 条，帧 {len({r['frame'] for r in rows})}，块维 {X.shape[-1]}（use_pc={use_pc}）")
     g = np.array([r["frame"] for r in rows])
 

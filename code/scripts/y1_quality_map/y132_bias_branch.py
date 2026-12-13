@@ -25,6 +25,9 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+# 2026-12-13 迁入项目仓后改根路径：
+#   数据文件（results/ 下的 json）仍在工作区，脚本本体已在本目录
+#   ROOT_DATA 指向工作区数据；脚本之间的 import 用本文件所在目录
 P = Path(r"D:/hermes-yan/projects/PIJWM")
 OUT = P / "results/s9v4/y132_bias.json"
 
@@ -33,7 +36,7 @@ EPOCHS = 220
 BATCH = 64          # 🔴 不许改
 LR = 3e-3
 WD_MAIN = 1e-4
-WD_BIAS = 0.1       # 偏差支路强正则
+WD_BIAS = float(os.environ.get("Y132_WD_BIAS", "0.1"))   # 偏差支路强正则；子进程靠环境变量传入
 LR_BIAS = 1e-2
 EPOCHS_BIAS = 300
 
@@ -266,7 +269,19 @@ def main():
     ap.add_argument("--workers", type=int, default=15)
     ap.add_argument("--smoke", action="store_true", help="冒烟：1 种子 1 折")
     ap.add_argument("--out", default=str(OUT))
+    # 2026-12-13 20:00 加：偏差支路正则强度可调（3.1.3 冒烟发现 wd=0.1 把权重压到 1e-3 量级）
+    ap.add_argument("--wd-bias", type=float, default=None,
+                    help="偏差支路 weight_decay，默认沿用 WD_BIAS=0.1")
     a = ap.parse_args()
+
+    global WD_BIAS
+    if a.wd_bias is not None:
+        WD_BIAS = a.wd_bias
+        # 🔴 必须写环境变量：训练跑在 multiprocessing 子进程里，
+        # 子进程重新 import 本模块，改 global 传不过去（2026-12-13 20:04 踩过：
+        # wd 从 0.1 改 0.01 结果逐位相同，就是没生效）
+        os.environ["Y132_WD_BIAS"] = repr(float(a.wd_bias))
+        print("偏差支路正则已覆盖：wd_bias=%.4g（默认 0.1）" % WD_BIAS)
 
     t0 = time.time()
     if a.smoke:
