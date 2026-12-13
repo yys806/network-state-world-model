@@ -1,0 +1,102 @@
+# -*- coding: utf-8 -*-
+"""2.1.9 补充：输入对齐消融（Claude 评审要求）。
+
+GBDT 用与集合网相同的块序列信息（只有汇总统计量：mean/max/std/分位/源占比/格占用），
+若它也能到 66% → 「表征不足」的说法不成立，瓶颈是信息本身而不是 GBDT 的特征工程。
+"""
+import json
+
+import numpy as np
+from sklearn.ensemble import GradientBoostingRegressor
+
+PATH = r"D:\hermes-yan\projects\PIJWM\results\s9\main_200x28.json"
+OUT = PATH.replace(".json", "_align.json")
+LAYERS = ("20k", "60k", "120k", "inf")
+
+
+def feats(r, scale):
+    s = r["slots"] or []
+    if not s:
+        return [0.0] * 20
+    e = np.array([x[4] / scale for x in s], float)
+    b = np.array([x[5] for x in s], float)
+    src = [x[0] for x in s]
+    cells = {(x[1], x[2], x[3]) for x in s}
+    k = len(s)
+    return [np.log1p(k), np.log1p(b.sum()), float(np.mean(e)), float(np.max(e)), float(np.std(e)),
+            float(np.percentile(e, 90)), float(b.mean()), float(np.log1p(b.max())),
+            src.count("V") / k, src.count("R") / k, src.count("D") / k,
+            len(cells) / k, float(np.mean([x[2] for x in s])), float(np.mean([x[3] for x in s])),
+            float(np.std([x[2] for x in s])), float(np.std([x[3] for x in s])),
+            1.0 if r["layer"] == "inf" else 0.0, 1.0 if r["layer"] == "60k" else 0.0,
+            1.0 if r["layer"] == "120k" else 0.0, float(r["gt"])]
+
+
+def conc(pred, true):
+    n = len(pred)
+    if n < 2:
+        return None
+    num = den = 0.0
+    for i in range(n):
+        for j in range(i + 1, n):
+            dt = true[i] - true[j]
+            if dt == 0:
+                continue
+            dp = pred[i] - pred[j]
+            den += 1
+            num += 0.5 if dp == 0 else (1.0 if (dt > 0) == (dp > 0) else 0.0)
+    return None if den == 0 else num / den
+
+
+def main():
+    d = json.load(open(PATH, encoding="utf-8"))
+    rows = [r for r in d["rows"] if "soft_f1" in r]
+    frames = sorted({r["frame"] for r in rows})
+    scale = {}
+    for f in frames:
+        es = [x[4] for r in rows if r["frame"] == f for x in (r.get("slots") or []) if len(x) > 4]
+        scale[f] = float(np.percentile(es, 95)) if es else 1.0
+
+    y = np.array([r["soft_f1"] for r in rows], float)
+    fidx = np.array([r["frame"] for r in rows])
+    layers = np.array([r["layer"] for r in rows])
+    base = {(r["frame"], r["layer"]): r["soft_f1"] for r in rows if r["kind"] == "greedy"}
+    X = np.array([feats(r, scale[r["frame"]]) for r in rows], float)
+    folds = [set(frames[i::5]) for i in range(5)]
+    pred = np.full(len(y), np.nan)
+    for te in folds:
+        te_m = np.array([f in te for f in fidx])
+        g = GradientBoostingRegressor(max_depth=4, n_estimators=300, learning_rate=0.05,
+                                      subsample=0.8, random_state=0)
+        g.fit(X[~te_m], y[~te_m])
+        pred[te_m] = g.predict(X[te_m])
+
+    ok = ~np.isnan(pred)
+    cs, hits, gains, regs = [], [], [], []
+    for f in frames:
+        m = ok & (fidx == f)
+        if m.sum() < 2:
+            continue
+        c = conc(pred[m], y[m])
+        if c is not None:
+            cs.append(c)
+        for L in LAYERS:
+            mm = m & (layers == L)
+            b = base.get((f, L))
+            if b is None or mm.sum() < 2:
+                continue
+            tl, pl = y[mm], pred[mm]
+            ip, io = int(np.argmax(pl)), int(np.argmax(tl))
+            hits.append(1.0 if ip == io else 0.0)
+            gains.append(float(tl[ip]) - b)
+            regs.append(float(tl[io]) - float(tl[ip]))
+    gain, regret = float(np.mean(gains)), float(np.mean(regs))
+    res = {"model": "GBDT-对齐输入(20维汇总)", "concordance": round(float(np.median(cs)), 3),
+           "hit_rate": round(float(np.mean(hits)), 3), "gain": round(gain, 4),
+           "regret": round(regret, 4), "capture": round(gain / (gain + regret), 3)}
+    print(json.dumps(res, ensure_ascii=False))
+    json.dump(res, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+if __name__ == "__main__":
+    main()
