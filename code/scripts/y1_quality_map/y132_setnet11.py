@@ -182,6 +182,7 @@ def main():
     ap.add_argument("--drop", default="", help="删掉哪些点云特征，逗号分隔：npts,zspan,zhigh,density")
     ap.add_argument("--norm", action="store_true", help="3.2.0：块特征帧内分位替换（跑 G-1/G-2 护栏）")
     ap.add_argument("--aug", action="store_true", help="3.2.1：绝对值+帧内分位双给（15 维护栏）")
+    ap.add_argument("--robust", action="store_true", help="3.2.3：训练期输入稳健化（log+中位/IQR+裁分位）")
     a = ap.parse_args()
     torch.set_num_threads(2)          # 低资源：2 线程
 
@@ -231,9 +232,15 @@ def main():
             net = SetNet(X.shape[-1])
             opt = torch.optim.Adam(net.parameters(), lr=LR, weight_decay=1e-4)
             lossf = nn.MSELoss()
-            mu = X[tr].reshape(-1, X.shape[-1]).mean(0)
-            sd = X[tr].reshape(-1, X.shape[-1]).std(0) + 1e-6
-            Xn = (X - mu) / sd
+            # 3.2.3：稳健化必须在「折内训练部分」上拟合，防止泄漏
+            if a.robust:
+                from y132_robust import RobustFit
+                Xf = RobustFit().fit(X[tr], M[tr]).transform(X, M)
+            else:
+                Xf = X
+            mu = Xf[tr].reshape(-1, X.shape[-1]).mean(0)
+            sd = Xf[tr].reshape(-1, X.shape[-1]).std(0) + 1e-6
+            Xn = (Xf - mu) / sd
             emu, esd = E[tr].mean(0), E[tr].std(0) + 1e-6
             En = (E - emu) / esd
             xt, mt, et, yt = map(torch.from_numpy, (Xn[tr], M[tr], En[tr], Y[tr]))

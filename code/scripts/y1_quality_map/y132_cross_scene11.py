@@ -142,6 +142,7 @@ def main():
     ap.add_argument("--no-pc", action="store_true", help="对照：7 维（不含点云特征）")
     ap.add_argument("--norm", action="store_true", help="3.2.0：块特征帧内分位替换")
     ap.add_argument("--aug", action="store_true", help="3.2.1：绝对值+帧内分位双给（15 维）")
+    ap.add_argument("--robust", action="store_true", help="3.2.3：训练期输入稳健化（log+中位/IQR+裁分位）")
     a = ap.parse_args()
     torch.set_num_threads(2)
 
@@ -202,6 +203,12 @@ def main():
 
     n_max = max(len(r["slots"]) for r in rows_a)
     Xa, Ma, Ea, Ya = pad(rows_a, feat_a, n_max, use_pc, efn_a, mode)
+    rf = None
+    if a.robust:
+        from y132_robust import RobustFit
+        rf = RobustFit().fit(Xa, Ma)
+        Xa = rf.transform(Xa, Ma)
+        print(f"[稳健化] 统计量只在训练集拟合；能量/点数/高度跨度/密度 取 log1p + 中位/IQR + 裁 p0.5–p99.5，高于地面占比只做后两步")
     mu = Xa.reshape(-1, DIM_USE).mean(0)
     sd = Xa.reshape(-1, DIM_USE).std(0) + 1e-6
     emu, esd = Ea.mean(0), Ea.std(0) + 1e-6
@@ -234,6 +241,8 @@ def main():
 
     # ---- 预测场景 B（不重训）----
     Xb, Mb, Eb, Yb = pad(rows_b, feat_b, n_max, use_pc, efn_b, mode)
+    if a.robust:
+        Xb = rf.transform(Xb, Mb)
     Xbn = (Xb - mu) / sd
     Ebn = (Eb - emu) / esd
     with torch.no_grad():
