@@ -270,6 +270,35 @@ def main():
     lo, hi = np.percentile(bs, [2.5, 97.5])
 
     X_A = float(np.median(within))
+    # ---- 诊断：水平校准上限（oracle，仅用于判断「该不该做校准层」）----
+    p1 = pred - (pred.mean() - y.mean())
+    mae_global = float(np.abs(p1 - y).mean())
+    p2 = pred.copy()
+    for f in np.unique(fr):
+        m = fr == f
+        p2[m] = pred[m] - (pred[m].mean() - y[m].mean())
+    mae_frame = float(np.abs(p2 - y).mean())
+    # 线性重标定上限（oracle）：pred' = a*pred + b，最小二乘拟合
+    A = np.vstack([pred, np.ones_like(pred)]).T
+    coef, *_ = np.linalg.lstsq(A, y, rcond=None)
+    p3 = A @ coef
+    mae_linear = float(np.abs(p3 - y).mean())
+    # 单调分位映射上限（oracle）：把 pred 的经验分布映射到 y 的经验分布
+    order = np.argsort(pred)
+    p4 = np.empty_like(pred)
+    p4[order] = np.sort(y)
+    mae_quantile = float(np.abs(p4 - y).mean())
+    # ---- 诊断：零质量样本与误差方向 ----
+    zero = y <= 1e-9
+    pos = ~zero
+    diag_zero = {
+        "零真值占比": round(float(zero.mean()), 4),
+        "零真值块上预测均值": round(float(pred[zero].mean()), 4) if zero.any() else None,
+        "零真值块上MAE": round(float(np.abs(pred[zero] - y[zero]).mean()), 4) if zero.any() else None,
+        "正真值块上MAE": round(float(np.abs(pred[pos] - y[pos]).mean()), 4) if pos.any() else None,
+        "有符号平均误差": round(float((pred - y).mean()), 4),
+    }
+    X_A = float(np.median(within))
     res = {
         "task": "3.1.9 / Y1.5.1", "block_dim": DIM_USE, "seed": a.seed,
         "train_scene": "A 2025_05_06_08_16_50 (140-239, 3867 条)",
@@ -285,6 +314,13 @@ def main():
         "X_B_paired_diff_mean": round(float(diff.mean()), 4),
         "X_B_paired_ci95": [round(float(lo), 4), round(float(hi), 4)],
         "X_C_cross_frame_spearman": round(float(cross), 4),
+        "diag_MAE_减整场景偏移_oracle": round(mae_global, 4),
+        "diag_MAE_减每帧偏移_oracle": round(mae_frame, 4),
+        "diag_MAE_线性重标定_oracle": round(mae_linear, 4),
+        "diag_MAE_分位映射_oracle": round(mae_quantile, 4),
+        "diag_pred_std": round(float(pred.std()), 4),
+        "diag_truth_std": round(float(y.std()), 4),
+        "diag_zero": diag_zero,
         "passed": {
             "X_A": X_A >= 0.60,
             "X_B": mae <= 0.08 and float(lo) > 0,
