@@ -7,11 +7,11 @@
 - `archive/`：为保持可回滚性保留的旧导航原字节；
 - `migration/`：如需长期维护的目录治理说明。
 
-正式文献PDF只放在根级 `literature/`，组会资料只放在 `meeting/`。
+正式文献在 Zotero 管理。组会准备和证据链接在 [`records/meetings/`](../records/meetings/README.md)。
 
 ## 项目知识入口
 
-ChatGPT 网页端的首入口是根目录 [`../AI_CONTEXT/00_PROJECT_STATE.md`](../AI_CONTEXT/00_PROJECT_STATE.md)。`AI_CONTEXT/` 用少量上下文恢复全貌并指向真实源码；本目录继续承担详细的人类导航和机器注册表说明。
+课题现状从 [项目进度](../records/进度.md) 和 [阶段计划](../records/Plan.md) 进入。`docs/ai-context/` 保留早期研究快照。下面的索引按原版本提供工程与历史来源，结论请核对所属阶段和证据。
 
 - [`PROJECT_INDEX.md`](PROJECT_INDEX.md)：项目地图和最短检索路径；
 - [`LEARNING_PATH.md`](LEARNING_PATH.md)：用户逐步重新掌握研究问题、数据、模型和实验的路径；

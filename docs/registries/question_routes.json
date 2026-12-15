@@ -556,15 +556,15 @@
         "训练入口",
         "代码在哪里"
       ],
-      "summary": "先确认 P4 当前候选方法及正式包装入口，再回到模型、runner、冻结协议和 acceptance 核实。",
+      "summary": "先从现行进度判断研究阶段，再回到对应脚本、原始结果与验收。AirFogSim P4 记录供历史复查。",
       "primary_sources": [
-        "docs/RESEARCH_STATUS.md",
-        "docs/CODE_INDEX.md",
-        "docs/registries/experiment_registry.json"
+        "records/进度.md",
+        "records/Plan.md",
+        "code/scripts/README.md"
       ],
       "verification_sources": [
-        "code/src/pi_jwm/formal_entity_aligned_rssm_world_model_v1.py",
-        "code/scripts/run_formal_p4_entity_rssm_gpu_v1.py"
+        "code/scripts/y1_quality_map",
+        "code/artifacts"
       ]
     },
     {
@@ -670,10 +670,10 @@
         "AI_CONTEXT",
         "从哪里开始读"
       ],
-      "summary": "先读 AI_CONTEXT 当前快照，再按研究、架构、数据、模块、实验、决策和问题文件继续定位真实源码与证据。",
+      "summary": "从现行进度和计划进入，按任务追到原始证据。旧 AI_CONTEXT 为历史快照。",
       "primary_sources": [
-        "AI_CONTEXT/00_PROJECT_STATE.md",
-        "AI_CONTEXT/04_MODULE_MAP.md"
+        "records/进度.md",
+        "records/Plan.md"
       ],
       "verification_sources": [
         "docs/registries/document_authority.json",

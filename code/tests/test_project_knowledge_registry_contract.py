@@ -140,10 +140,10 @@ class ProjectKnowledgeRegistryContractTests(unittest.TestCase):
     def test_collaboration_rules_are_permanent_and_machine_routable(self) -> None:
         agents = (WORKSPACE_ROOT / "AGENTS.md").read_text(encoding="utf-8")
         for phrase in (
-            "Human-Driven Research Decisions",
-            "Independent AI Assessment",
-            "Explanation Ladder",
-            "Evidence-Bounded Language",
+            "研究者决定问题、核心方法、实验目的与验收口径",
+            "独立判断用数据、理论或反例",
+            "问题、直觉、机制、数学定义、代码和验证",
+            "立项、实现、诊断、验收和对外结论分开表述",
         ):
             self.assertIn(phrase, agents)
 

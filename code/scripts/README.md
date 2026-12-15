@@ -1,6 +1,8 @@
 # PI-JWM 脚本导航
 
-## 当前正式 P4
+先从 [项目进度](../../records/进度.md) 找到当前实验和已保存结果。现行协同感知脚本的阶段说明见 [AirV2X 选块](airv2x_pipeline/README.md) 和 [Y1 质量映射](y1_quality_map/README.md)。Y1 入口的环境及外部数据路径仍待整理，迁移已先用保存结果验证复算。
+
+## 历史 AirFogSim P4 运行入口
 
 - `build_formal_causal_motion_tensor_v1.py`：构建因果运动正式 tensor。
 - `freeze_formal_p4_entity_rssm_protocol_v1.py`：冻结实体级 RSSM 协议。

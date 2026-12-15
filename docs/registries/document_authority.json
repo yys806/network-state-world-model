@@ -1,31 +1,13 @@
 {
   "schema_version": "PI-JWM-document-authority-v1",
-  "chatgpt_entrypoint": "AI_CONTEXT/00_PROJECT_STATE.md",
+  "chatgpt_entrypoint": "records/进度.md",
   "read_order": [
     "AGENTS.md",
-    "AI_CONTEXT/00_PROJECT_STATE.md",
-    "AI_CONTEXT/01_RESEARCH_CONTEXT.md",
-    "AI_CONTEXT/02_ARCHITECTURE.md",
-    "AI_CONTEXT/03_DATA_FLOW.md",
-    "AI_CONTEXT/04_MODULE_MAP.md",
-    "AI_CONTEXT/05_EXPERIMENTS.md",
-    "AI_CONTEXT/06_DECISIONS.md",
-    "AI_CONTEXT/07_KNOWN_ISSUES.md",
-    "AI_CONTEXT/08_CHANGELOG.md",
-    "docs/PIJWM_IMPLEMENTATION_TRACKER.md",
-    "docs/implementation_records/README.md",
-    "docs/implementation_records/STEP_01_AUDIT.md",
-    "docs/COLLABORATION_GUIDE.md",
-    "docs/RESTRUCTURE_ACCEPTANCE.md",
-    "task_plan.md",
-    "记录/本地计划表.md",
-    "记录/PIJWM主文档.md",
-    "记录/8.12之后推进.md",
-    "记录/文件树与证据分层_20260826.md",
-    "docs/PROJECT_INDEX.md",
-    "docs/RESEARCH_STATUS.md",
-    "docs/EXPERIMENT_INDEX.md",
-    "docs/RESULTS_INDEX.md"
+    "records/进度.md",
+    "records/Plan.md",
+    "records/history/README.md",
+    "docs/README.md",
+    "code/scripts/README.md"
   ],
   "documents": [
     {
@@ -47,62 +29,74 @@
       "can_establish_formal_result": false
     },
     {
-      "path": "AI_CONTEXT/00_PROJECT_STATE.md",
-      "role": "ChatGPT Web current-state entrypoint",
+      "path": "records/进度.md",
+      "role": "current state, task ledger and evidence navigation",
+      "authority": "project_authority",
+      "can_establish_formal_result": false
+    },
+    {
+      "path": "records/Plan.md",
+      "role": "research roadmap and stage assignment",
+      "authority": "project_authority",
+      "can_establish_formal_result": false
+    },
+    {
+      "path": "docs/ai-context/00_PROJECT_STATE.md",
+      "role": "historical AirFogSim state snapshot",
       "authority": "navigation_snapshot",
       "can_establish_formal_result": false
     },
     {
-      "path": "AI_CONTEXT/01_RESEARCH_CONTEXT.md",
-      "role": "research problem and rationale map",
+      "path": "docs/ai-context/01_RESEARCH_CONTEXT.md",
+      "role": "historical research problem and rationale map",
       "authority": "navigation",
       "can_establish_formal_result": false
     },
     {
-      "path": "AI_CONTEXT/02_ARCHITECTURE.md",
-      "role": "current architecture to source map",
+      "path": "docs/ai-context/02_ARCHITECTURE.md",
+      "role": "historical architecture to source map",
       "authority": "navigation",
       "can_establish_formal_result": false
     },
     {
-      "path": "AI_CONTEXT/03_DATA_FLOW.md",
-      "role": "data flow and tensor-contract map",
+      "path": "docs/ai-context/03_DATA_FLOW.md",
+      "role": "historical data flow and tensor-contract map",
       "authority": "navigation",
       "can_establish_formal_result": false
     },
     {
-      "path": "AI_CONTEXT/04_MODULE_MAP.md",
-      "role": "question-to-code module map",
+      "path": "docs/ai-context/04_MODULE_MAP.md",
+      "role": "historical question-to-code module map",
       "authority": "navigation",
       "can_establish_formal_result": false
     },
     {
-      "path": "AI_CONTEXT/05_EXPERIMENTS.md",
-      "role": "objective experiment-state summary",
+      "path": "docs/ai-context/05_EXPERIMENTS.md",
+      "role": "historical experiment-state summary",
       "authority": "navigation_to_evidence",
       "can_establish_formal_result": false
     },
     {
-      "path": "AI_CONTEXT/06_DECISIONS.md",
-      "role": "researcher-confirmed decisions only",
+      "path": "docs/ai-context/06_DECISIONS.md",
+      "role": "historical researcher decisions",
       "authority": "researcher_decision_record",
       "can_establish_formal_result": false
     },
     {
-      "path": "AI_CONTEXT/07_KNOWN_ISSUES.md",
-      "role": "confirmed issues and research conflicts",
+      "path": "docs/ai-context/07_KNOWN_ISSUES.md",
+      "role": "historical issues and research conflicts",
       "authority": "navigation_to_evidence",
       "can_establish_formal_result": false
     },
     {
-      "path": "AI_CONTEXT/08_CHANGELOG.md",
+      "path": "docs/ai-context/08_CHANGELOG.md",
       "role": "important context and project changes",
       "authority": "context_history",
       "can_establish_formal_result": false
     },
     {
       "path": "docs/PIJWM_IMPLEMENTATION_TRACKER.md",
-      "role": "active new-definition implementation status and reuse matrix",
+      "role": "historical definition-to-implementation tracker",
       "authority": "verified_navigation",
       "can_establish_formal_result": false
     },
@@ -137,44 +131,14 @@
       "can_establish_formal_result": false
     },
     {
-      "path": "记录/本地计划表.md",
-      "role": "canonical roadmap and current gate",
-      "authority": "project_authority",
+      "path": "records/history/README.md",
+      "role": "historical source snapshots, task aliases and evidence mapping",
+      "authority": "navigation_to_historical_evidence",
       "can_establish_formal_result": false
     },
     {
-      "path": "记录/PIJWM主文档.md",
-      "role": "theory, method and metric boundary",
-      "authority": "project_authority",
-      "can_establish_formal_result": false
-    },
-    {
-      "path": "记录/8.12之后推进.md",
-      "role": "current progress and stop rules",
-      "authority": "project_authority",
-      "can_establish_formal_result": false
-    },
-    {
-      "path": "task_plan.md",
-      "role": "active task process",
-      "authority": "process",
-      "can_establish_formal_result": false
-    },
-    {
-      "path": "progress.md",
-      "role": "execution log",
-      "authority": "process",
-      "can_establish_formal_result": false
-    },
-    {
-      "path": "findings.md",
-      "role": "findings and risks",
-      "authority": "process",
-      "can_establish_formal_result": false
-    },
-    {
-      "path": "PROJECT_CONTEXT.md",
-      "role": "handoff snapshot",
+      "path": "docs/PROJECT_CONTEXT.md",
+      "role": "historical handoff snapshot",
       "authority": "navigation_snapshot",
       "can_establish_formal_result": false
     },
@@ -186,7 +150,7 @@
     },
     {
       "path": "docs/RESEARCH_STATUS.md",
-      "role": "current status summary",
+      "role": "historical status summary",
       "authority": "navigation",
       "can_establish_formal_result": false
     },

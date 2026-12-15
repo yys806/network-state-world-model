@@ -2,7 +2,7 @@
 
 **Physical-Information Joint World Model** — 车—无人机—路侧协同感知中，**在有限带宽与硬截止期下决定传哪些 BEV 特征块**，使三维检测质量最大化。
 
-> ⚠️ `AI_CONTEXT/00_PROJECT_STATE.md`、`AI_CONTEXT/05_EXPERIMENTS.md`、`记录/8.12之后推进.md` 记录的是 2026 年 6–10 月的 **AirFogSim 世界模型阶段**（STEP 1–6.4N、P4 门禁、locked_test 封存），属历史证据，**不描述当前方向**。当前方向与结论以本文件为准。
+最新研究状态、待决事项和实验来源见 [项目进度](records/进度.md)。阶段定义和后续安排见 [研究计划](records/Plan.md)。本文保留 2026 年 12 月 1 日的挑块与压缩阶段结果。
 
 ---
 
@@ -46,8 +46,7 @@
 ```text
 PIJWM/
 |-- AGENTS.md                     常驻规程（读写边界、证据规则、提交纪律）
-|-- README.md                     本文件：当前方向与结论
-|-- AI_CONTEXT/                   给外部模型的状态与导航（多数文件属旧阶段）
+|-- README.md                     课题简介与阶段结果
 |-- code/
 |   |-- src/pi_jwm/               可复用模块（多为 AirFogSim 旧阶段）
 |   |-- scripts/
@@ -57,8 +56,9 @@ PIJWM/
 |   |   `-- manifests/            结果清单与关键数字的机读记录
 |   |-- reference/                第三方代码（V2XViT/OpenCOOD、V2U4Real 等，不入库）
 |   `-- tests/
-|-- docs/                         架构、代码索引、协作约定、数据契约
-|-- 记录/                          理论定义、计划、工作日志、接续记录（中文主文档）
+|-- docs/                         架构、代码索引、数据契约、历史材料
+|-- records/                      计划、进度、任务、错误与交接
+|-- dataset/                      本地实验输入（不入 Git）
 `-- pyproject.toml
 ```
 
@@ -68,7 +68,7 @@ PIJWM/
 2. [`code/scripts/airv2x_pipeline/README.md`](code/scripts/airv2x_pipeline/README.md) — 当前主线的脚本清单、每个脚本干什么、运行口径。
 3. [`code/artifacts/manifests/pi_jwm_airv2x_selection_2_3_x_20261201.json`](code/artifacts/manifests/pi_jwm_airv2x_selection_2_3_x_20261201.json) — 2.3.x 全部结果的机读摘要（数字、区间、脚本、已知限制）。
 
-补充：[`记录/PIJWM主文档.md`](记录/PIJWM主文档.md)（理论、方法、数据与评测的固定定义）、[`docs/CODE_INDEX.md`](docs/CODE_INDEX.md)（代码定位）、[`docs/COLLABORATION_GUIDE.md`](docs/COLLABORATION_GUIDE.md)（人与模型的职责与解释规则）。
+补充：[项目进度](records/进度.md)（当前状态与证据入口）、[研究计划](records/Plan.md)（Y 阶段）、[文档导航](docs/README.md)（工程、契约与历史资料）。
 
 ## 五、怎么跑
 
@@ -85,7 +85,7 @@ python code/scripts/airv2x_pipeline/s3_khead.py --dev
 python code/scripts/airv2x_pipeline/tau_sweep.py --dev
 ```
 
-依赖：PyTorch + OpenCOOD（本地 checkout 在 `code/reference/`）。1223 帧整批需要 ≥24 GB 显存的 GPU。
+上述历史入口依赖 PyTorch 和对应版本的 OpenCOOD。当前迁移已复算保存的 Y1 结果，OpenCOOD 及完整检测环境的版本和位置仍待核对。
 
 ## 六、评测口径与边界
 
@@ -98,7 +98,7 @@ python code/scripts/airv2x_pipeline/tau_sweep.py --dev
 
 2026 年 6–10 月跑的是另一条线：AirFogSim 车—无人机网络状态世界模型 + 规划器（STEP 1–6.4N），带 `locked_test` 封存、P4 门禁、双种子验收协议。
 
-- 状态记录：`AI_CONTEXT/00_PROJECT_STATE.md`、`AI_CONTEXT/05_EXPERIMENTS.md`、`记录/8.12之后推进.md`。
+- 状态记录：[旧阶段状态](docs/ai-context/00_PROJECT_STATE.md)、[历史接收索引](records/history/README.md)。
 - 代码：`code/src/pi_jwm/airfogsim_*.py`。
 - 该线的门禁（P0 → P1 → P2 → P4 → P6 → P7+）仍按原协议执行，`locked_test` 保持封存；但它**不描述现在做的协同检测与块级传输研究**。
 

@@ -29,7 +29,7 @@
 
 ## 结果口径
 
-实验结论必须区分`deployable`、`true_future_reference`、`sample_oracle`和`test_best_diagnostic`。真实未来动作、逐样本oracle与测试集事后最优不能写成自主可部署结果。当前理论和阶段边界以`记录/`中的最新handoff、`本地计划表.md`和对应机器manifest共同为准。
+实验结论必须区分`deployable`、`true_future_reference`、`sample_oracle`和`test_best_diagnostic`。真实未来动作、逐样本oracle与测试集事后最优不能写成自主可部署结果。现行阶段和实验入口见 [进度](../../records/进度.md) 及对应产物。Hermes 结果从 [迁入档案](../../records/history/README.md) 定位。
 
 ## 清理规则
 

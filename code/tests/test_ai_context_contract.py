@@ -57,29 +57,28 @@ class AIContextContractTests(unittest.TestCase):
         ):
             self.assertIn(phrase, combined)
 
-    def test_context_is_registered_as_chatgpt_first_entrypoint(self) -> None:
+    def test_records_are_registered_as_the_current_entrypoint(self) -> None:
         authority = json.loads(
             (REGISTRY_ROOT / "document_authority.json").read_text(encoding="utf-8")
         )
-        self.assertEqual("AI_CONTEXT/00_PROJECT_STATE.md", authority["chatgpt_entrypoint"])
+        self.assertEqual("records/进度.md", authority["chatgpt_entrypoint"])
         paths = {row["path"] for row in authority["documents"]}
-        for name in REQUIRED_FILES:
-            self.assertIn(f"AI_CONTEXT/{name}", paths)
+        self.assertIn("records/Plan.md", paths)
+        self.assertIn("docs/ai-context/00_PROJECT_STATE.md", paths)
 
         routes = json.loads((REGISTRY_ROOT / "question_routes.json").read_text(encoding="utf-8"))
         route = next(row for row in routes["routes"] if row["id"] == "ROUTE-CHATGPT-ONBOARDING")
-        self.assertEqual("AI_CONTEXT/00_PROJECT_STATE.md", route["primary_sources"][0])
+        self.assertEqual("records/进度.md", route["primary_sources"][0])
 
-    def test_permanent_rules_cover_three_roles_context_git_and_private_notes(self) -> None:
+    def test_permanent_rules_cover_research_owner_git_and_private_notes(self) -> None:
         agents = (WORKSPACE_ROOT / "AGENTS.md").read_text(encoding="utf-8")
         for phrase in (
-            "Research Engineer",
-            "ChatGPT Web",
-            "Context Consistency Check",
-            "AI_CONTEXT/",
-            "commit + push",
-            "Private Notes Prohibition",
-            "only when the user explicitly asks to modify AGENTS.md",
+            "Codex 在本仓负责",
+            "研究者确认任务号",
+            "records/进度.md",
+            "Obsidian 由研究者手动维护",
+            "验证后推送 `main` 已获授权",
+            "修改本文件的长期规则须经研究者明确同意",
         ):
             self.assertIn(phrase, agents)
 
