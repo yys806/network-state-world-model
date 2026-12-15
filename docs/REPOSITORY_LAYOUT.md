@@ -35,6 +35,7 @@ PIJWM/
 | 可复用实现和旧 AirFogSim 系统 | [Python 包导航](../code/src/pi_jwm/README.md)及[实验脚本导航](../code/scripts/README.md) |
 | 默认参数和数据结构 | [版本化配置](../code/configs/README.md)及 [方法和接口合同](contracts/) |
 | 结果、预测、权重、图表 | [产物目录](../code/artifacts/README.md)，优先查任务对应的运行清单 |
+| 质量映射、时效性复算和权重重载 | [迁移体检](MIGRATION_HEALTH_20261215.md) |
 | 历史任务、组会和错误 | [历史档案](../records/history/README.md)和 [冲突勘误](../records/history/冲突与勘误.md) |
 
 旧阶段的 Python 模块和脚本继续使用仍有调用方的原路径。活跃入口按阶段分组，第三方模拟器与 PI-JWM 源码各有入口。已经纳入审计的历史设备、训练和封存协议均保留可追溯路径。

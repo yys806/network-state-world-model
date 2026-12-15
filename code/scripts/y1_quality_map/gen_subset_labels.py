@@ -14,6 +14,7 @@ import numpy as np
 import gateA_u0_vs_greedy as gate
 import p4_delivery_labels as p4
 import s9_age_gen as age
+from run_paths import RESULTS, checked_output
 
 
 def frame_range(value):
@@ -431,6 +432,8 @@ def main():
     parser.add_argument("--n-subset", type=int, default=120)
     parser.add_argument("--budget", type=int, choices=age.BUDGETS.values(), default=40000)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--source", type=Path, default=RESULTS / "s9v3/s9_age_merged.json",
+                        help="包含已存零龄候选块的历史标签文件")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--selftest", action="store_true")
     parser.add_argument("--scene", default=None, help="场景目录名；默认 2025_05_06_08_16_50")
@@ -441,7 +444,11 @@ def main():
         parser.error("selftest requires Python assertions enabled")
     if not args.selftest and (not args.out or args.n_subset <= 0):
         parser.error("provide --out and a positive --n-subset（新族按配额分配，不再要求偶数）")
-    source = age.read_json(p4.input_path("s9v3", "s9_age_merged.json"))
+    if args.out:
+        args.out = checked_output(args.out)
+        if args.out == args.source.resolve():
+            parser.error("--out must differ from --source")
+    source = age.read_json(args.source)
     if args.selftest:
         selftest(source)
     else:

@@ -1,4 +1,5 @@
-"""Run directly to write the PIJWM 2.4.1 acceptance report. CPU only."""
+"""Run directly to verify the PIJWM 2.4.1 delivery ledger on CPU."""
+import argparse
 import hashlib
 import json
 from collections import Counter
@@ -6,9 +7,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from delivery_ledger import DeliveryLedger, Token, replay
-
-
-OUTPUT = Path(__file__).resolve().parents[1] / "results/s9v3/delivery_selftest.json"
+from run_paths import checked_output
 
 
 def token(obs=0, size=8, pos=0, src="A", seq="s"):
@@ -214,6 +213,10 @@ def encoded(value):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path)
+    args = parser.parse_args()
+    output = checked_output(args.out) if args.out else None
     cases = []
 
     def check(name, expected, got):
@@ -236,8 +239,10 @@ def main():
           dict(transport=0, classification=0, limits=0), audit(frames, runs))
     failures = [c["case"] for c in cases if not c["pass"]]
     summary = dict(n_pass=len(cases) - len(failures), n_fail=len(failures))
-    OUTPUT.write_text(json.dumps(dict(cases=cases, summary=summary), indent=2, allow_nan=False)
-                      + "\n", encoding="utf-8")
+    if output:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(dict(cases=cases, summary=summary), indent=2, allow_nan=False)
+                          + "\n", encoding="utf-8")
     print(json.dumps(summary))
     for group in ("P1", "P2", "P6"):
         subset = [c for c in cases if c["case"].startswith(group + ".")]

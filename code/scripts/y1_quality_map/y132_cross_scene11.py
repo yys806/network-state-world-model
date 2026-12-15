@@ -27,13 +27,13 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-from run_paths import RESULTS, checked_output, run_directory
+if __package__:
+    from .run_paths import RESULTS, checked_output, run_directory
+else:
+    from run_paths import RESULTS, checked_output, run_directory
 
-OLD = RESULTS / "s9v2/m200v3_5layer.json"
-NEW = RESULTS / "s9v4/s1b_labels.json"
 FEAT_A = RESULTS / "s9v4/y132_block_features.json"
 LAB_B = RESULTS / "s9v4/s8_labels.json"
-CONTEXT = RESULTS / "s9v3/frame_ctx.json"
 SRC_IDX = {"V": 0, "R": 1, "D": 2}
 SRC_TAG = {0: "V", 1: "R", 2: "D"}
 BUDGET = {"20k": 20000, "40k": 40000, "60k": 60000, "120k": 120000}
@@ -84,11 +84,11 @@ def blocks(row, feats, use_pc=True, energy_fn=None, mode="off"):
     return np.array(out, float)
 
 
-def load_a():
-    context = json.loads(CONTEXT.read_text(encoding="utf-8"))["rows"]
+def load_a(results=RESULTS):
+    context = json.loads((results / "s9v3/frame_ctx.json").read_text(encoding="utf-8"))["rows"]
     rows = []
-    for src in (OLD, NEW):
-        d = json.load(open(src, encoding="utf-8"))
+    for src in ("s9v2/m200v3_5layer.json", "s9v4/s1b_labels.json"):
+        d = json.loads((results / src).read_text(encoding="utf-8"))
         for r in d["rows"]:
             if not r.get("slots"):
                 continue

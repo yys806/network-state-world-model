@@ -8,6 +8,9 @@
 | `y132_temporal_holdout.py` | 同场景不同时段与跨场景诊断 |
 | `y132_cross_scene11.py` | 从场景 A 到 B 的质量预测，显式提供 `--feat-b` |
 | `y132_kill_experiment.py` | 旧 3.2.5 的候选集合选择对照 |
+| `gen_subset_labels.py --selftest` | 从本机归档检查标签采样和字节账 |
+| `y2_age_discount.py` | 内容时效诊断，可显式回放 2.7.5 的历史特征口径 |
+| `test_delivery_ledger.py` | 截止时刻和交付账本的 CPU 自检 |
 
 默认输入是 `code/artifacts/experiments/hermes-yan-20261215/results/` 的本机迁移副本。`PIJWM_Y1_RESULTS` 可指定含 `s9v2/`、`s9v3/` 和 `s9v4/` 的等价输入根。默认输出按次新建到 `code/artifacts/experiments/y1_quality_mapping/`，禁止写回输入或迁移快照。本次验证了命令帮助、3,867 条样本及其块张量、帧分折和防覆盖。完整的训练与推理另行验收。
 

@@ -8,10 +8,28 @@
   差值 ≤ 0.05（AP 抖动）→ 拼接口径可信，2.3.3 的 holdout 数字可用
   差值 > 0.05            → 要么 eval 内部用了 score 排序，要么切片有错，必须查
 """
-import pickle, json, sys, os
+import argparse
+import json
+import math
+import pickle
+from pathlib import Path
+
 import numpy as np
 
+ARCHIVE = Path(__file__).resolve().parents[2] / (
+    "artifacts/experiments/hermes-yan-20261215/results/2.3.3-artifacts"
+)
 THS = (0.3, 0.5, 0.7)
+
+
+class FrameStatsUnpickler(pickle.Unpickler):
+    def find_class(self, module, name):
+        raise pickle.UnpicklingError(f"Expected plain frame statistics, got {module}.{name}")
+
+
+def load_frame_stats(path):
+    with Path(path).open("rb") as stream:
+        return FrameStatsUnpickler(stream).load()
 
 
 def voc_ap(rec, prec):
@@ -32,36 +50,24 @@ def ap_from(tp, fp, gt):
     return voc_ap(rec, prec) * 100.0
 
 
-def main(pkl, js):
-    d = pickle.load(open(pkl, "rb"))
+def verify(pkl, js):
+    d = load_frame_stats(pkl)
     stats, info, is_dev = d["stats"], d["info"], np.array(d["is_dev"], bool)
-    rep = json.load(open(js, encoding="utf-8"))
-    if "split" not in rep:
-        print("json 里没有 split 段"); return
-
-    print("字段名 — stats[p][th] 的 keys:", list(stats[list(stats)[0]][0.5].keys()))
-    has_score = "score" in stats[list(stats)[0]][0.5]
-    if has_score:
-        n_tp = len(stats[list(stats)[0]][0.5]["tp"])
-        n_sc = len(stats[list(stats)[0]][0.5]["score"])
-        print(f"score 列表存在：len(score)={n_sc} vs len(tp)={n_tp}  {'一致' if n_sc==n_tp else '★不一致'}")
-    else:
-        print("score 字段不存在（则 2.3.3 里那句 += 走的是空列表，不影响）")
-
-    worst = 0.0
+    reported = json.loads(Path(js).read_text(encoding="utf-8"))["split"]
+    checks = []
+    if info.keys() != stats.keys() or info.keys() != reported.keys():
+        raise ValueError("Saved frame statistics and report have different policies")
     for p, table in info.items():
         # 兼容两种结构：2.3.3 的 info[p] 是 list（每帧一条）；qmap_label 的是 dict（策略名→list）
         if isinstance(table, dict):
             it = table.get("BASE_B180K") or next(iter(table.values()), None)
         else:
             it = table
-        if not it:
-            continue
         dev_flags = np.array([bool(x.get("dev", False)) for x in it], bool)
-        assert len(dev_flags) == len(is_dev), (len(dev_flags), len(is_dev))
+        if not len(dev_flags) or not np.array_equal(dev_flags, is_dev):
+            raise ValueError(f"{p}: development-frame flags do not match the archive")
         for tag, mask in (("all", np.ones(len(it), bool)), ("holdout", ~dev_flags)):
             sel = np.nonzero(mask)[0]
-            mine = {}
             for th in THS:
                 tp, fp = [], []
                 for f in sel:
@@ -69,18 +75,29 @@ def main(pkl, js):
                     tp += list(stats[p][th]["tp"][a0:a1])
                     fp += list(stats[p][th]["fp"][a0:a1])
                 gt = int(sum(it[f]["gt"] for f in sel))
-                mine[th] = ap_from(tp, fp, gt)
-            ref = rep["split"].get(p, {}).get(tag, {})
-            r = (ref.get("AP30"), ref.get("AP50"), ref.get("AP70"))
-            m = (mine[0.3], mine[0.5], mine[0.7])
-            dmax = max(abs((a if a is not None else np.nan) - b) for a, b in zip(m, r) if b is not None)
-            worst = max(worst, 0 if np.isnan(dmax) else dmax)
-            print(f"{p:14s} {tag:7s} 我复算={tuple(round(x,2) for x in m)}  报告={r}  最大差={dmax:.3f}")
+                actual = ap_from(tp, fp, gt)
+                key = f"AP{round(th * 100)}"
+                expected = reported[p][tag][key]
+                if not math.isfinite(actual) or not math.isfinite(expected):
+                    raise ValueError(f"{p} {tag} {key}: missing or nonfinite AP")
+                checks.append({"policy": p, "split": tag, "frames": int(len(sel)), "metric": key,
+                               "recomputed": actual, "reported": expected,
+                               "abs_diff": abs(actual - expected)})
+    if not checks:
+        raise ValueError("No saved AP values to compare")
+    worst = max(row["abs_diff"] for row in checks)
+    return {"checks": checks, "max_abs_diff": worst, "tolerance": 0.05, "passed": worst <= 0.05}
 
-    print(f"\n{'✓' if worst <= 0.05 else '★'} 全局最大差 = {worst:.3f}")
-    print("结论：", "seg 切片拼接口径可信，2.3.3 holdout 数字可用" if worst <= 0.05
-          else "拼接口径与报告不一致，必须查 eval_final_results 是否用 score 排序")
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("pkl", nargs="?", type=Path, default=ARCHIVE / "s3v233.pkl")
+    parser.add_argument("report", nargs="?", type=Path, default=ARCHIVE / "s3v233.json")
+    args = parser.parse_args()
+    result = verify(args.pkl, args.report)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0 if result["passed"] else 1
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    raise SystemExit(main())

@@ -10,13 +10,14 @@
 - 块 bootstrap（25 帧一块，共 ceil(1223/25) 块）
 - AP 计算严格复刻 OpenCOOD calculate_ap + voc_ap（按 tp/fp 追加顺序累计，非全局排序）
 """
+import argparse
 import json
-import pickle
+from pathlib import Path
 
 import numpy as np
 
-PKL = "D:/hermes-yan/projects/PIJWM/results/2.3.3-artifacts/s3v233.pkl"
-OUT = "D:/hermes-yan/projects/PIJWM/results/2.3.3-artifacts/bootstrap_ci.json"
+from verify_holdout import ARCHIVE, load_frame_stats
+
 N_BOOT = 1000
 THS = (0.3, 0.5, 0.7)
 BLOCK = 25
@@ -42,8 +43,8 @@ def calc_ap(tp, fp, gt):
     return voc_ap(rec, prec)
 
 
-def main():
-    d = pickle.load(open(PKL, "rb"))
+def bootstrap(pkl):
+    d = load_frame_stats(pkl)
     stats, info = d["stats"], d["info"]
     idxs = d["idxs"]
     n = len(idxs)
@@ -144,13 +145,14 @@ def main():
                     "hi": round(float(np.percentile(diff, 97.5)), 3),
                     "p_gt0": round(float((diff > 0).mean()), 4)}
 
-    with open(OUT, "w", encoding="utf-8") as fh:
-        json.dump(res, fh, ensure_ascii=False, indent=1)
-    print("写入", OUT)
-    for p in pols:
-        print(p, "point", res["point"][p], "frameCI", res["frame_boot"][p]["0.5"])
-    for p, v in res["paired_vs_U1"].items():
-        print("Δ", p, v)
+    return res
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, default=ARCHIVE / "s3v233.pkl")
+    args = parser.parse_args()
+    print(json.dumps(bootstrap(args.input), ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

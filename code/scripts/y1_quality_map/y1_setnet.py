@@ -10,21 +10,22 @@
     池化：sum / mean / max 三种拼接（3h）
     帧级上下文（2 维）与池化结果拼接 → MLP → 标量
 """
+import argparse
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 import torch
 import torch.nn as nn
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+if __package__:
+    from .run_paths import RESULTS, checked_output, run_directory
+else:
+    from run_paths import RESULTS, checked_output, run_directory
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
-OLD = P / "results/s9v2/m200v3_5layer.json"
-NEW = P / "results/s9v4/s1b_labels.json"
-OUT = P / "results/s9v4/u_estimator_setnet.json"
-CTX = json.load(open(str(P / "results/s9v3/frame_ctx.json"), encoding="utf-8"))["rows"]
+OLD = RESULTS / "s9v2/m200v3_5layer.json"
+NEW = RESULTS / "s9v4/s1b_labels.json"
+CONTEXT = RESULTS / "s9v3/frame_ctx.json"
 SRC_IDX = {"V": 0, "R": 1, "D": 2}
 BUDGET = {"20k": 20000, "40k": 40000, "60k": 60000, "120k": 120000}
 H = 64          # 隐维 ≥ 最大集合基数（26）；不用 32 以下
@@ -34,6 +35,7 @@ BATCH = 64
 
 
 def load():
+    context = json.loads(CONTEXT.read_text(encoding="utf-8"))["rows"]
     rows = []
     for src in (OLD, NEW):
         d = json.load(open(src, encoding="utf-8"))
@@ -41,7 +43,7 @@ def load():
             if not r.get("slots"):
                 continue
             f = int(r["frame"])
-            if str(f) not in CTX:
+            if str(f) not in context:
                 continue          # 没有帧级上下文就不进（不用 0 填充，防帧段泄漏）
             r["frame"] = f
             r["soft_f1"] = float(r["soft_f1"])
@@ -126,7 +128,7 @@ def metrics(rows, pred):
     }
 
 
-def train_final(rows):
+def train_final(rows, output=None):
     """用全部样本训练最终 U，并保存权重 + 标准化参数（跨场景测试时一次不重训）。"""
     X, M, E, Y = pad(rows)
     torch.manual_seed(0)
@@ -150,11 +152,13 @@ def train_final(rows):
     net.eval()
     with torch.no_grad():
         pred = net(xt, mt, et).numpy()
+    output = checked_output(output) if output else run_directory("y1-setnet") / "u_final.pt"
+    output.parent.mkdir(parents=True, exist_ok=True)
     torch.save({"state": net.state_dict(), "mu": mu, "sd": sd, "emu": emu, "esd": esd,
                 "hidden": H, "n_frames": int(n),
                 # 🔴 特征构造必须随权重一起保存，否则下游脚本会各自用不同的分母（曾致 2.47 倍放大）
                 "n_max": int(X.shape[1]), "budget_scale": 120000.0,
-                "block_dim": 7}, P / "results/s9v4/u_final.pt")
+                "block_dim": 7}, output)
     res = {"n_rows": n, "train_mae_in_sample": round(float(np.abs(pred - Y).mean()), 4),
            "note": "in-sample MAE 只作健全性检查，不代表泛化；泛化以 2.7.1 的按帧 CV 为准"}
     print(json.dumps(res, ensure_ascii=False))
@@ -162,11 +166,16 @@ def train_final(rows):
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--final", action="store_true")
+    parser.add_argument("--out", type=Path)
+    args = parser.parse_args()
+    output = checked_output(args.out) if args.out else None
     torch.set_num_threads(2)          # 低资源：只用 2 个线程
-    if "--final" in sys.argv:
+    if args.final:
         rows = load()
         print(f"[final] 样本 {len(rows)} 条")
-        train_final(rows)
+        train_final(rows, output)
         return 0
     rows = load()
     print(f"样本 {len(rows)} 条，帧 {len({r['frame'] for r in rows})}")
@@ -210,10 +219,12 @@ def main() -> int:
            "n_params": n_par, "hidden": H, "epochs": EPOCHS,
            "split": "按帧 GroupKFold(5)，折外预测",
            "accuracy": metrics(rows, oof)}
-    json.dump(res, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    output = output or run_directory("y1-setnet") / "u_estimator_setnet.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(res, ensure_ascii=False, indent=2))
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

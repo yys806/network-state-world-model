@@ -2,6 +2,8 @@
 
 本目录是 2026-11-28 至 12-01 期间跑 AirV2X 传输选择实验的全部脚本，从云端工作目录原样归档，**脚本内的绝对路径（/home/ubuntu/...）保持原样**，换机器跑要改 `--ckpt`、`--data` 等参数。
 
+`verify_holdout.py` 与 `bootstrap_local.py` 默认读取项目内保存的 2.3.3 逐帧结果。`check_detector_weights.py` 使用本项目归档的 AirV2X 源码和权重做 CPU 检查。执行环境与适用范围见 [迁移体检](../../../docs/MIGRATION_HEALTH_20261215.md)。
+
 ## 2.3.x 主线（挑块与压缩实证）
 
 | 脚本 | 作用 | 对应任务 |
