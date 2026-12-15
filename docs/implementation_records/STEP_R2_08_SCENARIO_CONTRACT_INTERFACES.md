@@ -31,7 +31,7 @@ Documented Intent：1028前半旧讲稿以图像/车辆为主，UAV是备选中�
 | 文件/组件 | 实际变化及边界 |
 |---|---|
 | docs/contracts/PIJWM_SCENARIO_CONTRACT_V1.md | 冻结规则、三层配置、六类记录、时间/服务守恒、包粒度和多节点映射候选、待决清单 |
-| code/scripts/configs/pi_jwm_scenario_v1.schema.json | 冻结范围const、待决null入口、来源/数值/单位结构 |
+| code/configs/pi_jwm_scenario_v1.schema.json | 冻结范围const、待决null入口、来源/数值/单位结构 |
 | 同目录pi_jwm_scenario_v1.pending.json | 全部未决参数null，不能执行，未引入测试默认值 |
 | 同目录pi_jwm_scenario_v1.synthetic_test.json | 显式工程夹具，每个测试参数附ENGINEERING_FIXTURE_ONLY说明 |
 | 同目录pi_jwm_scenario_interfaces_v1.schema.json | 六类严格JSON记录，未知字段拒绝；统一秒/字节，服务速率明确单位 |

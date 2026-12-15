@@ -15,7 +15,7 @@ import random
 from .v2u4real_interface_v1 import InterfaceBlocked
 
 ROOT = Path(__file__).resolve().parents[3]
-CONFIG_DIR = ROOT / 'code/scripts/configs'
+CONFIG_DIR = ROOT / 'code/configs'
 VERSION = 'PIJWM-Scenario-Interfaces-v1'
 PERIOD_S = .1
 PENDING_DECISIONS = {

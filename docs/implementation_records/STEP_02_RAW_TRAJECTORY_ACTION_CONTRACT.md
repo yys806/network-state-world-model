@@ -10,7 +10,7 @@
 Step 1 审计确认既有 Route/Comm/Comp 接口和单步采集顺序可复用，但缺少正式四类合同、UAV mobility collector/adapter 和 Outcome→下一 Decision 对齐断言。Step 1 的旧“UAV 是否引入”判断按研究者本次明确决定纠正为已确定目标。
 
 ## Files Involved
-新增 `code/src/pi_jwm/raw_single_decision_step_contract_v1.py`、`code/tests/test_raw_single_decision_step_contract_v1.py`、`code/scripts/run_raw_single_decision_step_contract_v1.py`、`docs/contracts_PIJWM_RAW_SINGLE_DECISION_STEP_CONTRACT_V1.md`；新增 `code/artifacts/protocols/pi_jwm_raw_single_decision_step_contract_v1_20260918/`；同步 tracker、authority records、AI_CONTEXT 和 registries。
+新增 `code/src/pi_jwm/raw_single_decision_step_contract_v1.py`、`code/tests/test_raw_single_decision_step_contract_v1.py`、`code/scripts/run_raw_single_decision_step_contract_v1.py`、`docs/contracts/PIJWM_RAW_SINGLE_DECISION_STEP_CONTRACT_V1.md`；新增 `code/artifacts/protocols/pi_jwm_raw_single_decision_step_contract_v1_20260918/`；同步 tracker、authority records、AI_CONTEXT 和 registries。
 
 ## Changes
 - 用 dataclass 固定单步对象、字段来源阶段、四类动作字段、setter receipt、时间闭环和 ID 对齐检查。

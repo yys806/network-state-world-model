@@ -1,3 +1,5 @@
+当前代码入口先看 [Y1 估价与对照](../code/scripts/y1_quality_map/README.md)、[AirV2X 选块与评测](../code/scripts/airv2x_pipeline/README.md) 和 [目录说明](REPOSITORY_LAYOUT.md)。下文按原版本保留旧场景的模块与实验对照。
+
 <!-- V2U4REAL R2-07 2026-10-27 -->
 ## 2026-10-27 — R2-07自有无线服务诊断接口
 

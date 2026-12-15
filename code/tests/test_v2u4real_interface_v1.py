@@ -119,10 +119,10 @@ class AirFogSimTests(unittest.TestCase):
         cls.tm_class=TrafficManager
         import run_v2u4real_airfogsim_interface_v1 as probe
         cls.probe=probe
-        cls.config=json.loads((ROOT/'code/scripts/configs/v2u4real_airfogsim_interface_v1.json').read_text(encoding='utf8'))
+        cls.config=json.loads((ROOT/'code/configs/v2u4real_airfogsim_interface_v1.json').read_text(encoding='utf8'))
 
     def setUp(self):
-        self.tmp=tempfile.TemporaryDirectory(dir=ROOT/'.tmp')
+        self.tmp=tempfile.TemporaryDirectory(prefix='pijwm-airfogsim-test-')
         self.out=Path(self.tmp.name)
         self.c=self.probe.prepare_config(self.config,self.out)
         random.seed(20261025);np.random.seed(20261025)

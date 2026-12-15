@@ -452,7 +452,7 @@ Source of truth：本文件是入口；具体事实必须回到列出的代码�
 - CPU capacity、`A_t^Comp` allocation、Outcome actual service 与 dynamic available CPU 是四种不同语义；不得互相替代。
 - STEP 4.3A 使用“当前 presence + 有效 XYZ + 显式 membership policy”物化 Physical representation，没有硬编码 edge/cloud 类别结论；最终 radius/kNN topology 仍未 research freeze。
 - 历史影响（STEP 4.2A 当时）：不得直接实现 graph builder；不得用旧 mixed `physical_edge_state`、past hop service 或 outcome 指标填补当前状态。该停止门已由后续数据闭合和 STEP 4.3A 授权解除，但禁止伪造字段的边界继续有效。
-- Evidence：`docs/contracts_PIJWM_STEP_04_2A_GRAPH_INPUT_ADDITIVE_EXTENSION_V1.md` 与 Step 4.2A artifact。
+- Evidence：`docs/contracts/PIJWM_STEP_04_2A_GRAPH_INPUT_ADDITIVE_EXTENSION_V1.md` 与 Step 4.2A artifact。
 
 ## 2B. Stateful Flow source audit
 

@@ -23,7 +23,7 @@ DEFAULT_OUTPUT = ROOT / 'code/artifacts/audit/pi_jwm_r2_08_scenario_contract_202
 NEW_PYTHON = ['code/src/pi_jwm/scenario_contract_v1.py',
               'code/tests/test_scenario_contract_v1.py',
               'code/scripts/audit_pi_jwm_scenario_contract_r2_08.py']
-CONFIGS = ['code/scripts/configs/' + f for f in (
+CONFIGS = ['code/configs/' + f for f in (
     'pi_jwm_scenario_v1.schema.json', 'pi_jwm_scenario_v1.pending.json',
     'pi_jwm_scenario_v1.synthetic_test.json', 'pi_jwm_scenario_interfaces_v1.schema.json')]
 UPSTREAM = ['code/src/pi_jwm/v2u4real_airfogsim_adapter_v1.py',

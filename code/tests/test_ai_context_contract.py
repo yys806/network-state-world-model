@@ -2,14 +2,13 @@ from __future__ import annotations
 
 import importlib.util
 import json
-import re
 import tempfile
 import unittest
 from pathlib import Path
 
 
 WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
-AI_CONTEXT_ROOT = WORKSPACE_ROOT / "AI_CONTEXT"
+AI_CONTEXT_ROOT = WORKSPACE_ROOT / "docs" / "ai-context"
 REGISTRY_ROOT = WORKSPACE_ROOT / "docs" / "registries"
 BUILDER_PATH = WORKSPACE_ROOT / "code" / "scripts" / "build_project_knowledge_index_v1.py"
 SPEC = importlib.util.spec_from_file_location("build_project_knowledge_index_v1", BUILDER_PATH)
@@ -85,23 +84,17 @@ class AIContextContractTests(unittest.TestCase):
     def test_validator_rejects_an_incomplete_context_tree(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / "AI_CONTEXT").mkdir()
+            (root / "docs" / "ai-context").mkdir(parents=True)
             report = builder.validate_ai_context(root)
         self.assertEqual(0, report["validated_file_count"])
         self.assertTrue(any("missing" in error for error in report["errors"]))
 
-    def test_backticked_repository_paths_resolve(self) -> None:
-        prefixes = ("AI_CONTEXT/", "code/", "docs/", "记录/", "meeting/")
-        for name in REQUIRED_FILES:
-            text = (AI_CONTEXT_ROOT / name).read_text(encoding="utf-8")
-            for token in re.findall(r"`([^`]+)`", text):
-                if not token.startswith(prefixes):
-                    continue
-                relative = token.split("::", 1)[0].rstrip("/。，；：")
-                self.assertTrue(
-                    (WORKSPACE_ROOT / relative).exists(),
-                    f"AI_CONTEXT/{name}:{relative}",
-                )
+    def test_current_document_authority_read_order_resolves(self) -> None:
+        authority = json.loads(
+            (REGISTRY_ROOT / "document_authority.json").read_text(encoding="utf-8")
+        )
+        for relative in authority["read_order"]:
+            self.assertTrue((WORKSPACE_ROOT / relative).is_file(), relative)
 
 
 if __name__ == "__main__":

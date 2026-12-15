@@ -7,7 +7,7 @@
 <!-- PIJWM R2-08 2026-10-27 -->
 ## 2026-10-27 — R2-08 可复用接口入口
 
-code/src/pi_jwm/scenario_contract_v1.py提供validate_scene_config/validate_record/validate_record_graph、区域独立抽样、动作推进检查、R2-05B/R2-07转换。配置在code/scripts/configs/pi_jwm_scenario_v1.*及interfaces_v1.schema.json；25项专项测试在test_scenario_contract_v1.py。
+code/src/pi_jwm/scenario_contract_v1.py提供validate_scene_config/validate_record/validate_record_graph、区域独立抽样、动作推进检查、R2-05B/R2-07转换。配置在code/configs/pi_jwm_scenario_v1.*及interfaces_v1.schema.json；25项专项测试在test_scenario_contract_v1.py。
 
 合同：docs/contracts/PIJWM_SCENARIO_CONTRACT_V1.md；报告：docs/implementation_records/STEP_R2_08_SCENARIO_CONTRACT_INTERFACES.md；最终验收：code/artifacts/audit/pi_jwm_r2_08_scenario_contract_20261027/final_acceptance_v2/result.json。无数据集访问、GPU、训练或locked_test；只完成任务3合同，不自动开始任务4。
 <!-- END PIJWM R2-08 -->
@@ -91,7 +91,7 @@ R2-04B 固定五帧20文件身份/读取及官方变换数学检查5/5通过；8
 <!-- V2U4REAL R2-01 2026-10-26 -->
 ## 2026-10-26 — 真实训练数据与官方资料准备
 
-R2-01 入口 code/scripts/prepare_v2u4real_r2_01_v1.py，配置 code/scripts/configs/v2u4real_r2_01.json；只复用 v2u4real_interface_v1.read_pcd_xyz/audit_dataset，未改 R1 模块。真实原始文件在被忽略的 code/artifacts/data/v2u4real_r2_01/；资料与交付清单在 code/artifacts/manifests/v2u4real_r2_01_20261026/。
+R2-01 入口 code/scripts/prepare_v2u4real_r2_01_v1.py，配置 code/configs/v2u4real_r2_01.json；只复用 v2u4real_interface_v1.read_pcd_xyz/audit_dataset，未改 R1 模块。真实原始文件在被忽略的 code/artifacts/data/v2u4real_r2_01/；资料与交付清单在 code/artifacts/manifests/v2u4real_r2_01_20261026/。
 
 详见 [R2-01 实施记录](../docs/implementation_records/STEP_R2_01_V2U4REAL_DATA_PREPARATION.md)；本条仅作导航，以原始文件、来源和审计为准。
 <!-- END V2U4REAL R2-01 -->
@@ -343,7 +343,7 @@ Source of truth：文件存在性、依赖和反向引用可查 `docs/registries
 | STEP 4.3A Typed Dual-Graph Builder | `code/src/pi_jwm/step4_3a_typed_dual_graph_builder_v1.py`、`code/scripts/build_step4_3a_typed_dual_graph_builder_v1.py`、Step 4.3A artifact | frozen current Tensor → 11 typed Physical/Information/cross-domain blocks | current/frozen representation builder；development topology not research-frozen；no encoder/model |
 | STEP 4.3B Dual-Graph Encoder | `code/src/pi_jwm/step4_3b_dual_graph_encoder_v1.py`、`code/scripts/build_step4_3b_dual_graph_encoder_v1.py`、Step 4.3B artifact | frozen History + current typed graph → aligned `Z_t^{PI,L_g}` | current/frozen untrained encoder；not `xi_t^Lat`/World Model |
 | STEP 4.4 Structured RSSM World Model | `code/src/pi_jwm/step4_4_structured_rssm_world_model_v1.py`、`code/scripts/build_step4_4_structured_rssm_world_model_v1.py`、Step 4.4 artifact | structured prior/posterior、local Action routing、vehicle/CSI dynamics、known stochastic outage、Return tri-state、valid-predecessor DAG、terminal Flow status、dynamic graph recursive rollout、prior-only latent initialization | COMPLETE / FROZEN；untrained CPU model evidence；5.1B/5.2 consumes it；no formal training/Planner |
-| STEP 5.0 Definition 05 Decision Contract | `docs/contracts_PIJWM_DEFINITION_05_LOSS_TRAINING_EVALUATION_V1.md`、`docs/implementation_records/STEP_05_0_DEFINITION_05_DECISION_FREEZE.md` | 10 项 researcher decisions、旧实现复用审计、STEP 5.1 target/mask/unit前置条件 | DECISION FROZEN |
+| STEP 5.0 Definition 05 Decision Contract | `docs/contracts/PIJWM_DEFINITION_05_LOSS_TRAINING_EVALUATION_V1.md`、`docs/implementation_records/STEP_05_0_DEFINITION_05_DECISION_FREEZE.md` | 10 项 researcher decisions、旧实现复用审计、STEP 5.1 target/mask/unit前置条件 | DECISION FROZEN |
 | STEP 5.1A-PATCH Future Motion / CSI Target Contract | `code/src/pi_jwm/step5_1a_motion_csi_target_contract_v1.py`、`code/scripts/build_step5_1a_motion_csi_target_contract_v1.py`、`code/artifacts/protocols/pi_jwm_step5_1a_motion_csi_target_contract_v1_20260921/` | local one-step Vehicle Motion、current physical input-slot alignment、future outcome CSI、current model relation-slot/identity/endpoint/type/RB alignment、component masks、frozen normalization、raw bridge、NPZ/receipt | COMPLETE / FROZEN FOR TARGET CONTRACT；non-locked development evidence；当前模型未读取 |
 | STEP 5.1B-PATCH posterior/loss/metric integration | `code/src/pi_jwm/step5_1b_posterior_loss_metric_v1.py`、`code/scripts/build_step5_1b_posterior_loss_metric_receipt_v1.py`、`code/artifacts/protocols/pi_jwm_step5_1b_posterior_loss_metric_v1_20260921/` | per-horizon target encoders、mask evidence、family-specific future teachers、真实 STEP 4.4 prior/decoder、per-dim KL/free bits、raw-unit metrics、12-sample receipt | COMPLETE / FROZEN FOR CPU DEVELOPMENT PRIMITIVES + PAIRED INTEGRATION；5.2 CPU loop consumes it；full training/GPU NOT STARTED |
 | STEP 5.2 training loop | `code/src/pi_jwm/step5_2_training_loop_v1.py`、`code/scripts/run_step5_2_training_loop_smoke_v1.py`、`code/tests/test_step5_2_training_loop_v1.py`、`code/artifacts/protocols/pi_jwm_step5_2_training_loop_v1_20260922/` | Stage 1 future teacher、current-observation posterior initialization、Stage 2 prior recursive curriculum、KL schedule、joint optimizer audit、global mask-normalized prior-only validation、identity-safe checkpoint/resume、receipt | COMPLETE / FROZEN FOR CPU DEVELOPMENT TRAINING-LOOP INTEGRATION；full training/GPU/formal Dataset/Planner/locked_test NOT STARTED |

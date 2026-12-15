@@ -31,12 +31,13 @@ import torch
 import torch.nn as nn
 from scipy.stats import spearmanr
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
-OLD = P / "results/s9v2/m200v3_5layer.json"
-NEW = P / "results/s9v4/s1b_labels.json"
-FEAT_A = P / "results/s9v4/y132_block_features.json"
-LAB_B = P / "results/s9v4/s8_labels.json"
-FEAT_B = P / "results/s9v4/y132_block_features_s8.json"
+from run_paths import RESULTS, checked_output, run_directory
+
+OLD = RESULTS / "s9v2/m200v3_5layer.json"
+NEW = RESULTS / "s9v4/s1b_labels.json"
+FEAT_A = RESULTS / "s9v4/y132_block_features.json"
+LAB_B = RESULTS / "s9v4/s8_labels.json"
+FEAT_B = RESULTS / "s9v4/y132_block_features_s8.json"
 
 SRC_IDX = {"V": 0, "R": 1, "D": 2}
 SRC_TAG = {0: "V", 1: "R", 2: "D"}
@@ -171,11 +172,12 @@ def evaluate(pred, y, fr, tag):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(P / "results/s9v4/temporal_holdout.json"))
+    ap.add_argument("--out", help="默认写入一个新的 Y1 运行目录")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--no-pc", action="store_true", help="7 维对照（不需要点云特征表）")
     ap.add_argument("--clip", action="store_true", help="把测试特征裁到训练集[最小,最大]内，排除外推干扰")
     a = ap.parse_args()
+    a.out = checked_output(a.out) if a.out else run_directory("temporal-holdout") / "temporal_holdout.json"
     torch.set_num_threads(2)
 
     use_pc = not a.no_pc

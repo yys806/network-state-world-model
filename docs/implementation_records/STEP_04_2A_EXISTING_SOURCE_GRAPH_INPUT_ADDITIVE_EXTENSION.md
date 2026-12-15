@@ -21,7 +21,7 @@ Step 3 Tensor 只有 speed/canonical acceleration/task size 等当前最小输�
 - `code/src/pi_jwm/step4_2a_graph_input_extension_v1.py`
 - `code/scripts/build_step4_2a_graph_input_extension_v1.py`
 - `code/tests/test_step4_2a_graph_input_extension_v1.py`
-- `docs/contracts_PIJWM_STEP_04_2A_GRAPH_INPUT_ADDITIVE_EXTENSION_V1.md`
+- `docs/contracts/PIJWM_STEP_04_2A_GRAPH_INPUT_ADDITIVE_EXTENSION_V1.md`
 - `code/artifacts/protocols/pi_jwm_step4_2a_graph_input_extension_v1_20260920/`
 - Step 4.1 mapping status reference、Tracker、authority/process records、AI_CONTEXT 和 registries。
 

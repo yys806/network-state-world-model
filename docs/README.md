@@ -13,6 +13,8 @@
 
 课题现状从 [项目进度](../records/进度.md) 和 [阶段计划](../records/Plan.md) 进入。`docs/ai-context/` 保留早期研究快照。下面的索引按原版本提供工程与历史来源，结论请核对所属阶段和证据。
 
+- [仓库目录](REPOSITORY_LAYOUT.md)记录各类材料的正式位置、归档去向和运行入口。
+
 - [`PROJECT_INDEX.md`](PROJECT_INDEX.md)：项目地图和最短检索路径；
 - [`LEARNING_PATH.md`](LEARNING_PATH.md)：用户逐步重新掌握研究问题、数据、模型和实验的路径；
 - [`COLLABORATION_GUIDE.md`](COLLABORATION_GUIDE.md)：用户与 AI 的职责、独立判断、解释顺序和证据表达规则；

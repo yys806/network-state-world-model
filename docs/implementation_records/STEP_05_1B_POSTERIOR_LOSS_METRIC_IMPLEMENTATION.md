@@ -6,7 +6,7 @@
 
 ## Definition Basis
 
-依据 `docs/contracts_PIJWM_DEFINITION_05_LOSS_TRAINING_EVALUATION_V1.md`、STEP 5.0 决策和 STEP 5.1A-PATCH 的 12-sample target tensor。Future target 只允许进入 training-only posterior target encoder；prior 不接收 target。
+依据 `docs/contracts/PIJWM_DEFINITION_05_LOSS_TRAINING_EVALUATION_V1.md`、STEP 5.0 决策和 STEP 5.1A-PATCH 的 12-sample target tensor。Future target 只允许进入 training-only posterior target encoder；prior 不接收 target。
 
 ## Initial State
 

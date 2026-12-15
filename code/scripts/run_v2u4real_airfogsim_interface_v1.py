@@ -280,7 +280,7 @@ def run(config, output, dataset_root=None):
     for base in ('code/src/pi_jwm/v2u4real_interface_v1.py', 'code/scripts/run_v2u4real_airfogsim_interface_v1.py',
                  'code/scripts/probe_v2u4real_official_transform_v1.py', 'code/scripts/fetch_v2u4real_audit_sources_v1.py',
                  'code/tests/test_v2u4real_interface_v1.py',
-                 'code/scripts/configs/v2u4real_airfogsim_interface_v1.json', 'code/scripts/configs/v2u4real_tiny.net.xml',
+                 'code/configs/v2u4real_airfogsim_interface_v1.json', 'code/configs/v2u4real_tiny.net.xml',
                  'code/reference/V2U4Real.SOURCE.json', 'code/reference/AirFogSim/airfogsim/airfogsim_env.py',
                  'code/reference/AirFogSim/airfogsim/manager/traffic_manager.py', 'code/reference/AirFogSim/airfogsim/scheduler/traffic_sched.py',
                  'code/reference/AirFogSim/airfogsim/manager/channel_manager_cp.py', 'code/reference/AirFogSim/airfogsim/all_channels.py'):
@@ -295,7 +295,7 @@ def run(config, output, dataset_root=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--config', type=Path, default=ROOT/'code/scripts/configs/v2u4real_airfogsim_interface_v1.json')
+    parser.add_argument('--config', type=Path, default=ROOT/'code/configs/v2u4real_airfogsim_interface_v1.json')
     parser.add_argument('--output', type=Path, default=ROOT/'code/artifacts/audit/v2u4real_airfogsim_round1_20261025')
     parser.add_argument('--dataset-root', type=Path)
     args = parser.parse_args()

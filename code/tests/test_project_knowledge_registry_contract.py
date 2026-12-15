@@ -56,11 +56,7 @@ class ProjectKnowledgeRegistryContractTests(unittest.TestCase):
             self.assertTrue((WORKSPACE_ROOT / result["audit"]).is_file())
             self.assertFalse(result["locked_test_accessed"])
 
-        for experiment in experiments.values():
-            for field in ("code", "protocol", "data", "checkpoint", "result", "audit"):
-                relative = experiment.get(field)
-                if relative:
-                    self.assertTrue((WORKSPACE_ROOT / relative).exists(), f"{experiment['id']}:{field}")
+        builder.validate_experiment_registry(WORKSPACE_ROOT, experiment_payload)
 
     def test_every_important_experiment_has_a_complete_explicit_schema(self) -> None:
         payload = _read_json(REGISTRY_ROOT / "experiment_registry.json")

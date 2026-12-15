@@ -539,15 +539,16 @@ def validate_deferred_work(payload: dict[str, Any]) -> None:
 
 
 def validate_ai_context(repo_root: Path) -> dict[str, Any]:
-    """Validate the stable ChatGPT context entrypoints and evidence boundaries."""
+    """Validate the preserved historical context and its evidence boundaries."""
 
     errors: list[str] = []
     validated = 0
-    root = repo_root / "AI_CONTEXT"
+    relative_root = Path("docs/ai-context")
+    root = repo_root / relative_root
     if not root.is_dir():
         return {
             "validated_file_count": 0,
-            "errors": ["missing AI_CONTEXT directory"],
+            "errors": [f"missing {relative_root.as_posix()} directory"],
         }
     required_markers = {
         "00_PROJECT_STATE.md": ("Current State Snapshot", "Source of truth", "Latest commit"),
@@ -563,12 +564,12 @@ def validate_ai_context(repo_root: Path) -> dict[str, Any]:
     for name in AI_CONTEXT_FILES:
         path = root / name
         if not path.is_file():
-            errors.append(f"missing AI_CONTEXT/{name}")
+            errors.append(f"missing {(relative_root / name).as_posix()}")
             continue
         text = path.read_text(encoding="utf-8")
         missing = [marker for marker in required_markers[name] if marker not in text]
         if missing:
-            errors.append(f"AI_CONTEXT/{name}: missing markers {missing}")
+            errors.append(f"{(relative_root / name).as_posix()}: missing markers {missing}")
             continue
         validated += 1
     return {"validated_file_count": validated, "errors": errors}

@@ -59,7 +59,7 @@ def main() -> int:
         SRC / "pi_jwm" / "v2u4real_airfogsim_adapter_v1.py",
         TESTS / "test_deterministic_cpu_service_lifecycle_r2_09a.py",
         CONFIG,
-        ROOT / "code/scripts/configs/pi_jwm_scenario_v1.synthetic_test.json",
+        ROOT / "code/configs/pi_jwm_scenario_v1.synthetic_test.json",
     ]
     result = {
         "schema_version": "PIJWM-R2-09A-Acceptance-v1",

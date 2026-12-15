@@ -19,12 +19,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from y1_setnet import load  # noqa: E402
 from y1_pool_audit import MLP, build, pool_stats  # noqa: E402
 from y1_s8b_eval import load_s8  # noqa: E402
+from frame_splits import EMBARGO, NBLOCK, blocked_folds  # noqa: E402
 
 P = Path(r"D:/hermes-yan/projects/PIJWM")
 OUT = P / "results/s9v4/u_stratified_audit.json"
 SEEDS = (0, 1, 2)
-EMBARGO = 5
-NBLOCK = 5
 MIN_N = 30
 BUDGETS = {"20k": 20000, "40k": 40000, "60k": 60000, "120k": 120000}
 
@@ -43,19 +42,6 @@ def kband(k):
     if k <= 19:
         return "10–19"
     return "k≥20"
-
-
-def blocked_folds(frames, n_block=NBLOCK, embargo=EMBARGO):
-    fs = sorted(frames)
-    size = int(np.ceil(len(fs) / n_block))
-    out = []
-    for b in range(n_block):
-        blk = set(fs[b * size:(b + 1) * size])
-        if not blk:
-            continue
-        lo, hi = min(blk), max(blk)
-        out.append((set(f for f in fs if f < lo - embargo or f > hi + embargo), blk))
-    return out
 
 
 def oof_predict(a_rows, b_rows=None, use_b=False):

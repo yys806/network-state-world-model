@@ -20,7 +20,7 @@ STEP 4.3A already materialized eleven typed current graph blocks, but had no fea
 - `code/src/pi_jwm/step4_3b_dual_graph_encoder_v1.py`
 - `code/scripts/build_step4_3b_dual_graph_encoder_v1.py`
 - `code/tests/test_step4_3b_dual_graph_encoder_v1.py`
-- `docs/contracts_PIJWM_STEP_04_3B_DUAL_GRAPH_ENCODER_V1.md`
+- `docs/contracts/PIJWM_STEP_04_3B_DUAL_GRAPH_ENCODER_V1.md`
 - `code/artifacts/protocols/pi_jwm_step4_3b_dual_graph_encoder_v1_20260920/`
 - Tracker, authority/process records, AI_CONTEXT, indexes, and changelog.
 

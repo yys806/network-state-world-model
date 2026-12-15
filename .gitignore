@@ -68,8 +68,13 @@ docs/templates/IEEEtran.cls
 .syslib/
 
 # 大体积实验数据与运行产物（2026-12-05 从 hermes-yan tmp 迁入，不进版本库）
-dataset/
+/dataset/*
+!/dataset/README.md
 
 # Local transfer inventories, source archives and unpublished handoff materials.
 /docs/PIJWM_CODEX_MIGRATION_PLAN.md
 /records/history/hermes-yan/
+/records/history/tasks/
+/records/history/任务总表.md
+/records/history/错误总表.md
+/records/history/冲突明细.md

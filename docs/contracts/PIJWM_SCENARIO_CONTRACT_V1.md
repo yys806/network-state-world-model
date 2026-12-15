@@ -20,7 +20,7 @@
 | formal_pending | 尚未确认的参数全部为null，工程假设列表为空 | 可以校验结构，不能执行场景 |
 | synthetic_contract_test | 每个非null测试参数都带ENGINEERING_FIXTURE_ONLY说明 | 只用于本轮合成合同测试，不能进入科研训练/性能实验 |
 
-配置Schema：code/scripts/configs/pi_jwm_scenario_v1.schema.json。
+配置Schema：code/configs/pi_jwm_scenario_v1.schema.json。
 
 正式待配置文件：pi_jwm_scenario_v1.pending.json；独立测试夹具：pi_jwm_scenario_v1.synthetic_test.json，均在同目录。任何缺失字段、未知字段、非有限数、负值、概率越界、非法单位、不完整执行配置都应拒绝。validate_scene_config(require_complete=True)只接纳显式合成测试；没有正式运行开关、隐式回退或自动训练入口。后续冻结正式参数需要研究者授权并显式演进合同，不能改profile标签绕过。
 
@@ -67,7 +67,7 @@ validate_schedule_progress只检查传入的动作序列：时间不得倒退，
 
 ## 5. 六类版本化记录
 
-接口Schema：code/scripts/configs/pi_jwm_scenario_interfaces_v1.schema.json；实现：code/src/pi_jwm/scenario_contract_v1.py。用严格JSON记录复用现有DetectionResult/载荷/容量接口，版本号PIJWM-Scenario-Interfaces-v1；未知字段拒绝，所有时间和字节字段显式命名。
+接口Schema：code/configs/pi_jwm_scenario_interfaces_v1.schema.json；实现：code/src/pi_jwm/scenario_contract_v1.py。用严格JSON记录复用现有DetectionResult/载荷/容量接口，版本号PIJWM-Scenario-Interfaces-v1；未知字段拒绝，所有时间和字节字段显式命名。
 
 共同来源provenance含kind、source_ref、time_basis、physical_sync_status、evidence_ref。kind区分官方train样本、合成夹具、仿真状态、模型预测、Mock占位输出。物理证据状态不能由合成或Mock改成VERIFIED；非空证据引用也只是声明，校验器不负责认证其真实性。真实数据引用限定v2u4real://train/，不访问其他划分。
 

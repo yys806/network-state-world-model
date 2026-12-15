@@ -12,8 +12,8 @@
 
 依据：
 
-- `docs/contracts_PIJWM_STEP_04_2C_B_CAUSAL_FLOW_LEDGER_RAW_V1.md`
-- `docs/contracts_PIJWM_STEP_04_2C_C_STATEFUL_FLOW_SAMPLE_TENSOR_V1.md`
+- `docs/contracts/PIJWM_STEP_04_2C_B_CAUSAL_FLOW_LEDGER_RAW_V1.md`
+- `docs/contracts/PIJWM_STEP_04_2C_C_STATEFUL_FLOW_SAMPLE_TENSOR_V1.md`
 - `code/src/pi_jwm/step4_2c_b_causal_flow_ledger_raw_v1.py`
 - STEP 3.1F/3.3 History、stable index、target isolation 和 mask 合同。
 
@@ -27,7 +27,7 @@ STEP 4.2C-B 已有真实 Input/Return 和两-hop Raw Ledger，但 Sample/Tensor 
 - `code/scripts/build_step4_2c_c_flow_sample_tensor_v1.py`
 - `code/scripts/run_step4_2c_c_real_multihop_cross_slot_v1.py`
 - `code/tests/test_step4_2c_c_flow_sample_tensor_v1.py`
-- `docs/contracts_PIJWM_STEP_04_2C_C_STATEFUL_FLOW_SAMPLE_TENSOR_V1.md`
+- `docs/contracts/PIJWM_STEP_04_2C_C_STATEFUL_FLOW_SAMPLE_TENSOR_V1.md`
 - `code/artifacts/protocols/pi_jwm_step4_2c_c_flow_sample_tensor_v1_20260920/`
 - `code/artifacts/protocols/pi_jwm_step4_2c_c_real_multihop_cross_slot_v1_20260920/`
 

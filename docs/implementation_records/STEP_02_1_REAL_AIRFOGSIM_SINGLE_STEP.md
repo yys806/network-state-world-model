@@ -6,7 +6,7 @@
 
 ## Definition Basis
 
-- `docs/contracts_PIJWM_RAW_SINGLE_DECISION_STEP_CONTRACT_V1.md`
+- `docs/contracts/PIJWM_RAW_SINGLE_DECISION_STEP_CONTRACT_V1.md`
 - `docs/PIJWM_IMPLEMENTATION_TRACKER.md`
 - 研究者确定的动作空间：`A_t=(A_t^Route,A_t^Comm,A_t^Comp,A_t^Mob)`；Mob 只控制 UAV，车辆由 SUMO 推进。
 
@@ -19,7 +19,7 @@ Step 2 已有合同和最小环境四类 setter 测试，但没有完整真实�
 - `code/src/pi_jwm/raw_single_decision_step_contract_v1.py`
 - `code/scripts/run_step2_1_real_airfogsim_single_step_v1.py`
 - `code/artifacts/protocols/pi_jwm_raw_single_decision_step_real_airfogsim_v4_20260919/`
-- `docs/contracts_PIJWM_RAW_SINGLE_DECISION_STEP_CONTRACT_V1.md`
+- `docs/contracts/PIJWM_RAW_SINGLE_DECISION_STEP_CONTRACT_V1.md`
 - `docs/implementation_records/STEP_02_RAW_TRAJECTORY_ACTION_CONTRACT.md`
 - 本记录、Tracker、计划/进度/发现记录和 AI_CONTEXT。
 

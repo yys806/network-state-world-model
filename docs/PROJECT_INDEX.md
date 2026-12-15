@@ -236,7 +236,7 @@ ChatGPT 网页端先读 [`AI_CONTEXT/00_PROJECT_STATE.md`](../AI_CONTEXT/00_PROJ
 4. [`docs/implementation_records/STEP_01_AUDIT.md`](implementation_records/STEP_01_AUDIT.md)：Step 1 定义—实现审计主记录。
 5. [`docs/implementation_records/STEP_02_4_COMMUNICATION_OUTCOME_SEMANTICS.md`](implementation_records/STEP_02_4_COMMUNICATION_OUTCOME_SEMANTICS.md)：Raw 通信 Outcome 最终真实验收与冻结记录。
 6. [`docs/implementation_records/STEP_04_1_PI_GRAPH_OBJECT_FIELD_RELATION_MAPPING.md`](implementation_records/STEP_04_1_PI_GRAPH_OBJECT_FIELD_RELATION_MAPPING.md)：当前对象—字段—关系 mapping、数据 gap 与旧实现冲突。
-7. [`docs/contracts_PIJWM_DEFINITION_05_LOSS_TRAINING_EVALUATION_V1.md`](contracts_PIJWM_DEFINITION_05_LOSS_TRAINING_EVALUATION_V1.md)：Definition 05 最新冻结决策、评价口径和禁止项。
+7. [`docs/contracts/PIJWM_DEFINITION_05_LOSS_TRAINING_EVALUATION_V1.md`](contracts/PIJWM_DEFINITION_05_LOSS_TRAINING_EVALUATION_V1.md)：Definition 05 最新冻结决策、评价口径和禁止项。
 8. [`docs/implementation_records/STEP_05_0_DEFINITION_05_DECISION_FREEZE.md`](implementation_records/STEP_05_0_DEFINITION_05_DECISION_FREEZE.md)：STEP 5.0 定向审计、复用分类、缺口和证据边界。
 9. [`docs/implementation_records/STEP_05_5_PATCH_FULL_CONSUMPTION_FIXED_SUPPORT_CLOSURE.md`](implementation_records/STEP_05_5_PATCH_FULL_CONSUMPTION_FIXED_SUPPORT_CLOSURE.md)：Formal Dataset full-shard CPU 消费、future Return 与 lifecycle repair 补丁证据。
 10. [`AI_CONTEXT/04_MODULE_MAP.md`](../AI_CONTEXT/04_MODULE_MAP.md)：问题到真实源码的最短路由。
@@ -344,7 +344,7 @@ P6 逐候选推演、选首动作、执行后滚动重规划
 | 文档或历史状态冲突 | `KNOWN_CONFLICTS.md` | `registries/document_authority.json` 和原始证据 |
 
 索引只负责导航。任何影响科研结论的回答，必须回到代码、配置、原始结果和机器可读证据验证。
-- Step 3.1F finalized model-ready History and its bounded index/provenance patch: `docs/contracts_PIJWM_MODEL_READY_SAMPLE_TENSOR_CONTRACT_V1.md`, `docs/implementation_records/STEP_03_1F_MODEL_READY_HISTORY_CONTRACT_FINALIZATION.md`, sample artifact and Git-tracked observation-only future-reference audit under `code/artifacts/protocols/pi_jwm_model_ready_sample_v1_20260919/`.
+- Step 3.1F finalized model-ready History and its bounded index/provenance patch: `docs/contracts/PIJWM_MODEL_READY_SAMPLE_TENSOR_CONTRACT_V1.md`, `docs/implementation_records/STEP_03_1F_MODEL_READY_HISTORY_CONTRACT_FINALIZATION.md`, sample artifact and Git-tracked observation-only future-reference audit under `code/artifacts/protocols/pi_jwm_model_ready_sample_v1_20260919/`.
 
 常见问题可以先运行 `$env:PYTHONUTF8='1'; python code/scripts/query_project_knowledge_v1.py --query "问题"`。该入口只读注册表并给出候选路径，不访问 `locked_test`，也不会自动执行实验。
 

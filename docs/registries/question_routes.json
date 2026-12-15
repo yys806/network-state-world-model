@@ -631,11 +631,11 @@
       "summary": "查询延期注册表和当前科研状态；登记为 deferred 不等于允许自动执行。",
       "primary_sources": [
         "docs/registries/deferred_work.json",
-        "docs/RESEARCH_STATUS.md"
+        "records/进度.md"
       ],
       "verification_sources": [
-        "记录/本地计划表.md",
-        "记录/8.12之后推进.md"
+        "records/Plan.md",
+        "records/history/README.md"
       ]
     },
     {

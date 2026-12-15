@@ -8,7 +8,7 @@
 
 ## Definition Basis
 
-- `docs/contracts_PIJWM_MODEL_READY_SAMPLE_TENSOR_CONTRACT_V1.md`
+- `docs/contracts/PIJWM_MODEL_READY_SAMPLE_TENSOR_CONTRACT_V1.md`
 - `code/src/pi_jwm/model_ready_sample_contract_v1.py`
 - STEP 3.2 batch/provenance bundle
 

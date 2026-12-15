@@ -21,7 +21,7 @@
 ## 口径（不变）
 
 只报四条纯准确度判据，不与任何基线比高低（C45/C49）。
-切分：按帧 GroupKFold(5)，折外预测。3 种子。
+切分：连续帧五折，训练和留出帧之间保留五帧隔离带，生成折外预测。默认 3 种子。
 
 用法：
   python y132_setnet11.py            # 5 折 × 3 种子
@@ -36,12 +36,14 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
-OLD = P / "results/s9v2/m200v3_5layer.json"
-NEW = P / "results/s9v4/s1b_labels.json"
-FEAT = P / "results/s9v4/y132_block_features.json"
-CTX = json.load(open(str(P / "results/s9v3/frame_ctx.json"), encoding="utf-8"))["rows"]
-FEATS = json.load(open(str(FEAT), encoding="utf-8"))
+from frame_splits import blocked_folds
+from run_paths import RESULTS, checked_output, run_directory
+
+OLD = RESULTS / "s9v2/m200v3_5layer.json"
+NEW = RESULTS / "s9v4/s1b_labels.json"
+FEAT = RESULTS / "s9v4/y132_block_features.json"
+CONTEXT = RESULTS / "s9v3/frame_ctx.json"
+FEATS = None
 SRC_IDX = {"V": 0, "R": 1, "D": 2}
 SRC_TAG = {0: "V", 1: "R", 2: "D"}
 BUDGET = {"20k": 20000, "40k": 40000, "60k": 60000, "120k": 120000}
@@ -52,7 +54,16 @@ BATCH = 64
 DIM = 11
 
 
+def point_features():
+    global FEATS
+    if FEATS is None:
+        FEATS = json.loads(FEAT.read_text(encoding="utf-8"))
+    return FEATS
+
+
 def load():
+    context = json.loads(CONTEXT.read_text(encoding="utf-8"))["rows"]
+    features = point_features()
     rows = []
     for src in (OLD, NEW):
         d = json.load(open(src, encoding="utf-8"))
@@ -60,9 +71,9 @@ def load():
             if not r.get("slots"):
                 continue
             f = int(r["frame"])
-            if str(f) not in CTX:
+            if str(f) not in context:
                 continue
-            if str(f) not in FEATS:
+            if str(f) not in features:
                 continue        # 没有点云特征的帧不进（不用 0 填充，防引入虚假信号）
             r["frame"] = f
             r["soft_f1"] = float(r["soft_f1"])
@@ -97,7 +108,7 @@ def blocks(row, use_pc=True, drop=(), energy_fn=None, mode="off"):
                      float(s[5]), float(s[2]), float(s[3])]
         if use_pc:
             bid = int(s[2]) * 15 + int(s[3])
-            pc = FEATS[fk][SRC_TAG[src_i]][bid]
+            pc = point_features()[fk][SRC_TAG[src_i]][bid]
             keep = [float(x) for i, x in enumerate(pc) if i not in drop]
             base = base + keep
         if mode == "aug" and e_pct is not None:
@@ -175,15 +186,17 @@ def metrics(rows, pred):
 
 
 def main():
+    global FEATS
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, default=3)
-    ap.add_argument("--out", default=str(P / "results/s9v4/u_setnet11.json"))
+    ap.add_argument("--out", help="默认写入一个新的 Y1 运行目录")
     ap.add_argument("--no-pc", action="store_true", help="对照：只用 7 维（不含点云特征）")
     ap.add_argument("--drop", default="", help="删掉哪些点云特征，逗号分隔：npts,zspan,zhigh,density")
     ap.add_argument("--norm", action="store_true", help="3.2.0：块特征帧内分位替换（跑 G-1/G-2 护栏）")
     ap.add_argument("--aug", action="store_true", help="3.2.1：绝对值+帧内分位双给（15 维护栏）")
     ap.add_argument("--robust", action="store_true", help="3.2.3：训练期输入稳健化（log+中位/IQR+裁分位）")
     a = ap.parse_args()
+    a.out = checked_output(a.out) if a.out else run_directory("setnet11") / "u_setnet11.json"
     torch.set_num_threads(2)          # 低资源：2 线程
 
     rows = load()
@@ -194,18 +207,18 @@ def main():
     mode = "off"
     if a.aug:
         from y132_norm import build_pc_aug, build_energy_norm, check_range_aug
-        globals()["FEATS"] = build_pc_aug(FEATS)
+        FEATS = build_pc_aug(point_features())
         efn = build_energy_norm(rows)
-        bad = check_range_aug(globals()["FEATS"])
+        bad = check_range_aug(FEATS)
         if bad:
             raise SystemExit(f"[K2 失败] 分位列超出 [0,1]：{bad} 处")
         mode = "aug"
         print(f"[双给] 绝对值+帧内分位 → 15 维（{len(FEATS)} 帧）；K2 通过")
     elif a.norm:
         from y132_norm import build_pc_norm, build_energy_norm, check_range
-        globals()["FEATS"] = build_pc_norm(FEATS)   # blocks() 读全局 FEATS
+        FEATS = build_pc_norm(point_features())
         efn = build_energy_norm(rows)
-        bad = check_range(globals()["FEATS"])
+        bad = check_range(FEATS)
         if bad:
             raise SystemExit(f"[K2 失败] 归一化后超出 [0,1]：{bad} 处")
         print(f"[归一化] 帧内分位已应用（{len(FEATS)} 帧）；K2 范围检查通过")
@@ -216,7 +229,6 @@ def main():
     # 🔴 必须用 blocked CV（连续帧块 + 5 帧隔离带），与 3.0.4 权威基线同一套切分。
     # 2026-12-13 21:10 踩过：第一版用普通 GroupKFold，相邻帧高度相似 → 泄漏，
     # MAE 假降到 0.0279（真值应为 0.07 量级），不能拿来比较。
-    from y1_stratified_audit import blocked_folds
     folds = blocked_folds(sorted(set(int(f) for f in g)))
     print(f"blocked CV：{len(folds)} 折（每折含连续帧块，隔离带 5 帧）")
 
@@ -277,7 +289,7 @@ def main():
     res = {
         "n_rows": len(rows), "n_frames": len({r["frame"] for r in rows}),
         "block_dim": int(X.shape[-1]), "hidden": H, "epochs": EPOCHS, "seeds": a.seeds,
-        "split": "按帧 GroupKFold(5)，折外预测",
+        "split": "连续帧五折，五帧隔离带，折外预测",
         "per_seed": all_res,
         "summary": {
             "GA_frame_spearman": agg("GA_frame_spearman_median"),

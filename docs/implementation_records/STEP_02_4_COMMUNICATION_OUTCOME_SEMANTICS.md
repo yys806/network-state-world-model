@@ -7,7 +7,7 @@
 ## Definition Basis
 
 - 研究者 2026-09-19 明确授权 Step 2.4，并要求优先拆分 `wireless_delivered_data_by_task`、`wired_delivered_data_by_task` 和 total。
-- `docs/contracts_PIJWM_RAW_SINGLE_DECISION_STEP_CONTRACT_V1.md`
+- `docs/contracts/PIJWM_RAW_SINGLE_DECISION_STEP_CONTRACT_V1.md`
 - `docs/PIJWM_IMPLEMENTATION_TRACKER.md`
 - Step 2.3 的真实 causal Raw 证据。
 

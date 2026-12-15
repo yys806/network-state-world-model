@@ -29,7 +29,7 @@ IMPLEMENTATION_SOURCES = (
     "code/reference/AirFogSim/airfogsim/entities/task.py",
     "code/reference/AirFogSim/airfogsim/manager/task_manager.py",
     "code/tests/test_step4_2c_b_causal_flow_ledger_raw_v1.py",
-    "docs/contracts_PIJWM_STEP_04_2C_B_CAUSAL_FLOW_LEDGER_RAW_V1.md",
+    "docs/contracts/PIJWM_STEP_04_2C_B_CAUSAL_FLOW_LEDGER_RAW_V1.md",
     "docs/implementation_records/STEP_04_2C_B_CAUSAL_FLOW_LEDGER_RAW_EXTENSION.md",
 )
 

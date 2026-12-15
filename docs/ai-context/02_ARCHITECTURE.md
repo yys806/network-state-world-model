@@ -266,7 +266,7 @@ Source of truth：以下实现事实来自所列源码与冻结协议；运行�
 - base 的逐步规则和 RSSM 修正尚未组成“预测→规则→重构图→下一步”的完整闭环。
 - 因此现有模型、tensor、checkpoint 和结果为 Historical / Archived；新定义模型尚未实现。
 
-STEP 4.1 source of truth：`docs/contracts_PIJWM_PI_GRAPH_OBJECT_FIELD_RELATION_MAPPING_V1.md` 与 `code/artifacts/protocols/pi_jwm_step4_1_pi_graph_mapping_v1_20260919/`。其中 `DO_NOT_IMPLEMENT_GRAPH_BUILDER_IN_STEP_4.1` 是该 Step 当时的停止门；后续 STEP 4.3A 已在数据合同闭合后完成 builder。
+STEP 4.1 source of truth：`docs/contracts/PIJWM_PI_GRAPH_OBJECT_FIELD_RELATION_MAPPING_V1.md` 与 `code/artifacts/protocols/pi_jwm_step4_1_pi_graph_mapping_v1_20260919/`。其中 `DO_NOT_IMPLEMENT_GRAPH_BUILDER_IN_STEP_4.1` 是该 Step 当时的停止门；后续 STEP 4.3A 已在数据合同闭合后完成 builder。
 
 ## 7. 当前不属于新定义正式架构的内容
 

@@ -20,7 +20,7 @@
 
 ## Files Involved
 
-- `docs/contracts_PIJWM_DEFINITION_05_LOSS_TRAINING_EVALUATION_V1.md`
+- `docs/contracts/PIJWM_DEFINITION_05_LOSS_TRAINING_EVALUATION_V1.md`
 - `docs/implementation_records/STEP_05_0_DEFINITION_05_DECISION_FREEZE.md`
 - `code/src/pi_jwm/step4_4_structured_rssm_world_model_v1.py`
 - `code/src/pi_jwm/step4_3b_dual_graph_encoder_v1.py`

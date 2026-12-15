@@ -11,7 +11,7 @@
 
 ## Definition Basis
 
-- `docs/contracts_PIJWM_DEFINITION_05_LOSS_TRAINING_EVALUATION_V1.md`：Decision 1–10，尤其是 `L_Total=L_Pred+beta_KL*L_KL`、family mask-normalized MSE、analytic diagonal Gaussian KL/free bits、posterior-assisted warm-up、prior-dominant recursive curriculum、prior-only validation、`argmin L_Val` selector 和 joint trainable modules。
+- `docs/contracts/PIJWM_DEFINITION_05_LOSS_TRAINING_EVALUATION_V1.md`：Decision 1–10，尤其是 `L_Total=L_Pred+beta_KL*L_KL`、family mask-normalized MSE、analytic diagonal Gaussian KL/free bits、posterior-assisted warm-up、prior-dominant recursive curriculum、prior-only validation、`argmin L_Val` selector 和 joint trainable modules。
 - 只读研究定义 `D:\shen\OB\科研\PIJWM\05模型训练、Loss与评价.md` 仅作为目标依据，本任务未修改私人目录。
 - 当前数据仅为 12-sample unified non-locked development bundle：`dev_train=8`、`dev_validation=4`；其 normalization statistics 仍由 `dev_train` lineage 提供。
 

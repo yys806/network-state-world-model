@@ -13,7 +13,7 @@
 ## Definition Basis
 
 - 研究者只读定义：`D:\shen\OB\科研\PIJWM\02数据集构建与模型输入.md`。
-- Step 2 Raw Contract 与最终通信证据：`docs/contracts_PIJWM_RAW_SINGLE_DECISION_STEP_CONTRACT_V1.md`、`code/artifacts/protocols/pi_jwm_communication_outcome_semantics_v2_20260919/`。
+- Step 2 Raw Contract 与最终通信证据：`docs/contracts/PIJWM_RAW_SINGLE_DECISION_STEP_CONTRACT_V1.md`、`code/artifacts/protocols/pi_jwm_communication_outcome_semantics_v2_20260919/`。
 - 研究笔记目录未修改。
 
 ## Initial State
@@ -25,7 +25,7 @@
 - `code/src/pi_jwm/model_ready_sample_contract_v1.py`
 - `code/scripts/build_step3_1_minimal_real_model_ready_sample_v1.py`
 - `code/tests/test_model_ready_sample_contract_v1.py`
-- `docs/contracts_PIJWM_MODEL_READY_SAMPLE_TENSOR_CONTRACT_V1.md`
+- `docs/contracts/PIJWM_MODEL_READY_SAMPLE_TENSOR_CONTRACT_V1.md`
 - `code/artifacts/protocols/pi_jwm_model_ready_sample_v1_20260919/`
 - Tracker、authority records、AI_CONTEXT 和项目索引。
 

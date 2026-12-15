@@ -7,7 +7,7 @@
 ## Definition Basis
 
 - 研究者 2026-09-19 明确要求：未来 task 不得进入 `O_t`、History 或 input-side Entity Index；canonical acceleration 固定为 `(v_t-v_{t-1})/delta_t`，缺历史必须 mask。
-- `docs/contracts_PIJWM_RAW_SINGLE_DECISION_STEP_CONTRACT_V1.md`
+- `docs/contracts/PIJWM_RAW_SINGLE_DECISION_STEP_CONTRACT_V1.md`
 - `docs/PIJWM_IMPLEMENTATION_TRACKER.md`
 - Step 2.1/2.2 的真实单步和多步接口证据。
 

@@ -68,4 +68,4 @@ Artifact：`code/artifacts/protocols/pi_jwm_step4_2a_graph_input_extension_v1_20
 
 ## 8. STEP 4.2B source-audit reference
 
-后续 STEP 4.2B 对本合同仍列为 `RAW_INSUFFICIENT` 的 stable stateful Flow、dynamic available CPU、storage 与 wired queue/load/utilization 做了独立源码审计。审计确认 `transmitted_size` 是 hop-local stage progress，DAG 只是 completion gating；综合 verdict 为 `FLOW_CONTRACT_NOT_YET_SUPPORTED`。本合同不因此把任何 Flow 字段输入化，详见 `docs/contracts_PIJWM_STEP_04_2B_STATEFUL_FLOW_SOURCE_AUDIT_V1.md` 与对应 artifact。
+后续 STEP 4.2B 对本合同仍列为 `RAW_INSUFFICIENT` 的 stable stateful Flow、dynamic available CPU、storage 与 wired queue/load/utilization 做了独立源码审计。审计确认 `transmitted_size` 是 hop-local stage progress，DAG 只是 completion gating；综合 verdict 为 `FLOW_CONTRACT_NOT_YET_SUPPORTED`。本合同不因此把任何 Flow 字段输入化，详见 `docs/contracts/PIJWM_STEP_04_2B_STATEFUL_FLOW_SOURCE_AUDIT_V1.md` 与对应 artifact。

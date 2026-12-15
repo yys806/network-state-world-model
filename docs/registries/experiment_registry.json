@@ -16,7 +16,7 @@
         "git_commit": "f63ea82f0a04734f03fc441bbd401973aa5db914",
         "note": "Execution baseline; new sources are identified by SHA-256, not a self-referential commit."
       },
-      "configuration": "code/scripts/configs/pi_jwm_scenario_v1.synthetic_test.json",
+      "configuration": "code/configs/pi_jwm_scenario_v1.synthetic_test.json",
       "parameters": {
         "device": "cpu",
         "observation_period_s": 0.1,
@@ -111,7 +111,7 @@
         "git_commit": "90c3690605fd885aa052b5abf4fa3e372f03e9f7",
         "note": "baseline commit; new script identity is recorded in manifest and result"
       },
-      "configuration": "code/scripts/configs/v2u4real_r2_01.json",
+      "configuration": "code/configs/v2u4real_r2_01.json",
       "parameters": {
         "device": "cpu",
         "training_started": false,
@@ -330,7 +330,7 @@
         "manifest": "code/artifacts/manifests/v2u4real_r2_02_20261026/source_identity.json",
         "note": "Baseline 82cad06e4646228201a844bf0e07176a3c8644b1; final bounded task commit in Git history"
       },
-      "configuration": "code/scripts/configs/v2u4real_r2_01.json",
+      "configuration": "code/configs/v2u4real_r2_01.json",
       "parameters": {
         "device": "cpu",
         "scene_id": "2025-07-18-12-53_2",
@@ -373,7 +373,7 @@
         "manifest": "code/artifacts/manifests/v2u4real_r2_01_20261026/source_identity.json",
         "note": "Baseline 9bffecfa75e57a12bba2632d77af3e58d85490c0; final bounded task commit in Git history"
       },
-      "configuration": "code/scripts/configs/v2u4real_r2_01.json",
+      "configuration": "code/configs/v2u4real_r2_01.json",
       "parameters": {"device": "cpu", "prefix_bytes_per_archive": 1048576, "archives": 2, "minimum_complete_pairs": 3, "preferred_complete_pairs": 16},
       "protocol": "docs/implementation_records/STEP_R2_01_V2U4REAL_DATA_PREPARATION.md",
       "data": "code/artifacts/manifests/v2u4real_r2_01_20261026/sample_manifest.json",
@@ -409,7 +409,7 @@
         "manifest": "code/artifacts/manifests/v2u4real_airfogsim_round1_20261025/source_identity.json",
         "note": "Task commit resolved from Git history; baseline bd8af505aeeb95c489903e078b3d36fb0713bdb8; no fake vendor Git identity"
       },
-      "configuration": "code/scripts/configs/v2u4real_airfogsim_interface_v1.json",
+      "configuration": "code/configs/v2u4real_airfogsim_interface_v1.json",
       "parameters": {"device": "cpu", "vehicles": 1, "uavs": 1, "rsus": 1, "steps_per_repeat": 3, "repeats": 2, "synthetic_interval_s": 0.1},
       "protocol": "docs/implementation_records/STEP_V2U4REAL_AIRFOGSIM_R1.md",
       "data": null,
@@ -1882,7 +1882,7 @@
         "posterior_target_only": true,
         "prior_target_free": true
       },
-      "protocol": "docs/contracts_PIJWM_DEFINITION_05_LOSS_TRAINING_EVALUATION_V1.md",
+      "protocol": "docs/contracts/PIJWM_DEFINITION_05_LOSS_TRAINING_EVALUATION_V1.md",
       "data": "code/artifacts/protocols/pi_jwm_step5_1a_motion_csi_target_contract_v1_20260921/tensor.npz",
       "split": null,
       "seed": null,
@@ -1930,7 +1930,7 @@
         "formal_dataset": false,
         "locked_test_accessed": false
       },
-      "protocol": "docs/contracts_PIJWM_DEFINITION_05_LOSS_TRAINING_EVALUATION_V1.md",
+      "protocol": "docs/contracts/PIJWM_DEFINITION_05_LOSS_TRAINING_EVALUATION_V1.md",
       "data": "code/artifacts/protocols/pi_jwm_step5_1c_unified_development_bundle_v1_20260922",
       "split": [
         "dev_train",
@@ -1979,7 +1979,7 @@
         "formal_dataset": false,
         "locked_test_accessed": false
       },
-      "protocol": "docs/contracts_PIJWM_DEFINITION_05_LOSS_TRAINING_EVALUATION_V1.md",
+      "protocol": "docs/contracts/PIJWM_DEFINITION_05_LOSS_TRAINING_EVALUATION_V1.md",
       "data": "code/artifacts/protocols/pi_jwm_step5_1c_unified_development_bundle_v1_20260922",
       "split": [
         "dev_train",

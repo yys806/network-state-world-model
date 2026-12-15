@@ -54,7 +54,7 @@ AIRFOG_WIRED = ROOT / "code/reference/AirFogSim/airfogsim/manager/wired_manager.
 AIRFOG_CONFIG = ROOT / "code/reference/AirFogSim/examples/config.yaml"
 MODEL_SOURCE = ROOT / "code/src/pi_jwm/step4_4_structured_rssm_world_model_v1.py"
 BUILD_SOURCE = ROOT / "code/scripts/build_step4_4_structured_rssm_world_model_v1.py"
-CONTRACT_PATH = ROOT / "docs/contracts_PIJWM_STEP_04_4_STRUCTURED_RSSM_WORLD_MODEL_V1.md"
+CONTRACT_PATH = ROOT / "docs/contracts/PIJWM_STEP_04_4_STRUCTURED_RSSM_WORLD_MODEL_V1.md"
 OUT = ROOT / "code/artifacts/protocols/pi_jwm_step4_4_structured_rssm_world_model_v1_20260921"
 
 

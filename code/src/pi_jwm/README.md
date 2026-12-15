@@ -1,6 +1,6 @@
 # `pi_jwm` 源码导航
 
-当前正式 P4 核心先看：
+现行 AirV2X 研究入口见 [脚本导航](../../scripts/README.md)。下列模块是旧 AirFogSim P4 阶段的核心实现：
 
 1. `formal_dual_graph_world_model_v1.py`
 2. `formal_entity_aligned_rssm_world_model_v1.py`

@@ -50,7 +50,7 @@
       "superseded_by": "entity_aligned_dual_graph_rssm_v1 retains a persistence-residual link head inside a broader entity-wise model",
       "code_patterns": ["code/src/pi_jwm/formal_dual_graph_world_model_v1.py", "code/scripts/run_formal_dual_graph_gpu_train_v1.py"],
       "experiment_paths": ["code/artifacts/experiments/pi_jwm_p4_link_persistence_residual_gpu_20260905_seed_20260831"],
-      "evidence_paths": ["记录/8.12之后推进.md"],
+      "evidence_paths": ["records/history/hermes-yan/record/history/repo-legacy/8.12之后推进.md"],
       "reusable_lessons": ["retain persistence as an explicit link baseline", "separate link-head behavior from full world-model acceptance"],
       "claim_boundary": "Historical single-seed sentinel and diagnosis; not a standalone accepted method.",
       "keywords": ["persistence residual", "持久性残差", "链路头", "稀疏事件", "旧方案"]

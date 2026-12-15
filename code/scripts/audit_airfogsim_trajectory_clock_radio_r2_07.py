@@ -33,7 +33,7 @@ from pi_jwm.airfogsim_service_interface_v1 import observe_post_step, read_post_s
 from run_v2u4real_airfogsim_interface_v1 import prepare_config
 
 OUT = ROOT / 'code/artifacts/audit/v2u4real_airfogsim_r2_07_20261027'
-CONFIG = ROOT / 'code/scripts/configs/v2u4real_airfogsim_interface_v1.json'
+CONFIG = ROOT / 'code/configs/v2u4real_airfogsim_interface_v1.json'
 SEED = 20261027
 
 

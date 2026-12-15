@@ -114,7 +114,7 @@ R1 混合参数分支的 `12` 差异是通用文档语义下的人工反例。�
 ## Files Involved / Changes / Reuse
 
 - 新增 `code/scripts/prepare_v2u4real_r2_01_v1.py`：固定版本训练包、严格限量获取、只提取完整首个 PCD、复用 R1 只读检查、输出诚实的部分清单。默认离线；`--fetch` 最多补取两个 1-MiB 前缀和小型训练目录元数据。
-- 配置 `code/scripts/configs/v2u4real_r2_01.json`；测试 `code/tests/test_v2u4real_preparation_v1.py`。未改 R1 读取器、AirFogSim 或模型。
+- 配置 `code/configs/v2u4real_r2_01.json`；测试 `code/tests/test_v2u4real_preparation_v1.py`。未改 R1 读取器、AirFogSim 或模型。
 - 官方新增只读源码的版本与哈希在 `code/reference/V2U4Real.R2_SOURCES.json`；完整原文件仍在被忽略的 reference 目录，不提交第三方大资产。
 - 原始数据/压缩前缀/论文页图只留在被忽略的 artifacts；Git 只纳入实施/资料说明、清单、来源回执、测试日志、指纹和必要导航。
 

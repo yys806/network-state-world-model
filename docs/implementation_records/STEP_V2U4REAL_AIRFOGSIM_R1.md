@@ -94,7 +94,7 @@
 | U2I 自由空间路径损耗 | `74.9927/80.3075/86.1322/92.1024 dB`（第一个频点） | 符合此实现的三维距离公式，不能证明真实场景传播准确 |
 | V2I UMa_LOS | 当前实现 `74.8250/80.1359/86.3655/93.2177 dB` | 单调检查 PASS；物理几何仍 BLOCKED |
 | V2I 高度重复/默认值 | 三维位置差的范数被当作 `d_2d`，随后又加入默认 `h_BS=25/h_UT=1.5` 的高度差；100 m 例 `80.135909` 对文档水平距离公式 `79.861021 dB`，相差 `0.274889 dB` | 当前节点 z 没有一致传入模型高度参数；不得用调 RSU 坐标掩盖，需研究者决定独立严格模型还是最小修复 |
-| 中断概率单位 | `computeRate` 将 dB SINR 传给 `1-exp(-threshold/snr)` | 历史合同 `docs/contracts_PIJWM_STEP_04_4_STRUCTURED_RSSM_WORLD_MODEL_V1.md` 已明确记录此源码事实；本轮不是新发现旧合同错误，也不回写旧结果 |
+| 中断概率单位 | `computeRate` 将 dB SINR 传给 `1-exp(-threshold/snr)` | 历史合同 `docs/contracts/PIJWM_STEP_04_4_STRUCTURED_RSSM_WORLD_MODEL_V1.md` 已明确记录此源码事实；本轮不是新发现旧合同错误，也不回写旧结果 |
 | 未分配 RB 伪速率 | 仅诊断时暂设 outage threshold=0，随后恢复；未激活 RB 仍约 `2.0000000003 Mbps` | 来自 SINR 的正值下限。不能把全数组求和当可服务字节数；当前只检查指定 RB |
 | 快衰落限制 | `Rayleigh_fastfading` 对一次采样计算 PDF 值再取 log，并跨所有 RB 广播 | 不是独立逐 RB 的标准瑞利功率抽样；数组有限不等于传播统计正确 |
 
@@ -108,7 +108,7 @@
 
 - 可复用工具：`code/src/pi_jwm/v2u4real_interface_v1.py`，仅严格 XYZ/元数据审计、显式刚体变换和隔离绝对回放子类。
 - 入口：`code/scripts/run_v2u4real_airfogsim_interface_v1.py`；官方变换 CPU 检查 `probe_v2u4real_official_transform_v1.py`；小源码恢复 `fetch_v2u4real_audit_sources_v1.py`。
-- 精简配置/人工地图：`code/scripts/configs/v2u4real_airfogsim_interface_v1.json`、`v2u4real_tiny.net.xml`。
+- 精简配置/人工地图：`code/configs/v2u4real_airfogsim_interface_v1.json`、`v2u4real_tiny.net.xml`。
 - 测试：`code/tests/test_v2u4real_interface_v1.py`。第三方锁定清单：`code/reference/V2U4Real.SOURCE.json`；源码目录被忽略，不提交第三方资产、数据或模型。
 - 复用原生真实环境生命周期、实体更新、地图网格、ChannelManagerCP、路径损耗/阴影/快衰落/干扰/速率接口；没有复用旧世界模型、调度器或感知模型。
 - 更新本记录、必要导航/AI_CONTEXT、实验/问题/后续工作注册表；正式结果注册表不新增科学性能数字。

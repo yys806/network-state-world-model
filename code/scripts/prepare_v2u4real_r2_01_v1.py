@@ -227,7 +227,7 @@ def run(config, output=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--config', type=Path, default=ROOT/'code/scripts/configs/v2u4real_r2_01.json')
+    parser.add_argument('--config', type=Path, default=ROOT/'code/configs/v2u4real_r2_01.json')
     parser.add_argument('--fetch', action='store_true', help='bounded pinned train prefix/metadata fetch only')
     args = parser.parse_args()
     config = json.loads(args.config.read_text(encoding='utf-8'))

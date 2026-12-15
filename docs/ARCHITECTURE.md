@@ -167,7 +167,7 @@ Step 2.4 已冻结 `Decision -> Action -> Execution -> Outcome -> next Decision`
 - Information Nodes：Agent + Task；Relations：directed Comm、Task→Agent 的 Src/Host/Exec/Ret、directed multiedge Flow、Task→Task DAG。
 - vehicle/UAV/RSU 同时具有 Physical + Info identity；edge/cloud 的 Physical membership 待研究者决定。
 - CSI/rate/RB/task activity 不得作为 Physical relation feature；过去 hop service 不得作为 current Flow remaining state。
-- Source of truth：`docs/contracts_PIJWM_PI_GRAPH_OBJECT_FIELD_RELATION_MAPPING_V1.md`。当前不具备直接实现 graph builder 的数据条件。
+- Source of truth：`docs/contracts/PIJWM_PI_GRAPH_OBJECT_FIELD_RELATION_MAPPING_V1.md`。当前不具备直接实现 graph builder 的数据条件。
 
 ### 旧协议物理图（Historical / Archived）
 

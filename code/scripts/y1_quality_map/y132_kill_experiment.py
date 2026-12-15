@@ -41,11 +41,8 @@ from scipy.stats import spearmanr
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import y132_setnet11 as M  # 复用 load/blocks/SetNet 口径
-# blocked_folds 在 y132_setnet11 里只是 main() 内的局部 import，模块级拿不到，
-# 2026-12-14 15:24 因此崩在 AttributeError。这里直接取权威定义（同一函数，5 折+5 帧隔离带）。
-from y1_stratified_audit import blocked_folds  # noqa: E402
-
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+from frame_splits import blocked_folds
+from run_paths import checked_output, run_directory
 
 
 def agg_features(B, budget_ratio, n_max):
@@ -57,9 +54,10 @@ def agg_features(B, budget_ratio, n_max):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(P / "results/s9v4/kill_experiment.json"))
+    ap.add_argument("--out", help="默认写入一个新的 Y1 运行目录")
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
+    a.out = checked_output(a.out) if a.out else run_directory("kill-experiment") / "kill_experiment.json"
     torch.set_num_threads(2)
 
     rows = M.load()
@@ -84,7 +82,6 @@ def main():
         Mk[i, :len(b)] = 1
         E[i] = [r["budget"] / 120000.0, len(b) / n_max]
 
-    from y1_stratified_audit import blocked_folds
     folds = blocked_folds(sorted({int(f) for f in fr}))
     print(f"blocked CV：{len(folds)} 折")
 

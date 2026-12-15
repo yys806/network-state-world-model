@@ -20,9 +20,9 @@ from pi_jwm.v2u4real_interface_v1 import InterfaceBlocked
 
 class PreparationTests(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory(dir=ROOT/'.tmp')
+        self.tmp = tempfile.TemporaryDirectory(prefix='pijwm-v2u4real-test-')
         self.root = Path(self.tmp.name)
-        self.config = json.loads((ROOT/'code/scripts/configs/v2u4real_r2_01.json').read_text(encoding='utf-8'))
+        self.config = json.loads((ROOT/'code/configs/v2u4real_r2_01.json').read_text(encoding='utf-8'))
 
     def tearDown(self): self.tmp.cleanup()
 

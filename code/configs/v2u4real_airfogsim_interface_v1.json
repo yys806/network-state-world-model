@@ -13,7 +13,7 @@
     "sumo": {
       "sumo_config": "./sumo_wujiaochang/osm.sumocfg",
       "sumo_osm": "./sumo_wujiaochang/osm_bbox.osm.xml",
-      "sumo_net": "code/scripts/configs/v2u4real_tiny.net.xml",
+      "sumo_net": "code/configs/v2u4real_tiny.net.xml",
       "sumo_port": 8813,
       "export_tripinfo": false,
       "tripinfo_output": "./sumo_wujiaochang/tripinfo.xml"

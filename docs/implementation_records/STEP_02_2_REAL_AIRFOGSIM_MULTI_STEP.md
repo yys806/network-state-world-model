@@ -6,7 +6,7 @@
 
 ## Definition Basis
 
-- `docs/contracts_PIJWM_RAW_SINGLE_DECISION_STEP_CONTRACT_V1.md`
+- `docs/contracts/PIJWM_RAW_SINGLE_DECISION_STEP_CONTRACT_V1.md`
 - `docs/PIJWM_IMPLEMENTATION_TRACKER.md`
 - Step 2.1 已确认的真实接口：Route/Comm/Comp/UAV Mobility、vehicle heading degree、UAV heading rad、Mob 只控制 UAV。
 

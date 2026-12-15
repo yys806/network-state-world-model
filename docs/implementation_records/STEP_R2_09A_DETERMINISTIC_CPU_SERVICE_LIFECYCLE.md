@@ -25,7 +25,7 @@
    - 服务容量按 `Σ rate × unit_factor × interval / 8` 计算，区间不得超过截止时刻；实际交付使用带小数 credit 的整数 byte，始终不超过请求/包大小。服务记录用 `ServiceResult`，并固定 `physical_service_status=SYNTHETIC_ONLY`；请求服务用独立 `RequestServiceReceipt`。
    - 按 `packet_id` 记录部分/完整交付、跨 100 ms 边界、RSU 处理开始/完成和模拟检测成功/失败/未执行；不实现空间切块、重组、缺块感知或融合。
    - 拒绝负/非有限速率、非法时间、越界/重复 RB、同目标重叠区间、重叠 RB、重复事件、请求未送达时的包服务和截止后服务。
-2. `code/scripts/configs/pi_jwm_r2_09a_deterministic_cpu_v1.json`
+2. `code/configs/pi_jwm_r2_09a_deterministic_cpu_v1.json`
    - 版本化 synthetic-only 工程夹具；沿用 R2-08 50 RB、30 ms 调度语义的测试背景，另显式给出 40 ms 固定 RSU 处理、截止/同刻测试策略和边界状态。
 3. `code/tests/test_deterministic_cpu_service_lifecycle_r2_09a.py`
    - 15 项 CPU 专项测试，覆盖单/多时隙、fractional byte、边界、并发任务、多包、失败原因、单位/RB/重复防护、固定空间块接口和确定性重放。

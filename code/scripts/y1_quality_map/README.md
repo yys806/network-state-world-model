@@ -1,9 +1,15 @@
-# Y1 质量映射实验代码（从 hermes-yan 迁入）
+# Y1 质量映射实验入口
 
-- 迁移时间：2026-12-13 19:20
-- 迁移原因：**违反 Research-Rule R1.4 第 5 条**——「要跑的实验代码只进 `D:\shen`，hermes-yan 的 code 只放做图 / 做 PPT / 一次性小工具」。
-- 迁入数量：**196 个 py**（原 `D:\hermes-yan\projects\PIJWM\code\`）
-- 留在原处：`migrate_y1_numbers.py`（改编号的一次性治理工具，不属于实验代码）
+## 当前可从仓库定位输入的入口
+
+| 入口 | 对应工作 |
+|---|---|
+| `y132_setnet11.py` | 11 维集合质量估计，沿用连续帧五折和五帧隔离带 |
+| `y132_temporal_holdout.py` | 同场景不同时段与跨场景诊断 |
+| `y132_cross_scene11.py` | 从场景 A 到 B 的质量预测，显式提供 `--feat-b` |
+| `y132_kill_experiment.py` | 旧 3.2.5 的候选集合选择对照 |
+
+默认输入是 `code/artifacts/experiments/hermes-yan-20261215/results/` 的本机迁移副本。`PIJWM_Y1_RESULTS` 可指定含 `s9v2/`、`s9v3/` 和 `s9v4/` 的等价输入根。默认输出按次新建到 `code/artifacts/experiments/y1_quality_mapping/`，禁止写回输入或迁移快照。本次验证了命令帮助、3,867 条样本及其块张量、帧分折和防覆盖。完整的训练与推理另行验收。
 
 ## 这批代码覆盖什么
 
@@ -19,20 +25,6 @@
 | Y1.6 误差诊断 | `y1_gd_diag.py`、`y1_recall_at_m.py` |
 | 探测与诊断 | `probe_*.py`、`diag_*.py`、`scan_*.py` |
 
-## 已知依赖（跑之前必须确认）
+## 历史诊断和依赖
 
-这些脚本原本在 `D:\hermes-yan\projects\PIJWM\code\` 下运行，**依赖相对路径**（如 `../results/s9v4/`、`../record/`）。迁入本目录后**路径不再成立**，跑之前必须：
-
-1. 把 `P = Path(r"D:/hermes-yan/projects/PIJWM")` 这类根路径改成 `D:/shen/PKU/PIJWM`，或者
-2. 用环境变量传入数据根目录。
-
-**这一项尚未修改**，等下次真正跑实验时逐脚本处理，不在本次迁移范围内（避免一次改 196 个文件出错）。
-
-## 重要：结果文件没搬
-
-`D:\hermes-yan\projects\PIJWM\results\` 下的 json 结果**仍在原处**，因为 R1.4 规定 hermes-yan 的 `results/` 就是放临时产物的。论文要用的最终结果需要另行归档到 `D:\shen\PKU\PIJWM\code\artifacts\`。
-
-## 跑法与口径（必读）
-
-- 固定跑法见 `D:\hermes-yan\projects\PIJWM\code\快速训练跑法.md`（15 进程并行、每进程 1 线程、batch=64；batch 改大会训练不足、线程数≥8 会改结果）
-- 数字权威：`3.0.4`（帧内 0.7965 / 跨帧 0.6691 / 10–19 段 0.0836 / k≥20 段 0.0858 / 全局 MAE 0.0717）
+其余脚本中仍有原 Hermes、Linux 云端和 Colab 路径。先从 [历史任务](../../../records/history/README.md) 核对对应输入、参数、命令与产物，再决定是否适配。保留早期用于研究对照的实现及旧切分证据。待决研究问题见 [当前进度](../../../records/进度.md)。

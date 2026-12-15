@@ -20,7 +20,7 @@ STEP 4.2C-C Tensor already carried current position/motion, typed Comm, Task-Age
 - `code/src/pi_jwm/step4_3a_typed_dual_graph_builder_v1.py`
 - `code/scripts/build_step4_3a_typed_dual_graph_builder_v1.py`
 - `code/tests/test_step4_3a_typed_dual_graph_builder_v1.py`
-- `docs/contracts_PIJWM_STEP_04_3A_TYPED_DUAL_GRAPH_BUILDER_V1.md`
+- `docs/contracts/PIJWM_STEP_04_3A_TYPED_DUAL_GRAPH_BUILDER_V1.md`
 - `code/artifacts/protocols/pi_jwm_step4_3a_typed_dual_graph_builder_v1_20260920/`
 - Tracker, authority/process records, AI_CONTEXT, indexes, and changelog.
 

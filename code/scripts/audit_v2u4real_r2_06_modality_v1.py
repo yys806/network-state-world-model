@@ -164,7 +164,7 @@ def run(output: Path) -> dict:
     if (output / "result.json").exists():
         raise FileExistsError("existing result: use a new additive output directory")
     output.mkdir(parents=True, exist_ok=True)
-    config = read_json("code/scripts/configs/v2u4real_r2_01.json")
+    config = read_json("code/configs/v2u4real_r2_01.json")
     if (config["split"], config["scene_id"], config["dataset_revision"]) != ("train", SCENE, REVISION):
         raise ValueError("frozen train identity changed")
     inherited_paths = [f"{PRE}/{n}.json" for n in

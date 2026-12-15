@@ -44,7 +44,7 @@ from pi_jwm.v2u4real_airfogsim_adapter_v1 import (
 SCENE = "2025-07-18-12-53_2"
 FRAME_KEY = "1752814590.2"
 DATASET_ROOT = ROOT / "code/artifacts/data/v2u4real_r2_01/selected_samples"
-CONFIG_PATH = ROOT / "code/scripts/configs/v2u4real_airfogsim_interface_v1.json"
+CONFIG_PATH = ROOT / "code/configs/v2u4real_airfogsim_interface_v1.json"
 DEFAULT_OUT = ROOT / "code/artifacts/audit/v2u4real_r2_05b_20261027"
 
 

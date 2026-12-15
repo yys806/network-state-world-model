@@ -47,7 +47,7 @@ def digest(path):
 
 
 def config():
-    c = json.loads((ROOT/'code/scripts/configs/v2u4real_r2_01.json').read_text(encoding='utf-8'))
+    c = json.loads((ROOT/'code/configs/v2u4real_r2_01.json').read_text(encoding='utf-8'))
     if c['dataset_revision'] != REVISION or c['scene_id'] != SCENE or c['split'] != 'train':
         raise InterfaceBlocked('only the explicitly authorized immutable train scene is allowed')
     for agent, (size, sha) in IDENTITIES.items():
@@ -331,7 +331,7 @@ def source_identity():
               'executed_sources': {name: digest(ROOT/name) for name in [
                   'code/scripts/prepare_v2u4real_r2_02_v1.py',
                   'code/scripts/prepare_v2u4real_r2_01_v1.py',
-                  'code/scripts/configs/v2u4real_r2_01.json',
+                  'code/configs/v2u4real_r2_01.json',
                   'code/tests/test_v2u4real_full_sample_v1.py']},
               'runtime': {'python': sys.version, 'numpy': np.__version__,
                           'pyyaml': yaml.__version__, 'zstandard': zstandard.__version__},

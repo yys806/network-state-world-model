@@ -21,7 +21,7 @@
 - `code/src/pi_jwm/step4_1_pi_graph_mapping_v1.py`
 - `code/scripts/build_step4_1_pi_graph_mapping_v1.py`
 - `code/tests/test_step4_1_pi_graph_mapping_v1.py`
-- `docs/contracts_PIJWM_PI_GRAPH_OBJECT_FIELD_RELATION_MAPPING_V1.md`
+- `docs/contracts/PIJWM_PI_GRAPH_OBJECT_FIELD_RELATION_MAPPING_V1.md`
 - `code/artifacts/protocols/pi_jwm_step4_1_pi_graph_mapping_v1_20260919/`
 - Tracker、authority/process records、必要 AI_CONTEXT、知识索引。
 

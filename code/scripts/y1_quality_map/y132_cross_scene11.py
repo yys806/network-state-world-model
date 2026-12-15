@@ -27,12 +27,13 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
-OLD = P / "results/s9v2/m200v3_5layer.json"
-NEW = P / "results/s9v4/s1b_labels.json"
-FEAT_A = P / "results/s9v4/y132_block_features.json"
-LAB_B = P / "results/s9v4/s8_labels.json"
-CTX = json.load(open(str(P / "results/s9v3/frame_ctx.json"), encoding="utf-8"))["rows"]
+from run_paths import RESULTS, checked_output, run_directory
+
+OLD = RESULTS / "s9v2/m200v3_5layer.json"
+NEW = RESULTS / "s9v4/s1b_labels.json"
+FEAT_A = RESULTS / "s9v4/y132_block_features.json"
+LAB_B = RESULTS / "s9v4/s8_labels.json"
+CONTEXT = RESULTS / "s9v3/frame_ctx.json"
 SRC_IDX = {"V": 0, "R": 1, "D": 2}
 SRC_TAG = {0: "V", 1: "R", 2: "D"}
 BUDGET = {"20k": 20000, "40k": 40000, "60k": 60000, "120k": 120000}
@@ -84,6 +85,7 @@ def blocks(row, feats, use_pc=True, energy_fn=None, mode="off"):
 
 
 def load_a():
+    context = json.loads(CONTEXT.read_text(encoding="utf-8"))["rows"]
     rows = []
     for src in (OLD, NEW):
         d = json.load(open(src, encoding="utf-8"))
@@ -91,7 +93,7 @@ def load_a():
             if not r.get("slots"):
                 continue
             f = int(r["frame"])
-            if str(f) not in CTX:
+            if str(f) not in context:
                 continue
             r["frame"] = f
             r["soft_f1"] = float(r["soft_f1"])
@@ -152,11 +154,16 @@ def main():
     else:
         DIM_USE = DIM if use_pc else 7
     # 默认产物名按「维数 + 变体」分开，防止对照覆盖同名权重（见 error/跨场景对照覆盖模型权重-error.md）
-    tag = ("%d" % DIM_USE) + ("_norm" if a.norm else "") + ("_aug" if a.aug else "")
-    if a.out is None:
-        a.out = str(P / f"results/s9v4/cross_scene{tag}.json")
-    if a.ckpt is None:
-        a.ckpt = str(P / f"results/s9v4/u_final{tag}.pt")
+    tag = str(DIM_USE) + ("_norm" if a.norm else "") + ("_aug" if a.aug else "") + ("_robust" if a.robust else "")
+    output = checked_output(a.out) if a.out else None
+    checkpoint = checked_output(a.ckpt) if a.ckpt else None
+    if output is None or checkpoint is None:
+        directory = run_directory(f"cross-scene-{tag}")
+        output = output or directory / f"cross_scene{tag}.json"
+        checkpoint = checkpoint or directory / f"u_final{tag}.pt"
+    if output == checkpoint:
+        ap.error("--out and --ckpt must point to different files")
+    a.out, a.ckpt = output, checkpoint
     feat_a = json.load(open(str(FEAT_A), encoding="utf-8"))
     feat_b = json.load(open(a.feat_b, encoding="utf-8"))
 

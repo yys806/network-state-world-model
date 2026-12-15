@@ -2,7 +2,7 @@
 
 **Physical-Information Joint World Model** — 车—无人机—路侧协同感知中，**在有限带宽与硬截止期下决定传哪些 BEV 特征块**，使三维检测质量最大化。
 
-最新研究状态、待决事项和实验来源见 [项目进度](records/进度.md)。阶段定义和后续安排见 [研究计划](records/Plan.md)。本文保留 2026 年 12 月 1 日的挑块与压缩阶段结果。
+最新研究状态、待决事项和实验来源见 [项目进度](records/进度.md)。阶段定义见 [研究计划](records/Plan.md)，文件入口见 [仓库目录](docs/REPOSITORY_LAYOUT.md)。本文保留 2026 年 12 月 1 日的挑块与压缩阶段结果。
 
 ---
 
@@ -50,8 +50,10 @@ PIJWM/
 |-- code/
 |   |-- src/pi_jwm/               可复用模块（多为 AirFogSim 旧阶段）
 |   |-- scripts/
-|   |   |-- airv2x_pipeline/      当前主线全部实验脚本 + README（先读它）
-|   |   `-- *.py                  AirFogSim 与早期探针脚本
+|   |   |-- airv2x_pipeline/      AirV2X 挑块与压缩实证
+|   |   |-- y1_quality_map/       Y1 质量估计和跨场景诊断
+|   |   `-- *.py                  工程维护、旧阶段脚本及早期探针
+|   |-- configs/                  版本化配置与结构定义
 |   |-- artifacts/                本地产物（.gitignore 排除，只提交 manifests/）
 |   |   `-- manifests/            结果清单与关键数字的机读记录
 |   |-- reference/                第三方代码（V2XViT/OpenCOOD、V2U4Real 等，不入库）
@@ -59,6 +61,7 @@ PIJWM/
 |-- docs/                         架构、代码索引、数据契约、历史材料
 |-- records/                      计划、进度、任务、错误与交接
 |-- dataset/                      本地实验输入（不入 Git）
+|-- paper/                        当前正式论文材料
 `-- pyproject.toml
 ```
 

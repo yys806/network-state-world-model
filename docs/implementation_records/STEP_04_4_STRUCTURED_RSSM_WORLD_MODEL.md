@@ -20,7 +20,7 @@ STEP 4.3B produced aligned `Z_t^{PI,L_g}`. The communication audit proved nomina
 - `code/scripts/build_step4_4_structured_rssm_world_model_v1.py`
 - `code/tests/test_step4_4_structured_rssm_world_model_v1.py`
 - `code/artifacts/protocols/pi_jwm_step4_4_structured_rssm_world_model_v1_20260921/`
-- `docs/contracts_PIJWM_STEP_04_4_STRUCTURED_RSSM_WORLD_MODEL_V1.md`
+- `docs/contracts/PIJWM_STEP_04_4_STRUCTURED_RSSM_WORLD_MODEL_V1.md`
 - Existing Step 4.4 communication audit source/artifact remain preserved as pre-decision evidence.
 
 ## Changes
