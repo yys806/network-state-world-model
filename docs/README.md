@@ -1,17 +1,19 @@
 # PI-JWM 杂项文档
 
-本目录承接不属于论文、文献、组会或项目事实记录的材料：
+本目录提供仓库组织、实现和实验复现所需的说明：
 
 - `templates/`：通用LaTeX、IEEE和工具模板；
-- `project-notes/`：项目说明、边界说明和导航性资料；
-- `archive/`：为保持可回滚性保留的旧导航原字节；
-- `migration/`：如需长期维护的目录治理说明。
+- `contracts/`：模型、数据和评测接口定义。
+- `implementation_records/`：历史实现和验证记录。
+- `registries/`：机器可读的实验、结果和历史版本索引。
+- `project-notes/`：技术说明、边界与参考材料。
+- `archive/`：旧技术档案。
 
-正式文献在 Zotero 管理。组会准备和证据链接在 [`records/meetings/`](../records/meetings/README.md)。
+正式文献在 Zotero 管理。历次组会材料从 [历史档案](../records/history/README.md#组会材料) 回查。新的研究决定记入任务和进度台账。
 
 ## 项目知识入口
 
-课题现状从 [项目进度](../records/进度.md) 和 [阶段计划](../records/Plan.md) 进入。`docs/ai-context/` 保留早期研究快照。下面的索引按原版本提供工程与历史来源，结论请核对所属阶段和证据。
+课题现状从 [项目进度](../records/进度.md) 和 [阶段计划](../records/Plan.md) 进入。`docs/ai-context/` 保留早期方法、实验、决策和已知问题的技术快照。历史对话与调用过程不作为项目档案维护。下面的索引按原版本提供工程与历史来源，结论请核对所属阶段和证据。
 
 - [仓库目录](REPOSITORY_LAYOUT.md)记录各类材料的正式位置、归档去向和运行入口。
 

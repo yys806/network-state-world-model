@@ -13,8 +13,7 @@ PIJWM/
 │   ├── task/                 新科研任务
 │   ├── error/                新错误档
 │   ├── history/              历史任务、旧号、错误及勘误
-│   ├── handoff/              跨会话交接
-│   └── meetings/             组会准备与证据链接
+│   └── handoff/              项目交接摘要
 ├── code/
 │   ├── src/pi_jwm/           可复用 Python 实现
 │   ├── scripts/              实验和维护入口
@@ -36,7 +35,7 @@ PIJWM/
 | 可复用实现和旧 AirFogSim 系统 | [Python 包导航](../code/src/pi_jwm/README.md)及[实验脚本导航](../code/scripts/README.md) |
 | 默认参数和数据结构 | [版本化配置](../code/configs/README.md)及 [方法和接口合同](contracts/) |
 | 结果、预测、权重、图表 | [产物目录](../code/artifacts/README.md)，优先查任务对应的运行清单 |
-| 历史任务、组会和错误 | [历史档案](../records/history/README.md)、[冲突勘误](../records/history/冲突与勘误.md)和 [组会记录](../records/meetings/README.md) |
+| 历史任务、组会和错误 | [历史档案](../records/history/README.md)和 [冲突勘误](../records/history/冲突与勘误.md) |
 
 旧阶段的 Python 模块和脚本继续使用仍有调用方的原路径。活跃入口按阶段分组，第三方模拟器与 PI-JWM 源码各有入口。已经纳入审计的历史设备、训练和封存协议均保留可追溯路径。
 
@@ -48,7 +47,7 @@ PIJWM/
 | `docs/contracts_PIJWM_*.md` | `docs/contracts/PIJWM_*.md` |
 | `docs/archive-2/` | [docs/archive/](archive/README.md) |
 | `docs/SynthSoM数据/` | [docs/project-notes/synthsom/](project-notes/synthsom/README.md) |
-| `dataset/runs/` | `code/artifacts/reports/legacy-agent-runs/`，本机历史运行材料 |
+| `dataset/runs/` | `code/artifacts/reports/legacy-agent-runs/` 中保留实验材料、分析报告和可复核产物。旧调用内容已移出项目。 |
 | `literature/pcni-papers/` | `code/artifacts/literature/pcni-papers/`，本机旧参考资料。正式文献通过 Zotero 管理。 |
 
 本机[路径与哈希清单](../code/artifacts/audit/repository-layout-20261215/file-moves.csv)可逆查 423 个移动文件。源文件与移动后初始字节一致，配置里的仓内路径再做单独调整。历史实验回执保留原版本。
