@@ -4,6 +4,11 @@
 目的：把「我们 36.9」和「论文 44.8」的差拆开——这一组代表「官方管线 + 我们的 12 帧」。
 不经块级重建、不按通信距离筛源，其余（权重、配置、后处理、AP 函数）全用官方。
 """
+
+from pathlib import Path as _RepoPath
+import os as _migration_os
+_repo = _RepoPath(__file__).resolve().parents[2]
+
 import os
 import sys
 import types
@@ -16,7 +21,7 @@ torch.nn.Module.cuda = lambda self, *a, **k: self
 _ol = torch.load
 torch.load = lambda *a, **k: _ol(*a, **{**k, "map_location": "cpu"})
 
-REPO = "/mnt/d/hermes-yan/cache/airv2x-repo"
+REPO = str(_migration_os.environ.get("AIRV2X_REPO") or _repo / "code/artifacts/audit/airv2x-reference/e4f233abd069")
 sys.path.insert(0, REPO)
 _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _HERE)

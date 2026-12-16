@@ -9,6 +9,11 @@ GPT 要求：不凭「偏移 +1」直接改评估，要先核实标签语义是�
   - 模型 pred_labels 的取值分布
   - 两者集合是否一致、差多少
 """
+
+from pathlib import Path as _RepoPath
+import os as _migration_os
+_repo = _RepoPath(__file__).resolve().parents[2]
+
 import json
 import os
 import sys
@@ -23,7 +28,7 @@ torch.nn.Module.cuda = lambda self, *a, **k: self
 _ol = torch.load
 torch.load = lambda *a, **k: _ol(*a, **{**k, "map_location": "cpu"})
 
-REPO = "/mnt/d/hermes-yan/cache/airv2x-repo"
+REPO = str(_migration_os.environ.get("AIRV2X_REPO") or _repo / "code/artifacts/audit/airv2x-reference/e4f233abd069")
 sys.path.insert(0, REPO)
 _m = types.ModuleType("pypcd")
 _s = types.ModuleType("pypcd.pypcd")

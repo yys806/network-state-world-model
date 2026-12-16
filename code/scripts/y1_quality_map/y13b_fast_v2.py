@@ -11,6 +11,10 @@
     threads=8     → MAE 0.0813
   多进程并行只能用 1 线程，因此本脚本的结果对应 threads=1。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import argparse
 import json
 import os
@@ -23,7 +27,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 SEEDS = (0, 1, 2)
 EPOCHS = 220
 BATCH = 64

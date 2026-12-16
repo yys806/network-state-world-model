@@ -8,6 +8,10 @@
     X-B MAE ≤0.08 且显著优于 S8 自己的常数均值（配对 bootstrap 下界 >0）
     X-C 跨帧相关 ≥0.50
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from pathlib import Path
@@ -18,7 +22,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from y1_setnet import SetNet, blocks  # noqa: E402
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 CKPT = P / "results/s9v4/u_final.pt"
 LAB = P / "results/s9v4/s8_labels.json"
 CTX = json.load(open(str(P / "results/s9v3/frame_ctx.json"), encoding="utf-8"))["rows"]

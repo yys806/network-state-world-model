@@ -6,17 +6,21 @@
 预筛闸：headroom_mean ≥ 0.02 且 headroom_cvar ≥ 0.02。
 输出 results/s9v3/s5_p2_screen.json
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from collections import Counter
 
 import numpy as np
 
-sys.path.insert(0, r"D:/hermes-yan/projects/PIJWM/code")
+sys.path.insert(0, str(_repo / "code/artifacts/experiments/legacy-replay/code"))
 from delivery_ledger import DeliveryLedger, Token
 from proxy_np import Proxy
 
-P = r"D:/hermes-yan/projects/PIJWM/results/s9v3"
+P = str(_repo / "code/artifacts/experiments/legacy-replay/results/s9v3")
 FRAMES = range(200, 240)
 BUDGETS = {"B20": 20_000}  # 12 kB 不在账本允许集内（C36），本轮不做
 DRAWS = 32

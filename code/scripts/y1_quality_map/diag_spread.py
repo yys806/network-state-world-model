@@ -1,10 +1,14 @@
 # -*- coding: utf-8 -*-
 """诊断：三臂选中块的空间分布（是否挤在一处）"""
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import numpy as np
 
-blk = json.load(open(r"D:\hermes-yan\tmp\cache\scratch\blocks.json"))["rows"]
-gt4 = {r["frame"]: r for r in json.load(open(r"D:\hermes-yan\tmp\cache\scratch\gt_blocks.json"))["rows"]}
+blk = json.load(open(str(_repo / "code/artifacts/experiments/hermes-yan-20261215/results/s8/blocks.json")))["rows"]
+gt4 = {r["frame"]: r for r in json.load(open(str(_repo / "code/artifacts/legacy/scratch/gt_blocks.json")))["rows"]}
 NBH, NBW, HDR, B, CAP = 5, 15, 8, 20480, 3125
 
 print(f"{'臂':>9s} {'非空块':>6s} {'x跨度':>7s} {'y跨度':>7s} {'GT覆盖':>7s} {'覆盖率':>7s}")

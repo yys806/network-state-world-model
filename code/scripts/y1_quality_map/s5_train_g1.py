@@ -7,6 +7,10 @@
 判据（2.4.5 G1）：留出集 Spearman ≥ 0.50 且 MAE ≤ 0.10
 输出：results/s9v3/s5_g1.json
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 
@@ -14,7 +18,7 @@ import numpy as np
 from scipy.stats import spearmanr
 from sklearn.ensemble import GradientBoostingRegressor
 
-P = r"D:/hermes-yan/projects/PIJWM/results/s9v3"
+P = str(_repo / "code/artifacts/experiments/legacy-replay/results/s9v3")
 FEATS = ["M", "p", "k", "n_ego", "n_veh", "n_rsu", "n_drone", "bytes",
          "src_frac_max", "n_src", "n_src_missing", "ego_present",
          "bytes_over_budget", "k_over_ref"]

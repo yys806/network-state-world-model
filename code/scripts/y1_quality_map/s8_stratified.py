@@ -3,14 +3,18 @@
 
 只用已落盘 npz；AP 用全局按分数排序（与帧序无关）作为主口径。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 
 import numpy as np
 from shapely.geometry import Polygon
 
 SCENES = {
-    "s74": r"D:\hermes-yan\projects\PIJWM\results\s74\two_arms_frames.npz",
-    "s8": r"D:\hermes-yan\projects\PIJWM\results\s8\two_arms_frames.npz",
+    "s74": str(_repo / "code/artifacts/experiments/legacy-replay/results/s74/two_arms_frames.npz"),
+    "s8": str(_repo / "code/artifacts/experiments/legacy-replay/results/s8/two_arms_frames.npz"),
 }
 ARMS = ("D_f32", "VRD_f32")
 THS = (0.5, 0.7)
@@ -101,7 +105,7 @@ def main():
                 row[f"delta{int(th*100)}"] = round(aps["D_f32"] - aps["VRD_f32"], 2)
             out[tag][name] = row
             print(tag, name, json.dumps(row, ensure_ascii=False), flush=True)
-    with open(r"D:\hermes-yan\projects\PIJWM\results\stratified.json", "w", encoding="utf-8") as f:
+    with open(str(_repo / "code/artifacts/experiments/legacy-replay/results/stratified.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
 
 

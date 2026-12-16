@@ -6,6 +6,10 @@
 训练 = 场景 A 全量 + S8 训练块；测试 = S8 留出块。3 个种子。
 同时按预注册要求，在 S8 内部先用原来的 12 帧算一份基线。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from collections import defaultdict
@@ -18,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from y1_setnet import load  # noqa: E402
 from y1_pool_audit import MLP, build, pool_stats  # noqa: E402
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 OUT = P / "results/s9v4/u_s8b_eval.json"
 BUD = {"20k": 20000, "40k": 40000, "60k": 60000, "120k": 120000}
 SEEDS = (0, 1, 2)

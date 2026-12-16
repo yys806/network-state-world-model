@@ -9,6 +9,10 @@ OpenCOOD 按 <split>/<scene>/<agent>/ouster/000001.pcd 索引，
 """
 from __future__ import annotations
 
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[2]
+
+
 import os
 import re
 import shutil
@@ -17,7 +21,7 @@ import time
 
 import zstandard  # noqa: F401  （若缺失就用 tar --zstd 子进程，见下）
 
-SRC = r"D:\hermes-yan\cache\pijwm-v2u4real"
+SRC = str(_repo / "dataset/pijwm-v2u4real")
 DST = r"D:\shen\PKU\PIJWM\code\artifacts\v2u4real\val"
 SCENE = "2025-07-17-17-42_7"
 TARS = {

@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
 """S8 分块汇总（离线，只用落盘的 tp/fp/gt）。"""
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 
 import importlib.util
@@ -7,7 +11,7 @@ import importlib.util
 import numpy as np
 from shapely.geometry import Polygon
 
-NPZ = r"D:\hermes-yan\projects\PIJWM\results\s8\two_arms_frames.npz"
+NPZ = str(_repo / "code/artifacts/experiments/legacy-replay/results/s8/two_arms_frames.npz")
 ARMS = ("D_f32", "VRD_f32")
 THS = (0.3, 0.5, 0.7)
 
@@ -103,7 +107,7 @@ def main():
 
     d = np.array([r["delta50"] for r in rows])
     print("\n块 delta50:", d.round(2).tolist(), "mean %.2f  正/负 = %d/%d" % (d.mean(), (d > 0).sum(), (d <= 0).sum()))
-    with open(r"D:\hermes-yan\projects\PIJWM\results\s8\blocks.json", "w", encoding="utf-8") as f:
+    with open(str(_repo / "code/artifacts/experiments/legacy-replay/results/s8/blocks.json"), "w", encoding="utf-8") as f:
         json.dump({"blocks": rows, "mean_delta50": round(float(d.mean()), 3),
                    "pos": int((d > 0).sum()), "neg": int((d <= 0).sum())}, f, ensure_ascii=False, indent=1)
 

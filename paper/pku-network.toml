@@ -1,0 +1,9 @@
+# 适用于授权使用北大 1101 网络理论口径的项目。
+profile = "pku-network-1101"
+project = "PIJWM"
+enabled_skills = [
+    "pku-network-literature",
+    "pku-network-proof",
+    "pku-network-writing",
+]
+venue_candidates = ["ToN", "TMC", "INFOCOM"]

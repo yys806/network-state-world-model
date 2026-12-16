@@ -6,13 +6,17 @@
 导出内容：每棵树的 children_left/right、feature、threshold、value + 归一化常数。
 输出：results/s9v3/proxy_mdelta.json
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 
 import numpy as np
 from sklearn.ensemble import GradientBoostingRegressor
 
-P = r"D:/hermes-yan/projects/PIJWM/results/s9v3"
+P = str(_repo / "code/artifacts/experiments/legacy-replay/results/s9v3")
 SET_FEATS = ["M", "p", "k", "n_ego", "n_veh", "n_rsu", "n_drone", "bytes",
              "src_frac_max", "n_src", "n_src_missing", "ego_present",
              "bytes_over_budget", "k_over_ref"]

@@ -1,11 +1,15 @@
 # -*- coding: utf-8 -*-
 """S8 诊断：全局按分数排序的 AP（消除帧序依赖），与官方帧序累加口径对比。"""
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 
 import numpy as np
 from shapely.geometry import Polygon
 
-NPZ = r"D:\hermes-yan\projects\PIJWM\results\s8\two_arms_frames.npz"
+NPZ = str(_repo / "code/artifacts/experiments/legacy-replay/results/s8/two_arms_frames.npz")
 ARMS = ("D_f32", "VRD_f32")
 THS = (0.3, 0.5, 0.7)
 
@@ -79,7 +83,7 @@ def main():
     out["delta_AP50"] = round(out["D_f32"]["AP50"] - out["VRD_f32"]["AP50"], 3)
     out["delta_AP70"] = round(out["D_f32"]["AP70"] - out["VRD_f32"]["AP70"], 3)
     print("delta", out["delta_AP50"], out["delta_AP70"])
-    with open(r"D:\hermes-yan\projects\PIJWM\results\s8\global_ap.json", "w", encoding="utf-8") as f:
+    with open(str(_repo / "code/artifacts/experiments/legacy-replay/results/s8/global_ap.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
 
 

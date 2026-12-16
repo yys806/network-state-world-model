@@ -1,10 +1,14 @@
 # -*- coding: utf-8 -*-
 """用真实块大小跑账本：20 kB 下实际能到手几块"""
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json, sys, statistics
-sys.path.insert(0, r"D:\hermes-yan\projects\PIJWM\code")
+sys.path.insert(0, str(_repo / "code/artifacts/experiments/legacy-replay/code"))
 from ledger_stub import Token, DeliveryLedger, ChannelStub
 
-rows = json.load(open(r"D:\hermes-yan\tmp\cache\scratch\qf_mv400.json"))["rows"]
+rows = json.load(open(str(_repo / "code/artifacts/legacy/scratch/qf_mv400.json")))["rows"]
 # 取一帧的真实块字节：用 used_bytes / k 近似单块字节
 fr = 400
 sub = [r for r in rows if r["frame"] == fr]

@@ -15,13 +15,17 @@
 
 判据（冻结版 2.6.3）：room 相对"随机选"的遗憾降幅 ≥30%，且区间下界 > 0。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from collections import defaultdict
 
 import numpy as np
 
-P = r"D:/hermes-yan/projects/PIJWM"
+P = str(_repo / "code/artifacts/experiments/legacy-replay")
 LAB = f"{P}/results/s9v2/m200v3_5layer.json"
 OUT = f"{P}/results/s9v4/identifiability.json"
 

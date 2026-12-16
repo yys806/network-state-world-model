@@ -3,6 +3,11 @@
 探针：掩码 11 行与逐源点云的对应关系。
 判据：ego 车在 ego 坐标系原点附近，其点云应大量聚集在 (0,0) 周围。
 """
+
+from pathlib import Path as _RepoPath
+import os as _migration_os
+_repo = _RepoPath(__file__).resolve().parents[2]
+
 import os
 import sys
 import types
@@ -15,7 +20,7 @@ torch.nn.Module.cuda = lambda self, *a, **k: self
 _ol = torch.load
 torch.load = lambda *a, **k: _ol(*a, **{**k, "map_location": "cpu"})
 
-sys.path.insert(0, "/mnt/d/hermes-yan/cache/airv2x-repo")
+sys.path.insert(0, str(_migration_os.environ.get("AIRV2X_REPO") or _repo / "code/artifacts/audit/airv2x-reference/e4f233abd069"))
 _m = types.ModuleType("pypcd"); _s = types.ModuleType("pypcd.pypcd"); _s.PointCloud = object
 _m.pypcd = _s; sys.modules["pypcd"] = _m; sys.modules["pypcd.pypcd"] = _s
 import opencood.pcdet_utils.roiaware_pool3d as _rp  # noqa: E402

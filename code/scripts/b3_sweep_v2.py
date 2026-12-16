@@ -10,6 +10,11 @@
 
 单循环：每帧抓一次融合入口 x → 建账本 → 逐档重建再推理 → 官方函数累计 tp/fp/gt
 """
+
+from pathlib import Path as _RepoPath
+import os as _migration_os
+_repo = _RepoPath(__file__).resolve().parents[2]
+
 import json
 import os
 import sys
@@ -23,7 +28,7 @@ torch.nn.Module.cuda = lambda self, *a, **k: self
 _ol = torch.load
 torch.load = lambda *a, **k: _ol(*a, **{**k, "map_location": "cpu"})
 
-REPO = "/mnt/d/hermes-yan/cache/airv2x-repo"
+REPO = str(_migration_os.environ.get("AIRV2X_REPO") or _repo / "code/artifacts/audit/airv2x-reference/e4f233abd069")
 sys.path.insert(0, REPO)
 _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _HERE)

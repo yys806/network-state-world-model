@@ -9,6 +9,10 @@
 
 另把"只有固定规则的 88 帧"与"含扰动族的 12 帧"分开报，看指标到底由谁撑起来。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from pathlib import Path
@@ -19,7 +23,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from y1_setnet import SetNet, load, pad  # noqa: E402
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 OUT = P / "results/s9v4/u_audit_blocked.json"
 SEEDS = (0, 1, 2)
 EMBARGO = 5

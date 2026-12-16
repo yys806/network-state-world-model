@@ -14,6 +14,11 @@
 
 同时启用 b3_determinism_patch（在 __getitem__ 定种子），保证跨脚本可复现。
 """
+
+from pathlib import Path as _RepoPath
+import os as _migration_os
+_repo = _RepoPath(__file__).resolve().parents[2]
+
 import hashlib
 import json
 import os
@@ -29,7 +34,7 @@ torch.nn.Module.cuda = lambda self, *a, **k: self
 _ol = torch.load
 torch.load = lambda *a, **k: _ol(*a, **{**k, "map_location": "cpu"})
 
-REPO = "/mnt/d/hermes-yan/cache/airv2x-repo"
+REPO = str(_migration_os.environ.get("AIRV2X_REPO") or _repo / "code/artifacts/audit/airv2x-reference/e4f233abd069")
 sys.path.insert(0, REPO)
 _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _HERE)

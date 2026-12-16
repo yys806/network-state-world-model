@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
 """排雷①：大块是不是背景（>3125B 块的 GT 命中率）+ 掩码覆盖率 + 分块 bootstrap"""
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import pickle, sys, json
 import numpy as np
 
@@ -23,8 +27,8 @@ for arm in ("energy", "density", "smallblk"):
 
 # 需要 sizes/energies：重算太贵，用 ap3 里存的块信息不足 → 用 counts 里的 used 代替
 # 直接用 blocks.json(400-499) 做块大小-命中率统计更稳
-blk = json.load(open(r"D:\hermes-yan\tmp\cache\scratch\blocks.json"))["rows"]
-gt4 = {r["frame"]: r for r in json.load(open(r"D:\hermes-yan\tmp\cache\scratch\gt_blocks.json"))["rows"]}
+blk = json.load(open(str(_repo / "code/artifacts/experiments/hermes-yan-20261215/results/s8/blocks.json")))["rows"]
+gt4 = {r["frame"]: r for r in json.load(open(str(_repo / "code/artifacts/legacy/scratch/gt_blocks.json")))["rows"]}
 rows = []
 for r in blk:
     f = r["frame"]; s = r["sizes"]; e = r["energies"]

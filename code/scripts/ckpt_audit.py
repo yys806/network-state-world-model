@@ -8,6 +8,11 @@ GPT 要求：先排除「我用法有问题」，再谈 checkpoint 好坏。
   3) 训练配置里与类别有关的项（num_class、anchor、order、class_names 若有）
 只读，不改权重。
 """
+
+from pathlib import Path as _RepoPath
+import os as _migration_os
+_repo = _RepoPath(__file__).resolve().parents[2]
+
 import json
 import os
 import sys
@@ -16,7 +21,7 @@ import types
 import numpy as np
 import torch
 
-REPO = "/mnt/d/hermes-yan/cache/airv2x-repo"
+REPO = str(_migration_os.environ.get("AIRV2X_REPO") or _repo / "code/artifacts/audit/airv2x-reference/e4f233abd069")
 sys.path.insert(0, REPO)
 _m = types.ModuleType("pypcd")
 _s = types.ModuleType("pypcd.pypcd")

@@ -6,6 +6,11 @@
 本脚本改用官方 opencood.utils.common_utils.compute_iou（convert_format 后取前 4 角点建 2D 多边形），
 并直接用 eval_utils_airv2x 的 caluclate_tp_fp / calculate_ap 算 AP。
 """
+
+from pathlib import Path as _RepoPath
+import os as _migration_os
+_repo = _RepoPath(__file__).resolve().parents[2]
+
 import os
 import sys
 import types
@@ -18,7 +23,7 @@ torch.nn.Module.cuda = lambda self, *a, **k: self
 _ol = torch.load
 torch.load = lambda *a, **k: _ol(*a, **{**k, "map_location": "cpu"})
 
-REPO = "/mnt/d/hermes-yan/cache/airv2x-repo"
+REPO = str(_migration_os.environ.get("AIRV2X_REPO") or _repo / "code/artifacts/audit/airv2x-reference/e4f233abd069")
 sys.path.insert(0, REPO)
 _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _HERE)

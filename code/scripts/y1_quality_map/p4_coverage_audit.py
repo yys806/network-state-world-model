@@ -9,16 +9,20 @@
      与表里 8 条固定规则集合的重合率。
 输出 results/s9v3/p4_coverage_audit.json
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from collections import defaultdict
 
 import numpy as np
 
-sys.path.insert(0, r"D:/hermes-yan/projects/PIJWM/code")
+sys.path.insert(0, str(_repo / "code/artifacts/experiments/legacy-replay/code"))
 from delivery_ledger import Token, DeliveryLedger  # noqa: E402
 
-P = r"D:/hermes-yan/projects/PIJWM"
+P = str(_repo / "code/artifacts/experiments/legacy-replay")
 NPZ = P + "/results/s9v3/eval_merged_v2_pred.npz"
 GEN = P + "/results/s9v3/s9_age_merged.json"
 OUT = P + "/results/s9v3/p4_coverage_audit.json"

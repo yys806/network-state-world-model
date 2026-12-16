@@ -1,11 +1,15 @@
 # -*- coding: utf-8 -*-
 """残差检验：用能量拟合质量后，其余 7 维能否预测残差"""
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import numpy as np
 from scipy.stats import spearmanr
 from sklearn.ensemble import HistGradientBoostingRegressor
 
-rows = json.load(open(r"D:\hermes-yan\tmp\cache\scratch\qf_mv400.json"))["rows"]
+rows = json.load(open(str(_repo / "code/artifacts/legacy/scratch/qf_mv400.json")))["rows"]
 for r in rows:
     r["y"] = 2*r["tp"]/(2*r["tp"]+r["fp"]+r["fn"]+1e-9)
 fr = np.array([r["frame"] for r in rows]); y = np.array([r["y"] for r in rows])

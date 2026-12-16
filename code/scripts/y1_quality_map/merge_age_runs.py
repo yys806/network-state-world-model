@@ -2,11 +2,15 @@
 
 只做拼接与元数据登记，不改任何行内容；不满足基本一致性就报错退出。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from pathlib import Path
 
-BASE = Path(r"D:/hermes-yan/projects/PIJWM/results/s9v3")
+BASE = Path(str(_repo / "code/artifacts/experiments/legacy-replay/results/s9v3"))
 A = BASE / "s9_age.json"          # 60k/120k（含压力行）
 B = BASE / "s9_age_2040.json"     # 20k/40k
 OUT = BASE / "s9_age_merged.json"

@@ -1,10 +1,14 @@
 # -*- coding: utf-8 -*-
 """预筛：两臂选块的 GT 覆盖率对比（零 GPU）"""
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json, sys
 import numpy as np
 
-blocks = json.load(open(r"D:\hermes-yan\tmp\cache\scratch\blocks.json"))["rows"]
-gts = {r["frame"]: r for r in json.load(open(r"D:\hermes-yan\tmp\cache\scratch\gt_blocks.json"))["rows"]}
+blocks = json.load(open(str(_repo / "code/artifacts/experiments/hermes-yan-20261215/results/s8/blocks.json")))["rows"]
+gts = {r["frame"]: r for r in json.load(open(str(_repo / "code/artifacts/legacy/scratch/gt_blocks.json")))["rows"]}
 NBH, NBW = 5, 15
 LAYERS = 6
 HDR = 8

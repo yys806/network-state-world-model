@@ -4,6 +4,10 @@
 判据见 2.2.2：主看可捕获比例；集合网相对 GBDT 优势 <2 点则判「选择器优势不成立」。
 inf 层只作参照不进主表（其 8 类候选退化成同一集合）。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 
@@ -12,7 +16,7 @@ import torch
 import torch.nn as nn
 from sklearn.ensemble import GradientBoostingRegressor
 
-PATH = sys.argv[1] if len(sys.argv) > 1 else r"D:\hermes-yan\projects\PIJWM\results\s9v2\m200v3_5layer.json"
+PATH = sys.argv[1] if len(sys.argv) > 1 else str(_repo / "code/artifacts/experiments/legacy-replay/results/s9v2/m200v3_5layer.json")
 OUT = PATH.replace(".json", "_eval.json")
 FIN = ("20k", "40k", "60k", "120k")
 SRC = {"V": 0, "R": 1, "D": 2}

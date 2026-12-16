@@ -15,6 +15,10 @@
 """
 from __future__ import annotations
 
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[2]
+
+
 import glob
 import json
 import os
@@ -25,7 +29,7 @@ import time
 import numpy as np
 import yaml
 
-ROOT = r"D:\hermes-yan\cache\pijwm-v2u4real"
+ROOT = str(_repo / "dataset/pijwm-v2u4real")
 OUT = os.path.join(r"D:\shen\PKU\PIJWM\code\artifacts", "info_visibility_" + time.strftime("%Y%m%d"))
 OBJ_TYPES = {"Car", "Cyclist", "Truck"}
 

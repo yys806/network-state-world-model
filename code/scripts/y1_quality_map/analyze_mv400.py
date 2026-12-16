@@ -1,7 +1,11 @@
 # -*- coding: utf-8 -*-
 """1.1.4 拆 1.0.9 数据：为什么验证段 300-399 塌方"""
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json, numpy as np
-rows = json.load(open(r"D:\hermes-yan\tmp\cache\scratch\qf_mv400.json"))["rows"]
+rows = json.load(open(str(_repo / "code/artifacts/legacy/scratch/qf_mv400.json")))["rows"]
 for r in rows:
     r["y"] = 2*r["tp"]/(2*r["tp"]+r["fp"]+r["fn"]+1e-9)
 FEAT = ["k_frac","byte_frac","e_keep","e_cv","top20_frac","cover_frac","dist_mean","adj_frac"]

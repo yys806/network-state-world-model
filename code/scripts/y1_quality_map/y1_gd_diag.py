@@ -11,6 +11,10 @@
 复用 y1_audit_setnet.oof_setnet（同 SetNet、同 blocked_folds、同 3 种子），不另写训练。
 只做统计，不改任何既有结果文件。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from pathlib import Path
@@ -23,7 +27,7 @@ from y1_audit_setnet import oof_setnet          # noqa: E402
 from y1_setnet import load, pad, SetNet         # noqa: E402
 from y1_stratified_audit import blocked_folds   # noqa: E402
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 OUT = P / "results/s9v4/y1_gd_diag.json"
 BANDS = [(0, 4, "k<=4"), (5, 9, "5-9"), (10, 19, "10-19"), (20, 999, "k>=20")]
 

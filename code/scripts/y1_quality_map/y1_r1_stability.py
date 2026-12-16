@@ -6,6 +6,10 @@
 同一 fold/特征/口径下两个模型类给出 −0.19 到 +0.43 —— 说明 R1 方差极大，
 在拿到区间之前不能判「族内判断力有没有」。只算准确度（C49）。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from pathlib import Path
@@ -18,7 +22,7 @@ from y1_setnet import load  # noqa: E402
 from y1_stratified_audit import blocked_folds  # noqa: E402
 from y1_y111_four import SetNetD, blocks_v1, pad  # noqa: E402
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 OUT = P / "results/s9v4/u_r1_stability.json"
 SEEDS = (0, 1, 2, 3, 4)
 

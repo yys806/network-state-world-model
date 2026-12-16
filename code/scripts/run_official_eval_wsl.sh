@@ -2,7 +2,7 @@
 # 0.2.8 官方评估器锁定核对
 set -euo pipefail
 REPO=/mnt/d/shen/PKU/PIJWM
-REPO2=/mnt/d/hermes-yan/cache/airv2x-repo
+REPO2="${AIRV2X_REPO:-/mnt/d/shen/PKU/PIJWM/code/artifacts/audit/airv2x-reference/e4f233abd069}"
 export LD_LIBRARY_PATH=$REPO/.syslib:${LD_LIBRARY_PATH:-}
 export PYTHONPATH=$REPO2:${PYTHONPATH:-}
 export OMP_NUM_THREADS=8

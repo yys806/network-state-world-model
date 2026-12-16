@@ -5,6 +5,10 @@
 40 帧三个种子的结果直接取自 y1_s8b_eval.py 的运行日志（同一 metrics() 打印），
 不再重跑那 22 分钟；12 帧部分按同一协议（blocked CV 5 块 + 3 帧隔离带 + 3 种子）重算。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import ast
 import json
 import re
@@ -18,9 +22,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from y1_setnet import load  # noqa: E402
 from y1_s8b_eval import load_s8, run_cv  # noqa: E402
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 OUT = P / "results/s9v4/u_s8b_eval.json"
-LOG = Path(r"D:/hermes-yan/tmp/cache/y1_s8b_eval.log")
+LOG = Path(str(_repo / "code/artifacts/legacy/y1_s8b_eval.log"))
 
 
 def parse_r40() -> list:

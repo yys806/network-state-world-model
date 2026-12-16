@@ -1,9 +1,13 @@
 # -*- coding: utf-8 -*-
 """排雷：不同上限选中块的层分布/GT覆盖/空间跨度（零 GPU，400-499）"""
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import numpy as np
-blk = json.load(open(r"D:\hermes-yan\tmp\cache\scratch\blocks.json"))["rows"]
-gt4 = {r["frame"]: r for r in json.load(open(r"D:\hermes-yan\tmp\cache\scratch\gt_blocks.json"))["rows"]}
+blk = json.load(open(str(_repo / "code/artifacts/experiments/hermes-yan-20261215/results/s8/blocks.json")))["rows"]
+gt4 = {r["frame"]: r for r in json.load(open(str(_repo / "code/artifacts/legacy/scratch/gt_blocks.json")))["rows"]}
 NBH, NBW, K = 5, 15, 9
 print(f"{'上限':>8s} {'层1-5占比':>22s} {'GT覆盖':>7s} {'覆盖格':>7s} {'x跨度':>6s} {'y跨度':>6s} {'字节/块':>8s}")
 for cap in (1600, 3125, 6000, 10**9):

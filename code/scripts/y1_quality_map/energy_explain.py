@@ -1,11 +1,15 @@
 # -*- coding: utf-8 -*-
 """零成本检验：能量能解释多少质量差异（对比只用能量 vs 全部特征）"""
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import numpy as np
 from scipy.stats import spearmanr
 from sklearn.ensemble import HistGradientBoostingRegressor
 
-rows = json.load(open(r"D:\hermes-yan\tmp\cache\scratch\qf_mv400.json"))["rows"]
+rows = json.load(open(str(_repo / "code/artifacts/legacy/scratch/qf_mv400.json")))["rows"]
 for r in rows:
     r["y"] = 2*r["tp"]/(2*r["tp"]+r["fp"]+r["fn"]+1e-9)
 fr = np.array([r["frame"] for r in rows])

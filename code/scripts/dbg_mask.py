@@ -1,5 +1,10 @@
 # -*- coding: utf-8 -*-
 """调试：掩码到底有没有生效？打印注意力权重。"""
+
+from pathlib import Path as _RepoPath
+import os as _migration_os
+_repo = _RepoPath(__file__).resolve().parents[2]
+
 import os
 import sys
 
@@ -7,7 +12,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-REPO = "/mnt/d/hermes-yan/cache/airv2x-repo"
+REPO = str(_migration_os.environ.get("AIRV2X_REPO") or _repo / "code/artifacts/audit/airv2x-reference/e4f233abd069")
 sys.path.insert(0, REPO)
 from opencood.models.where2comm_modules.where2comm_fuse import (  # noqa: E402
     ScaledDotProductAttention, AttentionFusion,

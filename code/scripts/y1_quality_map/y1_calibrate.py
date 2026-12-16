@@ -11,6 +11,10 @@
  3. 用全部折外预测拟合最终校准器（等渗回归 / 线性），保存；
  4. 套到场景 B（零样本，不用目标标签），报 MAE 与偏差变化。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from pathlib import Path
@@ -21,7 +25,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from y1_setnet import SetNet, blocks, load, pad  # noqa: E402
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 OUT = P / "results/s9v4/calibration_layer.json"
 BUD = {"20k": 20000, "40k": 40000, "60k": 60000, "120k": 120000}
 

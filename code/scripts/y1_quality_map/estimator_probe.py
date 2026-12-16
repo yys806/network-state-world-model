@@ -5,6 +5,10 @@
 不跑 GPU、不开机。目的：在花钱造随机子集标签之前，先判断瓶颈是"数据分布窄"还是"特征/结构不够"。
 输出 results/s9v4/estimator_probe.json
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from collections import Counter
@@ -13,7 +17,7 @@ import numpy as np
 from scipy.stats import spearmanr
 from sklearn.ensemble import GradientBoostingRegressor
 
-P = r"D:/hermes-yan/projects/PIJWM"
+P = str(_repo / "code/artifacts/experiments/legacy-replay")
 LAB = f"{P}/results/s9v2/m200v3_5layer.json"
 CTX = f"{P}/results/s9v3/frame_ctx.json"
 OUT = f"{P}/results/s9v4/estimator_probe.json"

@@ -9,6 +9,10 @@
 
 同时保持 blocked CV + 5 帧隔离带 + 3 种子（C48 口径）。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from collections import defaultdict
@@ -21,7 +25,7 @@ import torch.nn as nn
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from y1_setnet import SetNet, load  # noqa: E402
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 OUT = P / "results/s9v4/u_audit_pool.json"
 SEEDS = (0, 1, 2)
 EMBARGO = 5

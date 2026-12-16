@@ -8,6 +8,10 @@
 不训练新东西、不改任何既有结果文件；只在本机 CPU 2 线程跑。
 输出：results/s9v4/c51_recheck.json
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from pathlib import Path
@@ -20,7 +24,7 @@ from y1_setnet import load            # noqa: E402
 from y1_stratified_audit import blocked_folds   # noqa: E402
 from y1_y111_four import SetNetD  # noqa: E402
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 OUT = P / "results/s9v4/c51_recheck.json"
 SEEDS = (0, 1, 2)
 

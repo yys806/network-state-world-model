@@ -9,14 +9,18 @@
 """
 from __future__ import annotations
 
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[2]
+
+
 import sys
 import os
 
 import numpy as np
 
-PIPE = r"D:\hermes-yan\projects\PIJWM\pipeline"
+PIPE = str(_repo / "code/artifacts/experiments/hermes-yan-20261215/historical-source/20261115-channel-pipeline/pipeline")
 sys.path.insert(0, PIPE)
-sys.path.insert(0, r"D:\hermes-yan\projects\PIJWM\module6")
+sys.path.insert(0, str(_repo / "code/artifacts/experiments/hermes-yan-20261215/historical-source/20261115-channel-pipeline/module6"))
 
 import demo_end2end_v2 as D   # noqa: E402
 

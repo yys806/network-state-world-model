@@ -13,6 +13,10 @@
 
 同时做 Claude 建议的第 3 步：看 B 组 k≤4 的残差符号与和 5 个量的相关。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import argparse
 import json
 import sys
@@ -26,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import y132_features as M
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 OUT = P / "results/s9v4/y132_error_decomp.json"
 
 

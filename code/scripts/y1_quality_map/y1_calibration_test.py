@@ -5,6 +5,10 @@
 诚实边界：校准**用到了目标场景标签**（S8 的 6 帧），所以这不是零样本结果；
 两折交替（6 帧校准 / 6 帧评估），只报**评估折**的数字。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from pathlib import Path
@@ -15,7 +19,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from y1_setnet import SetNet, blocks  # noqa: E402
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 BUD = {"20k": 20000, "40k": 40000, "60k": 60000, "120k": 120000}
 
 

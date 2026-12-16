@@ -1,7 +1,11 @@
 # -*- coding: utf-8 -*-
 """1.1.6 D2 验收：四条判据"""
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import random, sys
-sys.path.insert(0, r"D:\hermes-yan\projects\PIJWM\code")
+sys.path.insert(0, str(_repo / "code/artifacts/experiments/legacy-replay/code"))
 from ledger_stub import Token, DeliveryLedger, ChannelStub
 
 def mk_tokens(n=12, nbytes=2000):

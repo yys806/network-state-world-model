@@ -1,6 +1,7 @@
 
 import sys
-sys.path.insert(0, "D:/hermes-yan/cache/scratch/autodl")
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import oracle_gate_fixed as og
 
 # 策略 A：帧0 TP=2, 帧1 TP=1, 帧2 TP=0

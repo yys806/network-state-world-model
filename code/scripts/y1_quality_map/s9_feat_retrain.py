@@ -4,13 +4,17 @@
 用法：python s9_feat_retrain.py [main_m2.json]
 输出：各特征组的 一致率 / oracle 恢复率 / 逐帧配对差；JSON 落到同目录。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 
 import numpy as np
 from sklearn.ensemble import GradientBoostingRegressor
 
-PATH = sys.argv[1] if len(sys.argv) > 1 else r"D:\hermes-yan\projects\PIJWM\results\s9\main_m2.json"
+PATH = sys.argv[1] if len(sys.argv) > 1 else str(_repo / "code/artifacts/experiments/legacy-replay/results/s9/main_m2.json")
 OUT = PATH.replace(".json", "_feat.json")
 LAYERS = ("20k", "60k", "120k", "inf")
 

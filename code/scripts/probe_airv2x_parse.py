@@ -1,10 +1,15 @@
 # -*- coding: utf-8 -*-
 """查 AirV2X 官方 parse_seq 为什么在 sceneA 上返回空。"""
+
+from pathlib import Path as _RepoPath
+import os as _migration_os
+_repo = _RepoPath(__file__).resolve().parents[2]
+
 import os
 import sys
 import traceback
 
-sys.path.insert(0, "/mnt/d/hermes-yan/cache/airv2x-repo")
+sys.path.insert(0, str(_migration_os.environ.get("AIRV2X_REPO") or _repo / "code/artifacts/audit/airv2x-reference/e4f233abd069"))
 
 from opencood.utils import airv2x_utils as U
 

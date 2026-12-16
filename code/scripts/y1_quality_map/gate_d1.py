@@ -166,4 +166,6 @@ def main(path):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else r'D:\hermes-yan\tmp\cache\pijwm\qresid_v2.json')
+    from pathlib import Path
+    default = Path(__file__).resolve().parents[2] / 'artifacts/legacy/pijwm/qresid_v2.json'
+    main(sys.argv[1] if len(sys.argv) > 1 else str(default))

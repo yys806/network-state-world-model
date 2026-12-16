@@ -9,6 +9,10 @@
 数据：旧 4,857 条（8 规则 × 4 层 × 200 帧）+ 新 1,422 条（富候选，12 帧）。
 切分：按帧 5 折（GroupKFold），出折外预测后再算指标——避免"用训练集自评"。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from pathlib import Path
@@ -18,7 +22,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import train_estimator as te  # noqa: E402
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 OLD = P / "results/s9v2/m200v3_5layer.json"
 NEW = P / "results/s9v4/s1b_labels.json"
 OUT = P / "results/s9v4/u_estimator_gbdt.json"

@@ -9,6 +9,10 @@
 做法：S8 的 40 帧按时间切 4 块，留一块测试（其余 + 场景 A 训练），3 个种子；
 对每个测试帧，按 U 排序取前 m，检查真值最优是否在其中。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from collections import defaultdict
@@ -22,7 +26,7 @@ from y1_setnet import load  # noqa: E402
 from y1_pool_audit import MLP, build, pool_stats  # noqa: E402
 from y1_s8b_eval import load_s8  # noqa: E402
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 OUT = P / "results/s9v4/u_recall_at_m.json"
 SEEDS = (0, 1, 2)
 MS = (1, 3, 5, 10, 20)

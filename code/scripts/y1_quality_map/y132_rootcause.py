@@ -8,6 +8,10 @@
 只跑 A 组基线 + 5 个单加，共 6 组 × 约 215 秒 ≈ 22 分钟。
 跑法严格按 code/快速训练跑法.md（15 进程并行、每进程 1 线程、batch=64）。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import argparse
 import json
 import sys
@@ -21,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import y132_features as M
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 OUT = P / "results/s9v4/y132_rootcause.json"
 
 

@@ -12,6 +12,11 @@
 判据：
   若 F1 三次哈希不同而 F2 相同 → 根因是线程级浮点非确定性，须固定线程数
 """
+
+from pathlib import Path as _RepoPath
+import os as _migration_os
+_repo = _RepoPath(__file__).resolve().parents[2]
+
 import hashlib
 import json
 import os
@@ -31,7 +36,7 @@ if SINGLE:
     torch.set_num_threads(1)
     os.environ["OMP_NUM_THREADS"] = "1"
 
-REPO = "/mnt/d/hermes-yan/cache/airv2x-repo"
+REPO = str(_migration_os.environ.get("AIRV2X_REPO") or _repo / "code/artifacts/audit/airv2x-reference/e4f233abd069")
 sys.path.insert(0, REPO)
 _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _HERE)

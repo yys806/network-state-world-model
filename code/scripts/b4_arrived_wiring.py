@@ -19,6 +19,11 @@
   V3 sent 与 arrived 在本轮恒相等（无丢包模型）-> 用 sent 或 arrived 结果相同
   V4 端到端 AP：p=1.00 应等于 B3 的全传值 0.2168（47 帧）；本轮先跑 6 帧确认管线通
 """
+
+from pathlib import Path as _RepoPath
+import os as _migration_os
+_repo = _RepoPath(__file__).resolve().parents[2]
+
 import json
 import os
 import sys
@@ -33,7 +38,7 @@ torch.nn.Module.cuda = lambda self, *a, **k: self
 _ol = torch.load
 torch.load = lambda *a, **k: _ol(*a, **{**k, "map_location": "cpu"})
 
-REPO = "/mnt/d/hermes-yan/cache/airv2x-repo"
+REPO = str(_migration_os.environ.get("AIRV2X_REPO") or _repo / "code/artifacts/audit/airv2x-reference/e4f233abd069")
 sys.path.insert(0, REPO)
 _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _HERE)

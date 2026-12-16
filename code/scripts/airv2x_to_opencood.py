@@ -14,6 +14,10 @@ AirV2X-Perception → 我们 V2U4Real(OpenCOOD) 管线的格式转换
 用法：
   python airv2x_to_opencood.py --split test --out <输出目录>
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[2]
+
 import argparse
 import glob
 import os
@@ -40,7 +44,7 @@ def lidar_world_pose(meta):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default=r"D:\hermes-yan\cache\airv2x\data\mini")
+    ap.add_argument("--src", default=str(_repo / "dataset/airv2x/data/mini"))
     ap.add_argument("--split", default="test")
     ap.add_argument("--out", required=True)
     ap.add_argument("--lidar_type", default="m1")

@@ -1,9 +1,13 @@
 # -*- coding: utf-8 -*-
 """诊断：小字节高能 vs 大字节高能 —— 层占比、GT覆盖、能量/字节关系"""
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import numpy as np
-blk = json.load(open(r"D:\hermes-yan\tmp\cache\scratch\blocks.json"))["rows"]
-gt4 = {r["frame"]: r for r in json.load(open(r"D:\hermes-yan\tmp\cache\scratch\gt_blocks.json"))["rows"]}
+blk = json.load(open(str(_repo / "code/artifacts/experiments/hermes-yan-20261215/results/s8/blocks.json")))["rows"]
+gt4 = {r["frame"]: r for r in json.load(open(str(_repo / "code/artifacts/legacy/scratch/gt_blocks.json")))["rows"]}
 NBH, NBW, HDR, CAP = 5, 15, 8, 3125
 print(f"{'臂':>16s} {'层分布(1-5)':>22s} {'GT覆盖':>7s} {'字节/块':>8s} {'能量/块':>9s}")
 for name in ("全部块前9", "≤3125B前9", "热点最近9"):

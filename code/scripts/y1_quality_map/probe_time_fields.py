@@ -9,6 +9,10 @@
 - 能确认"采集/观测时间 + 单位/时基 + 序列边界" → 可报毫秒与频率；
 - 否则登记"未核实"，只能用帧序回放。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import glob
 import json
 import os
@@ -18,7 +22,7 @@ import statistics
 import sys
 
 ROOT = r"D:/shen/PKU/PIJWM/dataset/airv2x_val/val/2025_05_06_08_16_50"
-OUT = r"D:/hermes-yan/projects/PIJWM/results/s9v3/probe_time_fields.json"
+OUT = str(_repo / "code/artifacts/experiments/legacy-replay/results/s9v3/probe_time_fields.json")
 TIME_HINT = re.compile(r"(time|stamp|ts$|sec|usec|msec|tick|frame_id|frameid)", re.I)
 
 

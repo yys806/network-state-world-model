@@ -5,6 +5,10 @@
 对照基线（2.7.4）：只用 A 训练、零样本到 S8 → 帧内 0.7154、MAE 0.1456。
 本脚本要回答：多一个场景能带来多少改善（判据见 2.7.8 预注册）。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from pathlib import Path
@@ -17,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from y1_setnet import load  # noqa: E402
 from y1_pool_audit import MLP, build, pool_stats  # noqa: E402
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 OUT = P / "results/s9v4/u_twoscene.json"
 BUD = {"20k": 20000, "40k": 40000, "60k": 60000, "120k": 120000}
 SEEDS = (0, 1, 2)

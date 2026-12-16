@@ -1,11 +1,15 @@
 # -*- coding: utf-8 -*-
 """D3 后续·零成本摸底：用现有 U(S) 模型算子集对差分，与实测 ΔQ 比排序"""
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json, itertools
 import numpy as np
 from scipy.stats import spearmanr
 from sklearn.ensemble import HistGradientBoostingRegressor
 
-rows = json.load(open(r"D:\hermes-yan\tmp\cache\scratch\qf_mv400.json"))["rows"]
+rows = json.load(open(str(_repo / "code/artifacts/legacy/scratch/qf_mv400.json")))["rows"]
 FEAT = ["k_frac","byte_frac","e_keep","e_cv","top20_frac","cover_frac","dist_mean","adj_frac"]
 for r in rows:
     r["y"] = 2*r["tp"]/(2*r["tp"]+r["fp"]+r["fn"]+1e-9)

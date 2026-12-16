@@ -12,6 +12,10 @@
   · Recall@m：真最优是否落在 U 前 m 名（m=1,3,5,10,20）
   · 成对一致率拆成两类：换块（等大小、对称差 2）/ 增删一块（不等大小、对称差 2）
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from collections import defaultdict
@@ -25,7 +29,7 @@ from y1_setnet import load  # noqa: E402
 from y1_pool_audit import MLP, build, pool_stats  # noqa: E402
 from y1_s8b_eval import load_s8  # noqa: E402
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 OUT = P / "results/s9v4/u_s8b_eval_v2.json"
 SEEDS = (0, 1, 2)
 MS = (1, 3, 5, 10, 20)

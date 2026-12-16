@@ -4,11 +4,15 @@ lidar_pose 六维顺序按 OpenCOOD 约定 [x, y, z, roll, pitch, yaw]，角度�
 判定标准：转到世界系后，所有地面目标（Car/Cyclist/Truck）的中心 z 应聚在同一高度附近
 （地面高度），离散度小说明变换对；离散度大说明顺序或单位错了。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[2]
+
 import glob
 import numpy as np
 import yaml
 
-ROOT = r"D:\hermes-yan\cache\pijwm-v2u4real\parsed"
+ROOT = str(_repo / "dataset/pijwm-v2u4real/parsed")
 
 
 def rot(roll, pitch, yaw):

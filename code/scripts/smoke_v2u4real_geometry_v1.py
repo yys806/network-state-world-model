@@ -14,6 +14,10 @@
 """
 from __future__ import annotations
 
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[2]
+
+
 import glob
 import json
 import os
@@ -24,7 +28,7 @@ import numpy as np
 import yaml
 from shapely.geometry import LineString, Polygon
 
-ROOT = r"D:\hermes-yan\cache\pijwm-v2u4real\parsed"
+ROOT = str(_repo / "dataset/pijwm-v2u4real/parsed")
 OUT = os.path.join(r"D:\shen\PKU\PIJWM\code\artifacts", "smoke_v2u4real_" + time.strftime("%Y%m%d"))
 
 OBJ_TYPES = {"Car", "Cyclist", "Truck"}      # 研究者 2026-11-16 定：汽车/骑行者/卡车都算

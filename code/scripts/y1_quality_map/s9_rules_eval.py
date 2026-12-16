@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
 """S9 规则 AP：读 results/s9/rules/f*.npz，按全局分数排序算各规则 AP（官方 global_sort 同构）。"""
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import glob
 import json
 import os
@@ -8,7 +12,7 @@ import sys
 import numpy as np
 from shapely.geometry import Polygon
 
-DIR = sys.argv[1] if len(sys.argv) > 1 else r"D:\hermes-yan\projects\PIJWM\results\s9\rules"
+DIR = sys.argv[1] if len(sys.argv) > 1 else str(_repo / "code/artifacts/experiments/legacy-replay/results/s9/rules")
 OUT = os.path.join(DIR, "rules_eval.json")
 THS = (0.3, 0.5, 0.7)
 

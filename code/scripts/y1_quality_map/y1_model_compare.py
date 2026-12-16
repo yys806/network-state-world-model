@@ -5,6 +5,10 @@
 目的：解释「2.7.6 的 SetNet 给 0.0887，而本轮 MLP 给 0.1957」到底是
       (a) 模型差异，还是 (b) 2.7.7 的 0.0723 来自按帧随机切分的邻帧泄漏。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from pathlib import Path
@@ -17,7 +21,7 @@ from y1_setnet import SetNet, load, pad  # noqa: E402
 from y1_pool_audit import MLP, build, pool_stats  # noqa: E402
 from y1_stratified_audit import blocked_folds  # noqa: E402
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 OUT = P / "results/s9v4/u_model_compare.json"
 SEEDS = (0, 1, 2)
 

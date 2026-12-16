@@ -5,13 +5,17 @@
   concordance 同帧池化成对一致率；hit_rate 模型选中==oracle 的比例；
   gain_vs_greedy 模型选中相对同层贪心的 F1 增益；regret oracle 与模型选中之差。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 
 import numpy as np
 from sklearn.ensemble import GradientBoostingRegressor
 
-PATH = sys.argv[1] if len(sys.argv) > 1 else r"D:\hermes-yan\projects\PIJWM\results\s9\main_m2.json"
+PATH = sys.argv[1] if len(sys.argv) > 1 else str(_repo / "code/artifacts/experiments/legacy-replay/results/s9/main_m2.json")
 OUT = PATH.replace(".json", "_feat.json")
 LAYERS = ("20k", "60k", "120k", "inf")
 

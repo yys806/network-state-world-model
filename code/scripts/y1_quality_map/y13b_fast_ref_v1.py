@@ -16,6 +16,10 @@
 
 只改速度，不改结果。等价性由 --verify 模式实测对拍。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import argparse
 import json
 import os
@@ -28,7 +32,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 SEEDS = (0, 1, 2)
 EPOCHS = 220
 BATCH = 64          # 🔴 必须与原实现一致：batch=256 会因梯度噪声变小而训练不足

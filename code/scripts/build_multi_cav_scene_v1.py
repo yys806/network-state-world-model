@@ -23,12 +23,16 @@ V2U4Real 每个场景只有 1 车（agent-1）+ 1 机（agent-2）。要研究�
 """
 from __future__ import annotations
 
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[2]
+
+
 import argparse
 import glob
 import os
 import shutil
 
-CACHE = r"D:\hermes-yan\cache\pijwm-v2u4real"
+CACHE = str(_repo / "dataset/pijwm-v2u4real")
 VAL_OUT = r"D:\shen\PKU\PIJWM\code\artifacts\v2u4real\val"
 
 

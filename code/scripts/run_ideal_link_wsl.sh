@@ -3,7 +3,7 @@
 set -euo pipefail
 
 REPO=/mnt/d/shen/PKU/PIJWM
-AIRD=/mnt/d/hermes-yan/cache/airv2x-repo
+AIRD="${AIRV2X_REPO:-/mnt/d/shen/PKU/PIJWM/code/artifacts/audit/airv2x-reference/e4f233abd069}"
 
 export LD_LIBRARY_PATH=$REPO/.syslib:${LD_LIBRARY_PATH:-}
 export PYTHONPATH=$AIRD:${PYTHONPATH:-}

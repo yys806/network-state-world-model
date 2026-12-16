@@ -14,6 +14,10 @@ v2 的关键差别：
 """
 from __future__ import annotations
 
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[2]
+
+
 import csv
 import os
 import sys
@@ -21,7 +25,7 @@ import time
 
 import numpy as np
 
-HERMES = r"D:\hermes-yan\projects\PIJWM"
+HERMES = str(_repo / "code/artifacts/experiments/hermes-yan-20261215/historical-source/20261115-channel-pipeline")
 sys.path.insert(0, os.path.join(HERMES, "pipeline"))
 sys.path.insert(0, os.path.join(HERMES, "module6"))
 sys.path.insert(0, os.path.join(r"D:\shen\PKU\PIJWM", "code", "scripts"))

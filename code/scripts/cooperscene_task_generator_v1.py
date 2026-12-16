@@ -7,6 +7,10 @@ CooperScene 任务生成器 v1 —— 按《PIJWM-任务定义与真值口径-20
 用法：
   python task_generator_v1.py --scene 1 --p0 0.2 --seed 42
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[2]
+
 import argparse
 import glob
 import json
@@ -16,8 +20,8 @@ from collections import defaultdict
 import numpy as np
 import yaml
 
-DATA = r"D:\hermes-yan\cache\cooperscene\extracted"
-OUT = r"D:\hermes-yan\cache\pijwm_tasks"
+DATA = str(_repo / "dataset/cooperscene/extracted")
+OUT = str(_repo / "code/artifacts/legacy/tasks")
 
 GRID = 10.0          # 格边长（米），冻结
 XMIN, YMIN = -75.7, -109.4   # 场景 1 网格原点（实测目标位置最小值）

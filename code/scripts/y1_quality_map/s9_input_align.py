@@ -4,12 +4,16 @@
 GBDT 用与集合网相同的块序列信息（只有汇总统计量：mean/max/std/分位/源占比/格占用），
 若它也能到 66% → 「表征不足」的说法不成立，瓶颈是信息本身而不是 GBDT 的特征工程。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 
 import numpy as np
 from sklearn.ensemble import GradientBoostingRegressor
 
-PATH = r"D:\hermes-yan\projects\PIJWM\results\s9\main_200x28.json"
+PATH = str(_repo / "code/artifacts/experiments/legacy-replay/results/s9/main_200x28.json")
 OUT = PATH.replace(".json", "_align.json")
 LAYERS = ("20k", "60k", "120k", "inf")
 

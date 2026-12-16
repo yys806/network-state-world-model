@@ -4,6 +4,10 @@
 
 目的：查清「2.8.4 的 R1 = −0.0585」与「2.8.5 基线 R1 = 0.4287」为何打架。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from pathlib import Path
@@ -17,7 +21,7 @@ from y1_setnet import load, pad as pad_old  # noqa: E402
 from y1_stratified_audit import blocked_folds  # noqa: E402
 from y1_y111_four import SetNetD, blocks_v1, pad as pad_new  # noqa: E402
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 OUT = P / "results/s9v4/u_class_compare.json"
 SEEDS = (0,)
 

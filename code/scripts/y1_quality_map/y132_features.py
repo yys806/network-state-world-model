@@ -14,6 +14,10 @@ blocked CV 5 折 + 5 帧隔离带、15 进程并行每进程 1 线程（见 code
 5 个候选量（3.0.4 第八节实测有信息量的）：
   k_ref / bytes_ref / energy_p95 / energy_med / n_src_cand
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import argparse
 import json
 import os
@@ -26,7 +30,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 CTX200 = P / "results/s9v3/frame_ctx_greedy200.json"     # 200 帧的 greedy 候选量
 CTX100 = P / "results/s9v3/frame_ctx.json"               # 兜底：100 帧旧文件
 OUT = P / "results/s9v4/y132_ablation.json"

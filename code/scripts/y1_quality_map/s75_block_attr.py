@@ -4,6 +4,10 @@
 只用已落盘的逐帧产物（results/s74/），不跑模型。
 输出：每 20 帧块的 AP/TP/FP/GT/拓扑，差值与该块协变量的相关。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 
 import numpy as np
@@ -11,11 +15,11 @@ import numpy as np
 import importlib.util
 
 _spec = importlib.util.spec_from_file_location(
-    "d", r"D:\hermes-yan\projects\PIJWM\code\s74_offline_diag.py")
+    "d", str(_repo / "code/scripts/y1_quality_map/s74_offline_diag.py"))
 d = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(d)
 
-NPZ = r"D:\hermes-yan\projects\PIJWM\results\s74\two_arms_frames.npz"
+NPZ = str(_repo / "code/artifacts/experiments/legacy-replay/results/s74/two_arms_frames.npz")
 ARMS = ("D_f32", "VRD_f32")
 
 
@@ -75,7 +79,7 @@ def main():
         np.mean([r["delta"] for r in last]), np.mean([r["GT_per_frame"] for r in last]),
         np.mean([r["mean_nd"] for r in last])))
 
-    with open(r"D:\hermes-yan\projects\PIJWM\results\s74\block_attr.json", "w", encoding="utf-8") as f:
+    with open(str(_repo / "code/artifacts/experiments/legacy-replay/results/s74/block_attr.json"), "w", encoding="utf-8") as f:
         json.dump({"blocks": rows}, f, ensure_ascii=False, indent=1)
 
 

@@ -5,6 +5,10 @@
 主判据 R1 = **同帧同族内相关 ≥0.30**（现在 −0.0585）。
 评测一律 blocked CV + 5 帧隔离带 + 3 种子；只算准确度（C49）。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from collections import defaultdict
@@ -18,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from y1_setnet import SetNet, load  # noqa: E402
 from y1_stratified_audit import blocked_folds  # noqa: E402
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 OUT = P / "results/s9v4/u_y111_four_configs.json"
 SEEDS = (0, 1, 2)
 LAMBDA_RANK = 1.0

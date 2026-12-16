@@ -7,6 +7,10 @@
 
 判据：G-A~G-D 全局四条 + H-1/H-2 分层（每格 MAE ≤ 整体×1.5、相关 ≥0.50，n≥30 才判）。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from collections import defaultdict
@@ -21,7 +25,7 @@ from y1_pool_audit import MLP, build, pool_stats  # noqa: E402
 from y1_s8b_eval import load_s8  # noqa: E402
 from frame_splits import EMBARGO, NBLOCK, blocked_folds  # noqa: E402
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 OUT = P / "results/s9v4/u_stratified_audit.json"
 SEEDS = (0, 1, 2)
 MIN_N = 30

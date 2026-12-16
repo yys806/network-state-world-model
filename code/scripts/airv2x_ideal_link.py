@@ -14,6 +14,11 @@
 用法（WSL）：
   bash code/scripts/run_ideal_link_wsl.sh --model code/artifacts/airv2x_minitest_model --frames 4
 """
+
+from pathlib import Path as _RepoPath
+import os as _migration_os
+_repo = _RepoPath(__file__).resolve().parents[2]
+
 import argparse
 import hashlib
 import json
@@ -30,7 +35,7 @@ torch.nn.Module.cuda = lambda self, *a, **k: self
 _ol = torch.load
 torch.load = lambda *a, **k: _ol(*a, **{**k, "map_location": "cpu"})
 
-REPO = "/mnt/d/hermes-yan/cache/airv2x-repo"
+REPO = str(_migration_os.environ.get("AIRV2X_REPO") or _repo / "code/artifacts/audit/airv2x-reference/e4f233abd069")
 sys.path.insert(0, REPO)
 _m = types.ModuleType("pypcd")
 _s = types.ModuleType("pypcd.pypcd")

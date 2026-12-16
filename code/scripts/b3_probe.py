@@ -4,6 +4,11 @@
 B3 必须能回答「哪个块属于哪个源」，否则无法做偏置检查。
 本脚本只探查结构，不落账单。
 """
+
+from pathlib import Path as _RepoPath
+import os as _migration_os
+_repo = _RepoPath(__file__).resolve().parents[2]
+
 import os
 import sys
 import types
@@ -16,7 +21,7 @@ torch.nn.Module.cuda = lambda self, *a, **k: self
 _ol = torch.load
 torch.load = lambda *a, **k: _ol(*a, **{**k, "map_location": "cpu"})
 
-REPO = "/mnt/d/hermes-yan/cache/airv2x-repo"
+REPO = str(_migration_os.environ.get("AIRV2X_REPO") or _repo / "code/artifacts/audit/airv2x-reference/e4f233abd069")
 sys.path.insert(0, REPO)
 _m = types.ModuleType("pypcd")
 _s = types.ModuleType("pypcd.pypcd")

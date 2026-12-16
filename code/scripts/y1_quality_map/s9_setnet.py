@@ -4,6 +4,10 @@
 输入 results/s9/main_200x28.json（每行一个候选，slots=[src,r,bh,bw,energy,bytes]）。
 输出：同帧一致率、相对同层贪心增益、后悔值、可捕获比例；与 GBDT（2.1.8）配对比较。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 
@@ -11,7 +15,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-PATH = sys.argv[1] if len(sys.argv) > 1 else r"D:\hermes-yan\projects\PIJWM\results\s9\main_200x28.json"
+PATH = sys.argv[1] if len(sys.argv) > 1 else str(_repo / "code/artifacts/experiments/legacy-replay/results/s9/main_200x28.json")
 OUT = PATH.replace(".json", "_setnet.json")
 SRC = {"V": 0, "R": 1, "D": 2}
 LAYERS = ("20k", "60k", "120k", "inf")

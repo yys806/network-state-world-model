@@ -4,13 +4,17 @@
 判据（与 2.2.2 一致）：两脚本同一数字（±0.001）才算可写。
 额外输出：分层一致率，用于判断「跨层混算」是否压低了 GBDT 的一致率。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 
 import numpy as np
 
-DATA = r"D:\hermes-yan\projects\PIJWM\results\s9v2\m200v3_5layer.json"
-PRED = r"D:\hermes-yan\projects\PIJWM\results\s9v2\m200v3_5layer_eval_pred.npz"
+DATA = str(_repo / "code/artifacts/experiments/legacy-replay/results/s9v2/m200v3_5layer.json")
+PRED = str(_repo / "code/artifacts/experiments/legacy-replay/results/s9v2/m200v3_5layer_eval_pred.npz")
 FIN = ("20k", "40k", "60k", "120k")
 
 

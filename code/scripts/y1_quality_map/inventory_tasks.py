@@ -6,11 +6,15 @@
   第三遍 交叉：与 进度.md 任务线、冲突记录、archive 对照表比对，报不一致
 输出：records/盘点-20261212.md（供外部 agent 评估）
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import os
 import re
 from collections import Counter, defaultdict
 
-REC = r"D:/hermes-yan/projects/PIJWM/record"
+REC = str(_repo / "records/history/hermes-yan/record")
 PROG = os.path.join(REC, "进度.md")
 OUT = os.path.join(REC, "盘点-20261212.md")
 

@@ -14,6 +14,10 @@
 
 只读，不改任何东西，0 元。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from pathlib import Path
@@ -23,7 +27,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 CKPT = P / "results/s9v4/u_final11.pt"
 LAB = P / "results/s9v4/s8_labels.json"
 FEAT_B = P / "results/s9v4/y132_block_features_s8.json"

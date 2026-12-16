@@ -13,6 +13,10 @@
 ⚠️ 关键：第 1 步与基线逐字一致，所以 D 组的 U_block 应该与 A 组预测**逐位相同**。
    若不同，就是实现走样（预注册 L4 的检查）。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import argparse
 import json
 import os
@@ -28,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 # 2026-12-13 迁入项目仓后改根路径：
 #   数据文件（results/ 下的 json）仍在工作区，脚本本体已在本目录
 #   ROOT_DATA 指向工作区数据；脚本之间的 import 用本文件所在目录
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 OUT = P / "results/s9v4/y132_bias.json"
 
 SEEDS = (0, 1, 2)

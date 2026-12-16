@@ -9,6 +9,10 @@
 """
 from __future__ import annotations
 
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[2]
+
+
 import glob
 import json
 import os
@@ -19,7 +23,7 @@ from collections import Counter, defaultdict
 
 import yaml
 
-ROOT = r"D:\hermes-yan\cache\pijwm-v2u4real\parsed"
+ROOT = str(_repo / "dataset/pijwm-v2u4real/parsed")
 SCENE = "2025-07-17-17-42_7"
 OUT = os.path.join(r"D:\shen\PKU\PIJWM\code\artifacts", "v2u4real_ingest_" + time.strftime("%Y%m%d"))
 

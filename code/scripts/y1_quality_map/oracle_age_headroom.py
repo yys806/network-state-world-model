@@ -5,13 +5,17 @@
 2. 只有新鲜块(cand)、与全混龄的 oracle 差距——年龄带来的可分辨空间；
 3. 模型捕获率离 oracle 还有多远（是"没信息"还是"没学到"）。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from pathlib import Path
 
 import numpy as np
 
-BASE = Path(r"D:/hermes-yan/projects/PIJWM/results/s9v3")
+BASE = Path(str(_repo / "code/artifacts/experiments/legacy-replay/results/s9v3"))
 NPZ = BASE / "eval_merged_pred.npz"
 JSON = BASE / "eval_merged.json"
 OUT = BASE / "oracle_age_headroom.json"

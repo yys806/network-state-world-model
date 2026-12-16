@@ -6,12 +6,16 @@
 指标：池化成对一致率（同帧内任意两候选的 F1 序是否押对，平局记 0.5）、逐帧 ρ 中位、
       oracle 恢复率、与裸能量基线的配对差。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 
 import numpy as np
 
-PATH = sys.argv[1] if len(sys.argv) > 1 else r"D:\hermes-yan\projects\PIJWM\results\s9\main_m1.json"
+PATH = sys.argv[1] if len(sys.argv) > 1 else str(_repo / "code/artifacts/experiments/legacy-replay/results/s9/main_m1.json")
 OUT = PATH.replace(".json", "_analysis.json")
 LAYERS = ("20k", "60k", "120k", "inf")
 

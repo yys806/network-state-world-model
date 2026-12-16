@@ -5,13 +5,17 @@
 preds: (N,7) = [x,y,z,h,w,l,yaw]（OpenCOOD 约定）
 gt:    (M,8,3) 8 个角点
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 
 import numpy as np
 from shapely.geometry import Polygon
 
-NPZ = r"D:\hermes-yan\projects\PIJWM\results\s74\two_arms_frames.npz"
+NPZ = str(_repo / "code/artifacts/experiments/legacy-replay/results/s74/two_arms_frames.npz")
 ARMS = ("D_f32", "VRD_f32")
 THS = (0.3, 0.5, 0.7)
 
@@ -132,7 +136,7 @@ def main():
             "p_gt0": round(float((arr > 0).mean()), 4),
         }
     print("bootstrap", json.dumps(boot, indent=1))
-    with open(r"D:\hermes-yan\projects\PIJWM\results\s74\offline_diag.json", "w", encoding="utf-8") as f:
+    with open(str(_repo / "code/artifacts/experiments/legacy-replay/results/s74/offline_diag.json"), "w", encoding="utf-8") as f:
         json.dump({"arms": res, "bootstrap20": boot}, f, ensure_ascii=False, indent=1)
 
 

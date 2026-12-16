@@ -3,7 +3,7 @@
 set -u
 cd /mnt/d/shen/PKU/PIJWM
 export LD_LIBRARY_PATH=/mnt/d/shen/PKU/PIJWM/.syslib
-export PYTHONPATH=/mnt/d/hermes-yan/cache/airv2x-repo
+export PYTHONPATH="${AIRV2X_REPO:-/mnt/d/shen/PKU/PIJWM/code/artifacts/audit/airv2x-reference/e4f233abd069}"
 PY=./.venv/bin/python
 MD=/mnt/d/shen/PKU/PIJWM/code/artifacts/airv2x_minitest_model
 ART=/mnt/d/shen/PKU/PIJWM/code/artifacts

@@ -14,6 +14,10 @@
 
 输出 results/s9v4/ref_audit.json
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from collections import defaultdict
@@ -23,7 +27,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 AGE = P / "results/s9v3/s9_age_merged.json"
 OLD = P / "results/s9v2/m200v3_5layer.json"
 NEW = P / "results/s9v4/s1b_labels.json"

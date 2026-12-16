@@ -5,6 +5,10 @@
 只算准确度（C49）：帧内/跨帧相关、MAE、分层 MAE、G-B 配对区间。
 不算 Top-1 命中、Recall@m、成对胜率、基线胜负、决策遗憾。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 from collections import defaultdict
@@ -17,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from y1_setnet import SetNet, load, pad  # noqa: E402
 from y1_stratified_audit import blocked_folds, src_combo, kband  # noqa: E402
 
-P = Path(r"D:/hermes-yan/projects/PIJWM")
+P = Path(str(_repo / "code/artifacts/experiments/legacy-replay"))
 OUT = P / "results/s9v4/u_stratified_setnet.json"
 SEEDS = (0, 1, 2)
 MIN_N = 30

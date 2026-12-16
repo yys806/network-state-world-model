@@ -3,13 +3,17 @@
 
 判据见 2.1.4 预注册：一致率≥0.856、增益≥0.0169 为过；命中率≥0.53 为强。
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 
 import numpy as np
 from sklearn.ensemble import GradientBoostingRegressor
 
-PATH = sys.argv[1] if len(sys.argv) > 1 else r"D:\hermes-yan\projects\PIJWM\results\s9\main_m3.json"
+PATH = sys.argv[1] if len(sys.argv) > 1 else str(_repo / "code/artifacts/experiments/legacy-replay/results/s9/main_m3.json")
 OUT = PATH.replace(".json", "_energy.json")
 LAYERS = ("20k", "60k", "120k", "inf")
 

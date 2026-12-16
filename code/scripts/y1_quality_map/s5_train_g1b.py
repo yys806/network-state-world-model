@@ -6,6 +6,10 @@
 模型 = M-abs（绝对 soft F1）与 M-delta（相对同帧锚点差值）
 输出 = results/s9v3/s5_g1b.json；退出码 0=双闸全过
 """
+
+from pathlib import Path as _RepoPath
+_repo = _RepoPath(__file__).resolve().parents[3]
+
 import json
 import sys
 
@@ -13,7 +17,7 @@ import numpy as np
 from scipy.stats import spearmanr
 from sklearn.ensemble import GradientBoostingRegressor
 
-P = r"D:/hermes-yan/projects/PIJWM/results/s9v3"
+P = str(_repo / "code/artifacts/experiments/legacy-replay/results/s9v3")
 BAN = ("gt", "tp", "fp", "soft_f1", "f1")
 SET_FEATS = ["M", "p", "k", "n_ego", "n_veh", "n_rsu", "n_drone", "bytes",
              "src_frac_max", "n_src", "n_src_missing", "ego_present",
