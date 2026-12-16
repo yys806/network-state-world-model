@@ -7,11 +7,15 @@
 
 用法（WSL 内）：
   python run_airv2x_inference_cpu.py <model_dir> [--fusion_method intermediate] [--eval_epoch 16]
+  python run_airv2x_inference_cpu.py --check-source
 """
 import os
+from pathlib import Path
 import sys
 
 import torch
+
+from airv2x_pipeline.local_reference import restore_source
 
 # ---- 关键：把 .cuda() 变成空操作（CPU 专用）----
 torch.Tensor.cuda = lambda self, *a, **k: self
@@ -49,9 +53,6 @@ def _safe_load(*args, **kwargs):
 
 torch.load = _safe_load
 
-REPO = os.environ.get("AIRV2X_REPO", "/mnt/d/hermes-yan/cache/airv2x-repo")
-sys.path.insert(0, REPO)
-
 # ---- 依赖垫片：仓库只在某个函数体里用 pypcd，但它是 Python2 代码（cStringIO），
 #      装不上也跑不了。这里塞一个空实现，避免 import 期失败。实际读 pcd 走 open3d 分支。
 import types as _types
@@ -70,6 +71,18 @@ if "pypcd" not in sys.modules:
     sys.modules["pypcd.pypcd"] = _sub
 
 if __name__ == "__main__":
+    if len(sys.argv) == 1 or sys.argv[1] in ("-h", "--help"):
+        print(__doc__.strip())
+        raise SystemExit(0 if len(sys.argv) > 1 else 2)
+    override = os.environ.get("AIRV2X_REPO")
+    repo = Path(override).resolve() if override else restore_source()
+    if not (repo / "opencood/tools/inference_airv2x.py").is_file():
+        raise SystemExit(f"AirV2X inference entry point missing from {repo}")
+    if sys.argv[1] == "--check-source":
+        print(repo)
+        raise SystemExit(0)
+    sys.path.insert(0, str(repo))
+
     # ---- 依赖垫片 2：opencood 的 datasets/__init__.py 会 eager-import 所有数据集，
     #      其中 opv2v 用了 CUDA 扩展 roiaware_pool3d_cuda（我们没编译、也不需要）。
     #      这里先把它塞成空模块，让 import 通过。

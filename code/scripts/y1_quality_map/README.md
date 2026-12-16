@@ -9,6 +9,7 @@
 | `y132_cross_scene11.py` | 从场景 A 到 B 的质量预测，显式提供 `--feat-b` |
 | `y132_kill_experiment.py` | 旧 3.2.5 的候选集合选择对照 |
 | `gen_subset_labels.py --selftest` | 从本机归档检查标签采样和字节账 |
+| `gen_subset_labels.py --check-runtime --config <配置> --weights <权重>` | 在启动 GPU 前核对历史标签使用的文件与模块 |
 | `y2_age_discount.py` | 内容时效诊断，可显式回放 2.7.5 的历史特征口径 |
 | `test_delivery_ledger.py` | 截止时刻和交付账本的 CPU 自检 |
 
@@ -31,3 +32,5 @@
 ## 历史诊断和依赖
 
 其余脚本中仍有原 Hermes、Linux 云端和 Colab 路径。先从 [历史任务](../../../records/history/README.md) 核对对应输入、参数、命令与产物，再决定是否适配。保留早期用于研究对照的实现及旧切分证据。待决研究问题见 [当前进度](../../../records/进度.md)。
+
+完整标签生成在有原始数据的服务器执行。`--check-runtime` 按保存标签记录的哈希核验配置和权重，并从当前 Python 搜索路径定位 OpenCOOD 和原编解码模块。具体差异见 [迁移复查](../../../docs/MIGRATION_HEALTH_20261215.md#2026-12-16-复查)。

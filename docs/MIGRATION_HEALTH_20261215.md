@@ -30,8 +30,15 @@ wsl.exe --cd /mnt/d/shen/PKU/PIJWM --exec env LD_LIBRARY_PATH=/mnt/d/shen/PKU/PI
 
 本机 Windows 验收使用 Python 3.13 与 PyTorch 2.8 CPU。检测器使用仓内的 WSL PyTorch CPU 环境。使用 `audit_migrated_workspace.py --all-weights` 可增加存量文件与哈希清点。
 
-## 清理 Hermes-yan 前的边界
+## 本机复算与服务器数据
 
-已验过的 Y1 标签与特征重放、Y2 两个复查入口、已存检测结果复算和两套检测权重均可从 PIJWM 目录运行。其余历史云端/Colab 启动脚本仍保留旧主机路径。要从原始点云重造质量标签或重跑完整检测，已确认的本机 `dataset/airv2x_val/val/2025_05_06_08_16_50` 仅有 7 帧，历史验证运行有 1,223 帧。应先核对原验证数据及场景 B 原始点云的备份位置与版本，连同历史运行配置和第三方补丁登记到 PIJWM。现有权重和结果多数是 Git 忽略的本机文件，清理时以完整项目目录备份为准。
+已验过的 Y1 标签与特征重放、Y2 两个复查入口、已存检测结果复算和两套检测权重均可从 PIJWM 目录运行。其余历史云端和 Colab 启动脚本仍保留旧主机路径。按研究者 2026-12-16 的安排，完整原始数据保存在服务器，本机按归档标签、特征和权重验收。现有权重和结果多数是 Git 忽略的本机文件，备份时以完整项目目录为准。
+
+## 2026-12-16 复查
+
+- 重新核对 Hermes-yan 项目原件、PIJWM 副本及初次迁移的 SHA-256 清单，389 份结果和权重全部一致。用本机副本再次通过跨场景推理、时效结果复算、15 个标签候选、14 项交付账本检查和 72 项检测精度复算。
+- 本机 V2XViT 权重的 SHA-256 与原混龄标签签名一致。仓内检测配置来自 11 月 28 日的快照，哈希为 `e6589d4d…`，原混龄标签记录的是 `af84d346…`。在项目副本、历史压缩包和 Hermes-yan 项目档案中未找到匹配配置或 `v2xvit_age_v6.py`。历史任务的依赖索引也记载该补丁位于当时的云端工作目录。重新生成旧标签前，可在服务器运行 `gen_subset_labels.py --check-runtime --config <配置> --weights <权重>`，读取完整哈希、模块定位和检查结果。
+- 历史 AirV2X CPU 启动脚本默认从 PIJWM 内的源码归档定位，仍可用 `AIRV2X_REPO` 指定源码路径。本机 `--check-source` 已通过，覆盖源码入口定位。历史整套点云推理仍需对应环境和数据。
+- 补存早期信道模块、流水线代码和结果表共 14 份，逐份读回字节一致。旧模块原样自测 6/8，通过的 6 项与失败的 2 项均记录为历史工程事实。两项失败的测试仍写死 −114 dBm，模块默认已更正为 −105.4 dBm。部分旧分配器还引用历史 `afslite`，原缓存路径本机不存在。这批脚本供回查。见[历史补存校验](../code/artifacts/experiments/hermes-yan-20261215/historical-source/20261115-channel-pipeline/copy-verification.json)。
 
 历史口径见 [Y 阶段计划](../records/Plan.md)、[历史任务总表](../records/history/任务总表.md)和[冲突勘误](../records/history/冲突与勘误.md)。本机回执位于 `code/artifacts/audit/migration-health-20261215/`。

@@ -3,11 +3,14 @@
 import argparse
 from collections import Counter
 from datetime import datetime, timezone
+from importlib.util import find_spec
 import inspect
+import json
 import math
 from pathlib import Path
 import pickle
 import random
+import sys
 
 import numpy as np
 
@@ -276,34 +279,56 @@ def motion(data, frame, identity, scene="2025_05_06_08_16_50"):
     return dict(ego_speed=speed, turn_intensity=turn)
 
 
-def runtime_at(signature, data_root):
-    """按签名校验权重/配置后，在指定数据根目录上建数据集（用于跨场景测试）。
+def runtime_checks(signature, codec, config, weights):
+    """Check the archived contract before loading OpenCOOD or starting CUDA."""
+    for directory in ("/home/ubuntu/code", "/home/ubuntu"):
+        if Path(directory).is_dir():
+            sys.path.insert(0, directory)
+    files = {}
+    for name, path in (("config", config), ("weights", weights)):
+        actual = gate.file_hash(path) if path.is_file() else None
+        expected = signature[f"{name}_sha256"]
+        files[name] = {"path": str(path), "expected_sha256": expected, "actual_sha256": actual,
+                       "status": "missing" if actual is None else "match" if actual == expected else "mismatch"}
+    modules = {}
+    names = ["opencood"]
+    if codec == "v2xvit_age_v6.block_bytes":
+        names.append("v2xvit_age_v6")
+    for name in names:
+        spec = find_spec(name)
+        modules[name] = {"found": spec is not None, "origin": spec.origin if spec else None}
+    passed = (codec in ("v2xvit_age_v6.block_bytes", "local_zlib6_int8")
+              and all(item["status"] == "match" for item in files.values())
+              and all(item["found"] for item in modules.values()))
+    return {"files": files, "modules": modules, "recorded_codec": codec, "passed": passed}
 
-    与 gate.runtime 的唯一差别：gate0.DATA 被换成 data_root，
-    因此跳过“数据根必须等于签名里的 data”那条断言，其余校验一字不减。
-    """
+
+def runtime_at(data_root, config, weights):
+    """Build the signed detector and use the selected validation data root."""
     import torch
+    if not torch.cuda.is_available():
+        raise RuntimeError("frozen AirV2X inference requires CUDA")
     import gate0_block_v2 as gate0
 
-    for key, filename in (("config_sha256", gate0.CONFIG), ("weights_sha256", gate0.WEIGHTS)):
-        if gate.file_hash(Path(filename)) != signature[key]:
-            raise ValueError(f"frozen artifact differs: {filename}")
     if not Path(data_root).is_dir():
         raise ValueError(f"数据根不存在: {data_root}")
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.allow_tf32 = False
     torch.backends.cuda.matmul.allow_tf32 = False
-    cfg = gate0.yu.load_yaml(gate0.CONFIG)
+    cfg = gate0.yu.load_yaml(str(config))
     cfg["root_dir"] = cfg["validate_dir"] = str(data_root)
     dataset = gate0.build_dataset(cfg, visualize=False, train=False)
     device = torch.device("cuda")
     model = gate0.train_utils.create_model(cfg)
     gate0.require(model.__class__.__module__ == "opencood.models.airv2x_v2xvit",
                   f"unexpected model: {model.__class__.__module__}")
-    state = torch.load(gate0.WEIGHTS, map_location="cpu")
+    gate0.require(tuple(model.args["drone"]["modalities"]) == ("lidar",)
+                  and "drone" in model.collaborators, "expected a LiDAR-only drone branch")
+    state = torch.load(weights, map_location="cpu", weights_only=True)
     state = state.get("model_state_dict", state)
     normalized = {k.removeprefix("module."): v for k, v in state.items()}
+    gate0.require(len(normalized) == len(state), "checkpoint key collision after stripping module.")
     model.load_state_dict(normalized, strict=True)
     return gate0, dataset, model.to(device).eval().requires_grad_(False), device
 
@@ -321,13 +346,8 @@ def generate(args, source):
     args.out.parent.mkdir(parents=True, exist_ok=True)
     partial = args.out.with_suffix(".partial.json")
     use_scene = getattr(args, "scene", None) or "2025_05_06_08_16_50"
-    data_root = getattr(args, "data_root", None)
-    if data_root:
-        gate0, dataset, model, device = runtime_at(signature, data_root)
-        data_root = str(data_root)
-    else:
-        gate0, dataset, model, device = gate.runtime(signature)
-        data_root = gate0.DATA
+    data_root = args.data_root or Path(signature["data"])
+    gate0, dataset, model, device = runtime_at(data_root, args.config, args.weights)
     sender = Sender(gate0, model, device, meta["codec"])
     if frames[-1] >= len(dataset):
         raise ValueError("requested frame outside validation dataset")
@@ -435,25 +455,36 @@ def main():
     parser.add_argument("--source", type=Path, default=RESULTS / "s9v3/s9_age_merged.json",
                         help="包含已存零龄候选块的历史标签文件")
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--selftest", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--selftest", action="store_true")
+    mode.add_argument("--check-runtime", action="store_true",
+                      help="核对配置和权重哈希，检查能否找到原模块，无需访问点云或运行 GPU")
+    parser.add_argument("--config", type=Path, default=Path("/home/ubuntu/ckpt/v2xvit/config.yaml"))
+    parser.add_argument("--weights", type=Path, default=Path("/home/ubuntu/ckpt/v2xvit/best.pth"))
     parser.add_argument("--scene", default=None, help="场景目录名；默认 2025_05_06_08_16_50")
     parser.add_argument("--data-root", type=Path, default=None,
                         help="数据根目录（含场景子目录）；默认用签名里的 /home/ubuntu/val")
     args = parser.parse_args()
     if args.selftest and not __debug__:
         parser.error("selftest requires Python assertions enabled")
-    if not args.selftest and (not args.out or args.n_subset <= 0):
+    if not (args.selftest or args.check_runtime) and (not args.out or args.n_subset <= 0):
         parser.error("provide --out and a positive --n-subset（新族按配额分配，不再要求偶数）")
     if args.out:
         args.out = checked_output(args.out)
-        if args.out == args.source.resolve():
-            parser.error("--out must differ from --source")
+        partial = checked_output(args.out.with_suffix(".partial.json"))
+        if {args.out, partial} & {p.resolve() for p in (args.source, args.config, args.weights)}:
+            parser.error("result and partial files must differ from the source, configuration and weights")
     source = age.read_json(args.source)
     if args.selftest:
         selftest(source)
-    else:
-        generate(args, source)
+        return 0
+    checks = runtime_checks(source["meta"]["signature"], source["meta"]["codec"], args.config, args.weights)
+    if args.check_runtime or not checks["passed"]:
+        print(json.dumps(checks, ensure_ascii=False, indent=2))
+        return 0 if checks["passed"] else 1
+    generate(args, source)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
